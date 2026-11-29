@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "total": 829,
+  "total": 850,
   "themes": [
     {"nom":"Animaux","slug":"animaux","nombre":50,"fichiers":[{"fichier":"questions/animaux/animaux-001.json","nombre":50,"ageMin":4,"ageMax":63}]},
     {"nom":"Arts et littérature","slug":"arts-et-litterature","nombre":50,"fichiers":[{"fichier":"questions/arts-et-litterature/arts-et-litterature-001.json","nombre":50,"ageMin":4,"ageMax":60}]},
@@ -13,7 +13,7 @@
     {"nom":"Mathématiques","slug":"math","nombre":50,"fichiers":[{"fichier":"questions/math/math-001.json","nombre":50,"ageMin":8,"ageMax":63}]},
     {"nom":"Musique","slug":"musique","nombre":50,"fichiers":[{"fichier":"questions/musique/musique-001.json","nombre":50,"ageMin":6,"ageMax":62}]},
     {"nom":"Nature","slug":"nature","nombre":50,"fichiers":[{"fichier":"questions/nature/nature-001.json","nombre":50,"ageMin":4,"ageMax":42}]},
-    {"nom":"Sciences","slug":"sciences","nombre":29,"fichiers":[{"fichier":"questions/sciences/sciences-001.json","nombre":29,"ageMin":8,"ageMax":63}]},
+    {"nom":"Sciences","slug":"sciences","nombre":50,"fichiers":[{"fichier":"questions/sciences/sciences-001.json","nombre":50,"ageMin":5,"ageMax":60}]},
     {"nom":"Sport","slug":"sport","nombre":50,"fichiers":[{"fichier":"questions/sport/sport-001.json","nombre":50,"ageMin":8,"ageMax":63}]}
   ]
 }
