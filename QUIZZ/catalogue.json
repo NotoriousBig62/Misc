@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "total": 766,
+  "total": 787,
   "themes": [
     {"nom":"Animaux","slug":"animaux","nombre":50,"fichiers":[{"fichier":"questions/animaux/animaux-001.json","nombre":50,"ageMin":4,"ageMax":63}]},
-    {"nom":"Arts et littérature","slug":"arts-et-litterature","nombre":29,"fichiers":[{"fichier":"questions/arts-et-litterature/arts-et-litterature-001.json","nombre":29,"ageMin":7,"ageMax":58}]},
+    {"nom":"Arts et littérature","slug":"arts-et-litterature","nombre":50,"fichiers":[{"fichier":"questions/arts-et-litterature/arts-et-litterature-001.json","nombre":50,"ageMin":4,"ageMax":60}]},
     {"nom":"Cinéma et musique","slug":"cinema-et-musique","nombre":50,"fichiers":[{"fichier":"questions/cinema-et-musique/cinema-et-musique-001.json","nombre":50,"ageMin":6,"ageMax":62}]},
     {"nom":"Corps humain","slug":"corps-humain","nombre":29,"fichiers":[{"fichier":"questions/corps-humain/corps-humain-001.json","nombre":29,"ageMin":8,"ageMax":63}]},
     {"nom":"Culture générale","slug":"culture-generale","nombre":250,"fichiers":[{"fichier":"questions/culture-generale/culture-generale-001.json","nombre":50,"ageMin":4,"ageMax":63},{"fichier":"questions/culture-generale/culture-generale-002.json","nombre":50,"ageMin":6,"ageMax":62},{"fichier":"questions/culture-generale/culture-generale-003.json","nombre":50,"ageMin":7,"ageMax":60},{"fichier":"questions/culture-generale/culture-generale-004.json","nombre":50,"ageMin":7,"ageMax":63},{"fichier":"questions/culture-generale/culture-generale-005.json","nombre":50,"ageMin":7,"ageMax":60}]},
