@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "total": 900,
+  "total": 1050,
   "themes": [
     {
       "nom": "Animaux",
@@ -36,7 +36,7 @@
         {
           "fichier": "questions/cinema-et-musique/cinema-et-musique-001.json",
           "nombre": 50,
-          "ageMin": 6,
+          "ageMin": 7,
           "ageMax": 62
         }
       ]
@@ -57,34 +57,52 @@
     {
       "nom": "Culture générale",
       "slug": "culture-generale",
-      "nombre": 250,
+      "nombre": 400,
       "fichiers": [
         {
           "fichier": "questions/culture-generale/culture-generale-001.json",
           "nombre": 50,
           "ageMin": 4,
-          "ageMax": 63
+          "ageMax": 52
         },
         {
           "fichier": "questions/culture-generale/culture-generale-002.json",
           "nombre": 50,
-          "ageMin": 6,
+          "ageMin": 4,
           "ageMax": 62
         },
         {
           "fichier": "questions/culture-generale/culture-generale-003.json",
           "nombre": 50,
-          "ageMin": 7,
+          "ageMin": 13,
           "ageMax": 60
         },
         {
           "fichier": "questions/culture-generale/culture-generale-004.json",
           "nombre": 50,
-          "ageMin": 7,
+          "ageMin": 11,
           "ageMax": 63
         },
         {
           "fichier": "questions/culture-generale/culture-generale-005.json",
+          "nombre": 50,
+          "ageMin": 11,
+          "ageMax": 63
+        },
+        {
+          "fichier": "questions/culture-generale/culture-generale-006.json",
+          "nombre": 50,
+          "ageMin": 7,
+          "ageMax": 63
+        },
+        {
+          "fichier": "questions/culture-generale/culture-generale-007.json",
+          "nombre": 50,
+          "ageMin": 7,
+          "ageMax": 60
+        },
+        {
+          "fichier": "questions/culture-generale/culture-generale-008.json",
           "nombre": 50,
           "ageMin": 7,
           "ageMax": 60
@@ -99,49 +117,48 @@
         {
           "fichier": "questions/espace/espace-001.json",
           "nombre": 50,
-          "ageMin": 4,
-          "ageMax": 63
+          "ageMin": 5,
+          "ageMax": 60
         }
       ]
     },
     {
       "nom": "Géographie",
       "slug": "geographie",
-      "nombre": 29,
+      "nombre": 50,
       "fichiers": [
         {
           "fichier": "questions/geographie/geographie-001.json",
-          "nombre": 29,
-          "ageMin": 7,
-          "ageMax": 63
+          "nombre": 50,
+          "ageMin": 6,
+          "ageMax": 61
         }
       ]
     },
     {
       "nom": "Histoire",
       "slug": "histoire",
-      "nombre": 29,
+      "nombre": 50,
       "fichiers": [
         {
           "fichier": "questions/histoire/histoire-001.json",
           "nombre": 29,
-          "ageMin": 9,
-          "ageMax": 62
+          "ageMin": 8,
+          "ageMax": 99
+        },
+        {
+          "fichier": "questions/histoire/histoire-002.json",
+          "nombre": 21,
+          "ageMin": 7,
+          "ageMax": 45
         }
       ]
     },
     {
       "nom": "Jeux vidéo",
       "slug": "jeux-video",
-      "nombre": 50,
-      "fichiers": [
-        {
-          "fichier": "questions/jeux-video/jeux-video-001.json",
-          "nombre": 50,
-          "ageMin": 7,
-          "ageMax": 60
-        }
-      ]
+      "nombre": 0,
+      "fichiers": []
     },
     {
       "nom": "Langues étrangères",
@@ -164,8 +181,8 @@
         {
           "fichier": "questions/math/math-001.json",
           "nombre": 50,
-          "ageMin": 8,
-          "ageMax": 63
+          "ageMin": 5,
+          "ageMax": 60
         }
       ]
     },
@@ -177,8 +194,8 @@
         {
           "fichier": "questions/musique/musique-001.json",
           "nombre": 50,
-          "ageMin": 6,
-          "ageMax": 62
+          "ageMin": 7,
+          "ageMax": 99
         }
       ]
     },
@@ -190,21 +207,21 @@
         {
           "fichier": "questions/nature/nature-001.json",
           "nombre": 50,
-          "ageMin": 6,
-          "ageMax": 63
+          "ageMin": 4,
+          "ageMax": 42
         }
       ]
     },
     {
       "nom": "Sciences",
       "slug": "sciences",
-      "nombre": 29,
+      "nombre": 50,
       "fichiers": [
         {
           "fichier": "questions/sciences/sciences-001.json",
-          "nombre": 29,
-          "ageMin": 8,
-          "ageMax": 63
+          "nombre": 50,
+          "ageMin": 5,
+          "ageMax": 60
         }
       ]
     },
@@ -216,7 +233,7 @@
         {
           "fichier": "questions/sport/sport-001.json",
           "nombre": 50,
-          "ageMin": 8,
+          "ageMin": 4,
           "ageMax": 63
         }
       ]
