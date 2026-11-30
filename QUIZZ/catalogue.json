@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "total": 1100,
+  "total": 1150,
   "themes": [
     {
       "nom": "Animaux",
@@ -235,13 +235,19 @@
     {
       "nom": "Harry Potter",
       "slug": "harry-potter",
-      "nombre": 50,
+      "nombre": 100,
       "fichiers": [
         {
           "fichier": "questions/harry-potter/harry-potter-001.json",
           "nombre": 50,
           "ageMin": 8,
           "ageMax": 40
+        },
+        {
+          "fichier": "questions/harry-potter/harry-potter-002.json",
+          "nombre": 50,
+          "ageMin": 7,
+          "ageMax": 12
         }
       ]
     }
