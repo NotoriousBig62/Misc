@@ -1,13 +1,14 @@
 {
-  "total": 1300,
+  "total": 1310,
   "themes": [
     {
       "nom": "Animaux",
       "slug": "animaux",
-      "nombre": 100,
+      "nombre": 110,
       "fichiers": [
         {"fichier": "questions/animaux/animaux-001.json", "nombre": 50, "ageMin": 4, "ageMax": 60},
-        {"fichier": "questions/animaux/animaux-002.json", "nombre": 50, "ageMin": 4, "ageMax": 60}
+        {"fichier": "questions/animaux/animaux-002.json", "nombre": 50, "ageMin": 4, "ageMax": 60},
+        {"fichier": "questions/animaux/animaux-visuel-001.json", "nombre": 10, "ageMin": 6, "ageMax": 60, "visuel": true}
       ]
     },
     {
@@ -88,7 +89,7 @@
       "slug": "langues-etrangeres",
       "nombre": 50,
       "fichiers": [
-        {"fichier": "questions/langues-etrangeres/langues-etrangeres-001.json", "nombre": 50, "ageMin": 7, "ageMax": 35}
+        {"fichier": "questions/langues-etrangeres/langues-etrangeres-001.json", "nombre": 50, "ageMin": 7, "ageMax": 35, "visuel": true}
       ]
     },
     {
