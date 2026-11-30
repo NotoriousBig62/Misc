@@ -1,5 +1,5 @@
 {
-  "total": 1250,
+  "total": 1300,
   "themes": [
     {
       "nom": "Animaux",
@@ -94,9 +94,10 @@
     {
       "nom": "Math",
       "slug": "math",
-      "nombre": 50,
+      "nombre": 100,
       "fichiers": [
-        {"fichier": "questions/math/math-001.json", "nombre": 50, "ageMin": 5, "ageMax": 60}
+        {"fichier": "questions/math/math-001.json", "nombre": 50, "ageMin": 5, "ageMax": 60},
+        {"fichier": "questions/math/math-002.json", "nombre": 50, "ageMin": 7, "ageMax": 45}
       ]
     },
     {
