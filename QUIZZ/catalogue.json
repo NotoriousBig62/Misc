@@ -4,11 +4,12 @@
     {
       "nom": "Animaux",
       "slug": "animaux",
-      "nombre": 110,
+      "nombre": 100,
+      "questionsVisuel": 150,
       "fichiers": [
         {"fichier": "questions/animaux/animaux-001.json", "nombre": 50, "ageMin": 4, "ageMax": 60},
         {"fichier": "questions/animaux/animaux-002.json", "nombre": 50, "ageMin": 4, "ageMax": 60},
-        {"fichier": "questions/animaux/animaux-visuel-001.json", "nombre": 10, "ageMin": 6, "ageMax": 60, "visuel": true}
+        {"fichier": "questions/animaux/animaux-visuel-001.json", "nombre": 50, "ageMin": 6, "ageMax": 60, "visuel": true}
       ]
     },
     {
@@ -87,7 +88,8 @@
     {
       "nom": "Langues étrangères",
       "slug": "langues-etrangeres",
-      "nombre": 50,
+      "nombre": 0,
+      "questionsVisuel": 50,
       "fichiers": [
         {"fichier": "questions/langues-etrangeres/langues-etrangeres-001.json", "nombre": 50, "ageMin": 7, "ageMax": 35, "visuel": true}
       ]

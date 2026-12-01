@@ -25,51 +25,47 @@ function selectionPools(player,difficulty=''){
  }
  return pools;
 }
-function eligibleForPlayer(player,difficulty=''){
- const pools=selectionPools(player,difficulty);
- return [...new Map(pools.flat().map(q=>[q.id,q])).values()];
-}
-function selectFromPools(pools,requested,used,history,now){
- const selected=[],local=new Set();
- for(const pool of pools){
-  const fresh=shuffle(pool.filter(q=>!used.has(q.id)&&!local.has(q.id)&&!(history[String(q.id)]&&+history[String(q.id)].vu>0)));
-  for(const q of fresh){if(selected.length>=requested)return selected;selected.push(q);local.add(q.id)}
- }
- if(selected.length<requested){
-  for(const pool of pools){
-   const old=shuffle(pool.filter(q=>!used.has(q.id)&&!local.has(q.id)&&(history[String(q.id)]&&+history[String(q.id)].vu>0)).sort((a,b)=>(+history[String(a.id)].derniere||0)-(+history[String(b.id)].derniere||0)));
-   for(const q of old){if(selected.length>=requested)return selected;selected.push(q);local.add(q.id)}
+function selectionPools(player,difficulty=''){
+ const own=bandIndex(player.age);if(own<0)return [];
+ const stages=difficultyStages(difficulty),includeVisual=visualOn();
+ const bands=AGE_BANDS.map((_,i)=>i).sort((a,b)=>Math.abs(a-own)-Math.abs(b-own)||a-b);
+ const pools=[];
+ for(const b of bands){
+  for(const stage of stages){
+   const pool=QUESTIONS.filter(q=>sel.has(q.theme)&&(!includeVisual&&q.visuel?false:true)&&bandIndex(q.age)===b&&(!stage||q.difficulte===stage));
+   if(pool.length)pools.push(pool);
   }
  }
- return selected
+ return pools;
 }
+function eligibleForPlayer(player,difficulty=''){return [...new Map(selectionPools(player,difficulty).flat().map(q=>[q.id,q])).values()]}
+function themeBatchSeen(player,theme){return player.quiz.some(q=>q.theme===theme)}
 function prepareQuizzes(){
- const requested=Math.min(30,+$('nb').value||10),difficulty=$('diff').value,now=Date.now(),used=new Set();
- players.forEach(syncPlayer);
- const histories=players.map(p=>{const pr=profileFor(p.name,false);return pr&&pr.history||{}});
- const capacities=players.map((p,i)=>eligibleForPlayer(p,difficulty).length);
+ const requested=Math.min(30,+$('nb').value||10),d=$('diff').value;
+ let capacities=players.map(p=>eligibleForPlayer(p,d).length);
  let total=Math.min(requested,...capacities),results=[],complete=false;
  for(let target=total;target>0&&!complete;target--){
-  for(let attempt=0;attempt<40&&!complete;attempt++){
-   const used=new Set(),trial=[];
-   players.forEach(p=>{
-    const pr=profileFor(p.name,false),history=pr&&pr.history||{};
-    trial.push(selectFromPools(selectionPools(p,difficulty),target,used,history,now));
-    trial[trial.length-1].forEach(q=>used.add(q.id));
-   });
-   if(trial.every(x=>x.length===target)){results=trial;total=target;complete=true}
+  const trial=[];
+  for(const player of players){
+   const pools=selectionPools(player,d),selected=[],seen=new Set(),hist=(profileFor(player.name,false)||{}).history||{};
+   for(const pool of pools){if(selected.length>=target)break;
+    const fresh=pool.filter(q=>!(hist[String(q.id)]&&(+hist[String(q.id)].vu||0)>0)&&!seen.has(q.id));
+    for(const q of shuffle(fresh)){if(selected.length<target){selected.push(q);seen.add(q.id)}}
+    if(selected.length<target){const old=shuffle(pool.filter(q=>!seen.has(q.id)&&hist[String(q.id)]&&(+hist[String(q.id)].vu||0)>0).sort((a,b)=>(hist[String(a.id)].derniere||0)-(hist[String(b.id)].derniere||0)));for(const q of old){if(selected.length<target){selected.push(q);seen.add(q.id)}}}
+   }
+   trial.push(selected)
   }
+  if(trial.every(x=>x.length===target)){results=trial;total=target;complete=true}
  }
  if(!complete){total=0;results=players.map(()=>[])}
- players.forEach((p,i)=>{p.quiz=results[i]||[];p.score=0});
+ players.forEach((p,i)=>{p.quiz=shuffle(results[i]||[]);p.score=0});
  window.quizDistribution={total,requested};
- count();
  turns=[];for(let q=0;q<total;q++)players.forEach((p,pi)=>turns.push({pi,qi:q}));return turns
 }
 function count(){if(!QUESTIONS.length||catalogueInitialLoading)return;const requested=Math.min(30,+$('nb').value||10),d=$('diff').value,invalid=players.some(p=>!p.age||p.age<4||p.age>99),label=(p,i)=>genericName(p.name)?'Joueur '+(i+1):p.name,capacities=players.map(p=>eligibleForPlayer(p,d).length),common=Math.min(requested,...capacities),zero=players.map((p,i)=>({p,i,capacity:capacities[i]})).filter(x=>x.capacity===0);let message='';if(invalid)message='Âge invalide : choisissez un âge de 4 à 99 ans.';else if(zero.length)message='Aucune question disponible pour '+zero.map(x=>label(x.p,x.i)).join(', ')+' : lancement impossible.';else message=players.length+' joueur(s) : '+common+' question'+(common>1?'s':'')+' par personne.'+(common<requested?' Le catalogue ne permet pas plus pour tous les joueurs (demandé : '+requested+').':'');const named=players.map((p,i)=>({p,i})).filter(({p})=>!genericName(p.name)).map(({p,i})=>{const pr=profileFor(p.name,false),history=pr&&pr.history||{},available=[...new Map(selectionPools(p,d).flat().map(q=>[q.id,q])).values()],fresh=available.filter(q=>!(history[String(q.id)]&&(+history[String(q.id)].vu||0)>0)).length;return label(p,i)+' : '+fresh+' question'+(fresh===1?'':'s')+' inédite'+(fresh===1?'':'s')+' disponible'+(fresh===1?'':'s')+' sur les thèmes choisis.'+(fresh<requested?' '+label(p,i)+' n’a plus que '+fresh+' questions inédites sur ces thèmes.':'')}).join(' ');if(named)message+=' '+named;$('start').disabled=invalid||common===0;$('avail').textContent=message}
-function build(){const box=$('themes');box.innerHTML='';THEMES.forEach(k=>{const e=document.createElement('div');e.className='theme'+(sel.has(k)?' on':'');e.setAttribute('role','checkbox');e.setAttribute('aria-checked',sel.has(k));e.tabIndex=0;e.innerHTML='<span class="ic">'+icon(k)+'</span>'+esc(k)+'<small>'+(catalogueMode&&catalogue?((catalogue.themes.find(t=>t.nom===k)||{}).nombre||0):QUESTIONS.filter(q=>q.theme===k).length)+' questions</small>';const toggle=()=>{sel.has(k)?sel.delete(k):sel.add(k);build()};e.onclick=toggle;e.onkeydown=v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();toggle()}};box.appendChild(e)});count()}function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function updateScores(){$('liveScores').innerHTML=players.map(p=>'<span class="score-chip">'+esc(p.name)+': '+p.score+' / '+p.quiz.length+' ⭐</span>').join('')}
+function build(){const box=$('themes');box.innerHTML='';THEMES.forEach(k=>{const e=document.createElement('div');e.className='theme'+(sel.has(k)?' on':'');e.setAttribute('role','checkbox');e.setAttribute('aria-checked',sel.has(k));e.tabIndex=0;e.innerHTML='<span class="ic">'+icon(k)+'</span>'+esc(k)+'<small>'+(catalogueMode&&catalogue?(((catalogue.themes.find(t=>t.nom===k)||{})[visualOn()?'questionsVisuel':'nombre']||0)):QUESTIONS.filter(q=>q.theme===k).length)+' questions</small>';const toggle=()=>{sel.has(k)?sel.delete(k):sel.add(k);build()};e.onclick=toggle;e.onkeydown=v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();toggle()}};box.appendChild(e)});count()}function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function updateScores(){$('liveScores').innerHTML=players.map(p=>'<span class="score-chip">'+esc(p.name)+': '+p.score+' / '+p.quiz.length+' ⭐</span>').join('')}
 function start(){count();if($('start').disabled)return;persistTeam();players.forEach(p=>syncPlayer(p));prepareQuizzes();if(players.some(p=>p.quiz.length===0)){$('avail').textContent='Au moins un joueur n’a aucune question disponible : lancement impossible.';return}idx=0;locked=false;$('home').classList.add('hidden');$('end').classList.add('hidden');$('game').classList.remove('hidden');updateScores();show()}function show(){const t=turns[idx],p=players[t.pi],q=p.quiz[t.qi];locked=false;$('prog').style.width=idx/turns.length*100+'%';$('turn').textContent='🎯 Au tour de '+p.name+' (joueur '+(t.pi+1)+')';$('qtheme').innerHTML=icon(q.theme)+' '+esc(q.theme);$('qnum').textContent='Question '+(t.qi+1)+' / '+p.quiz.length;let qimg=$('qimg');if(!qimg){qimg=document.createElement('img');qimg.id='qimg';qimg.alt='Illustration de la question';qimg.style.cssText='max-width:100%;max-height:260px;display:none;margin:0 auto';$('qtext').before(qimg)}if(q.image){qimg.src=q.image;qimg.style.display='block'}else{qimg.removeAttribute('src');qimg.style.display='none'}$('qtext').textContent=q.question;$('fb').textContent='';$('next').classList.add('hidden');const box=$('answers');box.innerHTML='';shuffle(q.reponses.map((t,i)=>({t,i}))).forEach(o=>{const b=document.createElement('button');b.className='ans';b.textContent=o.t;b.onclick=()=>answer(b,o.i===q.bonne,t.pi);b.dataset.ok=o.i===q.bonne?'1':'0';box.appendChild(b)})}function recordAnswer(p,q,ok,at){if(genericName(p.name))return;syncPlayer(p);const pr=profileFor(p.name,true),key=String(q.id),old=pr.history[key]||{},level=Math.max(0,Math.min(5,+old.niveau||0));const nextLevel=ok?Math.min(5,level+1):0,days=[1,3,7,21,60];pr.history[key]={vu:(+old.vu||0)+1,echecs:(+old.echecs||0)+(ok?0:1),niveau:nextLevel,derniere:at,dernierResultat:ok?'bonne':'mauvaise',due:ok?at+days[nextLevel-1]*86400000:at};saveProfiles()}function answer(btn,ok,pi){if(locked)return;locked=true;const turn=turns[idx],question=players[pi].quiz[turn.qi];recordAnswer(players[pi],question,ok,Date.now());if(catalogueMode)loadNextExhaustedThemeFiles();document.querySelectorAll('.ans').forEach(b=>{b.disabled=true;if(b.dataset.ok==='1')b.classList.add('ok')});if(ok){players[pi].score++;$('fb').textContent='✅ Bravo ! '+players[pi].name+' marque un point !'}else{btn.classList.add('ko');$('fb').textContent='❌ Raté ! La bonne réponse est en vert.'}updateScores();$('next').textContent=idx===turns.length-1?'Voir le classement 🏆':'Au joueur suivant ➜';$('next').classList.remove('hidden')}function next(){if(++idx>=turns.length)finish();else show()}function finish(){$('game').classList.add('hidden');$('end').classList.remove('hidden');const sorted=players.slice().sort((a,b)=>b.score-a.score),top=sorted[0],ties=sorted.filter(p=>p.score===top.score);$('finalScores').innerHTML=sorted.map((p,i)=>'<span class="score-chip">'+(i===0?'🏆 ':'')+(i+1)+'. '+esc(p.name)+' — '+p.score+' / '+p.quiz.length+'</span>').join('');$('winner').textContent=ties.length>1?'🤝 Égalité entre '+ties.map(p=>p.name).join(', ')+' !':'🏆 Bravo '+top.name+' !';$('msg').textContent='Chacun a joué le même nombre de questions, adaptées à son âge.'}
-$('playerCount').innerHTML=Array.from({length:6},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+(i?' joueurs':' joueur')+'</option>').join('');$('playerCount').onchange=()=>{persistInputs();renderPlayers();saveTeam()};$('nb').oninput=e=>{$('nbv').textContent=e.target.value;count()};$('diff').onchange=count;$('visualOnly').onchange=()=>{if(visualOn())loadVisualFiles();else count()};$('all').onclick=()=>{THEMES.forEach(k=>sel.add(k));build()};$('none').onclick=()=>{sel.clear();build()};$('start').onclick=start;$('next').onclick=next;$('replay').onclick=start;const returnHome=()=>{$('end').classList.add('hidden');$('game').classList.add('hidden');$('home').classList.remove('hidden')};$('home2').onclick=returnHome;$('gameHome').onclick=()=>{if(confirm('Abandonner le quizz en cours ?'))returnHome()};loadProfiles();loadTeam();renderPlayers();
+$('playerCount').innerHTML=Array.from({length:6},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+(i?' joueurs':' joueur')+'</option>').join('');$('playerCount').onchange=()=>{persistInputs();renderPlayers();saveTeam()};$('nb').oninput=e=>{$('nbv').textContent=e.target.value;count()};$('diff').onchange=count;$('visualOnly').onchange=()=>{build();if(visualOn())loadVisualFiles()};$('all').onclick=()=>{THEMES.forEach(k=>sel.add(k));build()};$('none').onclick=()=>{sel.clear();build()};$('start').onclick=start;$('next').onclick=next;$('replay').onclick=start;const returnHome=()=>{$('end').classList.add('hidden');$('game').classList.add('hidden');$('home').classList.remove('hidden')};$('home2').onclick=returnHome;$('gameHome').onclick=()=>{if(confirm('Abandonner le quizz en cours ?'))returnHome()};loadProfiles();loadTeam();renderPlayers();
 /* Chargement des questions : catalogue.json puis le fichier 001 de chaque thème, les suivants à la demande. */
 function validQuestion(q){return q&&Number.isInteger(q.id)&&q.theme&&q.question&&Array.isArray(q.reponses)&&Number.isInteger(q.bonne)}
 async function fetchQuestionFile(path){const r=await fetch(path);if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();if(!Array.isArray(d))throw Error('format JSON inattendu');return d}
@@ -77,9 +73,6 @@ function addQuestions(d){const seen=new Set(QUESTIONS.map(q=>q.id));d.forEach(q=
 let catalogue=null,loadedThemeFiles={},themeLoads=new Set(),catalogueMode=false;const visualLoaded=new Set(),loadedQuestionFiles=new Set();
 async function loadVisualFiles(){if(!catalogueMode||!catalogue||!visualOn())return;const pending=[];for(const entry of catalogue.themes)for(const file of entry.fichiers||[]){if(file.visuel!==true||visualLoaded.has(file.fichier)||loadedQuestionFiles.has(file.fichier))continue;visualLoaded.add(file.fichier);pending.push((async()=>{try{const data=await fetchQuestionFile(file.fichier);addQuestions(data);loadedQuestionFiles.add(file.fichier)}catch(e){visualLoaded.delete(file.fichier);console.warn('Fichier visuel « '+file.fichier+' » inaccessible ('+e.message+')')}})())}await Promise.all(pending);build();count()}
 async function loadNextExhaustedThemeFiles(){if(!catalogueMode||!catalogue||!players.length)return;let changed=false;for(const entry of catalogue.themes){if(!sel.has(entry.nom)||themeLoads.has(entry.slug))continue;const ready=players.some(p=>themeBatchSeen(p,entry.nom));if(!ready)continue;const files=entry.fichiers||[];let loaded=loadedThemeFiles[entry.slug]||0;while(loaded<files.length&&!visualOn()&&files[loaded].visuel===true)loaded++;while(loaded<files.length&&loadedQuestionFiles.has(files[loaded].fichier))loaded++;loadedThemeFiles[entry.slug]=loaded;if(loaded>=files.length)continue;const file=files[loaded];themeLoads.add(entry.slug);try{const data=await fetchQuestionFile(file.fichier);addQuestions(data);loadedQuestionFiles.add(file.fichier);if(file.visuel===true)visualLoaded.add(file.fichier);loadedThemeFiles[entry.slug]=loaded+1;changed=true}catch(e){console.warn('Fichier de thème « '+file.fichier+' » inaccessible ('+e.message+')')}finally{themeLoads.delete(entry.slug)}}if(changed){build();count()}}
-function themeBatchSeen(player,theme){const pr=profileFor(player.name,false);return QUESTIONS.filter(q=>q.theme===theme&&(!pr||!pr.history[String(q.id)])).length===0}
 function loadCatalogueQuestions(){fetch('catalogue.json').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(async data=>{if(!data||!Array.isArray(data.themes))throw Error('format de catalogue inattendu');catalogue=data;catalogueMode=true;THEMES=data.themes.map(t=>t.nom);sel=new Set(THEMES);const first=data.themes.filter(t=>sel.has(t.nom)).map(t=>({slug:t.slug,file:t.fichiers&&t.fichiers[0]})).filter(x=>x.file);await Promise.all(first.map(async x=>{try{addQuestions(await fetchQuestionFile(x.file.fichier));loadedQuestionFiles.add(x.file.fichier);loadedThemeFiles[x.slug]=1;if(x.file.visuel===true)visualLoaded.add(x.file.fichier)}catch(e){console.warn(e)}}));if(visualOn())await loadVisualFiles();catalogueInitialLoading=false;build();count()}).catch(e=>{console.error(e);$('avail').textContent='Impossible de charger le catalogue des questions. '+(e&&e.message?e.message:String(e))})}
-function loadQuestions(){loadCatalogueQuestions()}
-loadQuestions();
-function loadVersion(){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);let shortSha='';fetch('https://api.github.com/repos/NotoriousBig62/Misc/commits?path=QUIZZ&per_page=1',{headers:{Accept:'application/vnd.github+json'},signal:controller.signal}).then(r=>{if(!r.ok)throw Error('API indisponible (HTTP '+r.status+')');return r.json()}).then(d=>{if(!Array.isArray(d)||!d[0]||typeof d[0].sha!=='string')throw Error('Commit indisponible');shortSha=d[0].sha.slice(0,7)}).catch(e=>console.warn('Version GitHub indisponible:',e)).finally(()=>{clearTimeout(timer);$('version').textContent=shortSha||'non disponible'})}loadVersion();
+loadCatalogueQuestions();
 </script></body></html>
