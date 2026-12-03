@@ -1,0 +1,15 @@
+[
+  {
+    "id": 17101,
+    "theme": "Harry Potter",
+    "age": 7,
+    "difficulte": "facile",
+    "visuel": true,
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Round%20glasses.jpg?width=480",
+    "question": "À qui ces lunettes rondes font-elles penser ?",
+    "reponses": ["Harry Potter", "Drago Malefoy", "Hagrid", "Dobby"],
+    "bonne": 0,
+    "generation": false
+  }
+  /* PLACEHOLDER */
+]
