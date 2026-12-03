@@ -27,7 +27,7 @@ function selectionPools(player,difficulty=''){
 }
 /* Toutes les questions qu'un joueur peut recevoir, toutes priorités confondues (utilisé pour le compteur de disponibilité). */
 function eligibleForPlayer(player,difficulty=''){return selectionPools(player,difficulty).flat()}
-function prepareQuizzes(){const requested=Math.min(30,+$('nb').value||10),d=$('diff').value,pools=players.map(p=>selectionPools(p,d)),requestedEach=players.map(p=>Math.min(requested,pools[p?players.indexOf(p):0].reduce((n,x)=>n+x.length,0))),total=Math.min(...requestedEach),covered=(lists,n)=>lists.map(list=>list.reduce((s,x)=>s+x.length,0)>=n);let best=null,complete=false;
+function prepareQuizzes(){const requested=Math.min(30,+$('nb').value||10),d=$('diff').value,pools=players.map(p=>selectionPools(p,d)),requestedEach=players.map(p=>Math.min(requested,pools[p?players.indexOf(p):0].reduce((n,x)=>n+x.length,0))),covered=(lists,n)=>lists.map(list=>list.reduce((s,x)=>s+x.length,0)>=n);let total=Math.min(...requestedEach),best=null,complete=false;
  for(let target=total;target>0&&!complete;target--){
   const trial=[];
   for(const player of players){
