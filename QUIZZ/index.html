@@ -27,16 +27,27 @@ function selectionPools(player,difficulty=''){
 }
 /* Toutes les questions qu'un joueur peut recevoir, toutes priorités confondues (utilisé pour le compteur de disponibilité). */
 function eligibleForPlayer(player,difficulty=''){return selectionPools(player,difficulty).flat()}
-function prepareQuizzes(){const requested=Math.min(30,+$('nb').value||10),d=$('diff').value,pools=players.map(p=>selectionPools(p,d)),requestedEach=players.map(p=>Math.min(requested,pools[p?players.indexOf(p):0].reduce((n,x)=>n+x.length,0))),covered=(lists,n)=>lists.map(list=>list.reduce((s,x)=>s+x.length,0)>=n);let total=Math.min(...requestedEach),best=null,complete=false;
+function isSeen(player,q){const pr=profileFor(player.name,false),h=pr&&pr.history||{};return !!(h[String(q.id)]&&(+h[String(q.id)].vu||0)>0)}
+function prepareQuizzes(){const requested=Math.min(30,+$('nb').value||10),d=$('diff').value,globalUsed=new Set();
+ /* Pioche pour un joueur : questions jamais vues d'abord (jamais proposées à personne dans cette partie), puis déjà vues en dernier recours. */
+ const pickFor=(player,target)=>{
+  const result=[],used=new Set();
+  for(const pool of selectionPools(player,d)){
+   const fresh=shuffle(pool.filter(q=>!used.has(q.id)&&!globalUsed.has(q.id)&&!isSeen(player,q)));
+   const seen=shuffle(pool.filter(q=>!used.has(q.id)&&!globalUsed.has(q.id)&&isSeen(player,q)));
+   for(const q of fresh.concat(seen)){if(result.length>=target)break;used.add(q.id);globalUsed.add(q.id);result.push(q)}
+   if(result.length>=target)break;
+  }
+  return result;
+ };
+ const capacities=players.map(p=>selectionPools(p,d).reduce((n,x)=>n+x.length,0));
+ const requestedEach=players.map((p,i)=>Math.min(requested,capacities[i]));
+ let total=Math.min(...requestedEach),best=null,complete=false;
  for(let target=total;target>0&&!complete;target--){
+  globalUsed.clear();
   const trial=[];
   for(const player of players){
-   const result=[],used=new Set();
-   for(const pool of selectionPools(player,d)){
-    const available=shuffle(pool.filter(q=>!used.has(q.id)));
-    for(const q of available){if(result.length>=target)break;used.add(q.id);result.push(q)}
-    if(result.length>=target)break;
-   }
+   const result=pickFor(player,target);
    if(result.length<target){trial.length=0;break}
    trial.push(result)
   }
