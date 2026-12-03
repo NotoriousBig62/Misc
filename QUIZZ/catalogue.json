@@ -1,5 +1,5 @@
 {
-  "total": 1360,
+  "total": 1347,
   "themes": [
     {
       "nom": "Animaux",
@@ -173,13 +173,13 @@
         },
         {
           "fichier": "questions/harry-potter/harry-potter-visuel-001.json",
-          "nombre": 50,
+          "nombre": 37,
           "ageMin": 7,
           "ageMax": 12,
           "visuel": true
         }
       ],
-      "visuel": 50
+      "visuel": 37
     },
     {
       "nom": "Histoire",
