@@ -49,4 +49,4 @@
   {"id":2048,"theme":"Arts et littérature","age":22,"difficulte":"difficile","question":"Quel écrivain italien a écrit le roman « Le Nom de la rose » ?","reponses":["Italo Calvino","Alberto Moravia","Umberto Eco","Primo Levi"],"bonne":2,"generation":true},
   {"id":2049,"theme":"Arts et littérature","age":8,"difficulte":"facile","question":"Comment appelle-t-on une œuvre décorative composée de petits morceaux de pierre, de verre ou de céramique ?","reponses":["Une gravure","Une fresque","Un vitrail","Une mosaïque"],"bonne":3,"generation":true},
   {"id":2050,"theme":"Arts et littérature","age":11,"difficulte":"moyen","question":"Qui a écrit le roman « Cent ans de solitude » ?","reponses":["Mario Vargas Llosa","Gabriel García Márquez","Carlos Fuentes","Jorge Amado"],"bonne":1,"generation":true}
- ]
+]
