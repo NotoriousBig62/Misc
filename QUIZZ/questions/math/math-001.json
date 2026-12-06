@@ -5,7 +5,7 @@
   {"id": 15004,"theme": "Math","age": 8,"difficulte": "facile","question": "Combien font 3 + 8 ?","reponses": ["12","10","13","11"],"bonne": 3,"generation": false},
   {"id": 15005,"theme": "Math","age": 9,"difficulte": "facile","question": "Un paquet contient 7 crayons. On en ajoute 2. Combien y en a-t-il ?","reponses": ["9","10","8","11"],"bonne": 0,"generation": false},
   {"id": 15006,"theme": "Math","age": 10,"difficulte": "facile","question": "Combien font 15 - 7 ?","reponses": ["9","8","7","10"],"bonne": 1,"generation": false},
-  {"id": 15007,"theme": "Math","age": 11,"difficulte": "facile","question": "Combien font 6 + 9 ?","reponses": ["16","14","15","17"],"bonne": 2,"generation": false},
+  {"id": 15007,"theme": "Math","age": 7,"difficulte": "facile","question": "Combien font 6 + 9 ?","reponses": ["16","14","15","17"],"bonne": 2,"generation": false},
   {"id": 15008,"theme": "Math","age": 12,"difficulte": "facile","question": "Combien font 20 - 8 ?","reponses": ["13","11","14","12"],"bonne": 3,"generation": false},
   {"id": 15009,"theme": "Math","age": 13,"difficulte": "facile","question": "Combien font 5 × 3 ?","reponses": ["15","16","14","17"],"bonne": 0,"generation": false},
   {"id": 15010,"theme": "Math","age": 14,"difficulte": "facile","question": "Combien font 18 ÷ 3 ?","reponses": ["7","6","5","8"],"bonne": 1,"generation": false},
