@@ -1,0 +1,382 @@
+[
+  {"id":19001,"theme":"Dinosaures","age":4,"difficulte":"facile","question":"Quel nom désigne l’étude des fossiles et des êtres vivants du passé ?","reponses":["La paléontologie","L’ornithologie","La botanique","La volcanologie"],"bonne":0,"generation":false},
+  {"id":19002,"theme":"Dinosaures","age":5,"difficulte":"facile","question":"À quelle ère géologique les dinosaures ont-ils vécu principalement ?","reponses":["L’ère Paléozoïque","L’ère Mésozoïque","L’ère Cénozoïque","L’ère Précambrienne"],"bonne":1,"generation":false},
+  {"id":19003,"theme":"Dinosaures","age":6,"difficulte":"facile","question":"Comment appelle-t-on les restes ou traces d’êtres vivants conservés dans les roches ?","reponses":["Des cristaux","Des fossiles","Des météorites","Des stalactites"],"bonne":1,"generation":false},
+  {"id":19004,"theme":"Dinosaures","age":7,"difficulte":"facile","question":"Le Tricératops se reconnaît notamment à ses trois cornes et à quoi ?","reponses":["Une grande collerette osseuse","Une voile sur le dos","Un long bec de canard","Une massue au bout de la queue"],"bonne":0,"generation":false},
+  {"id":19005,"theme":"Dinosaures","age":8,"difficulte":"facile","question":"De quoi se nourrissait principalement le Tyrannosaurus rex ?","reponses":["De feuilles uniquement","D’autres animaux","De plancton","De bois mort uniquement"],"bonne":1,"generation":false},
+  {"id":19006,"theme":"Dinosaures","age":9,"difficulte":"facile","question":"Quel groupe de dinosaures comprenait des espèces herbivores au long cou comme le Diplodocus ?","reponses":["Les ankylosaures","Les dromaeosauridés","Les sauropodes","Les hadrosaures"],"bonne":2,"generation":false},
+  {"id":19007,"theme":"Dinosaures","age":10,"difficulte":"facile","question":"À quelle période géologique appartient le Tyrannosaurus rex ?","reponses":["Au Trias inférieur","Au Jurassique inférieur","Au Crétacé supérieur","Au Permien supérieur"],"bonne":2,"generation":false},
+  {"id":19008,"theme":"Dinosaures","age":11,"difficulte":"facile","question":"Que mangeait surtout le Stegosaurus ?","reponses":["Des poissons","Des insectes uniquement","Des œufs de dinosaures uniquement","Des végétaux"],"bonne":3,"generation":false},
+  {"id":19009,"theme":"Dinosaures","age":12,"difficulte":"facile","question":"Quel animal actuel est considéré par les scientifiques comme un dinosaure vivant ?","reponses":["L’oiseau","Le crocodile","Le lézard","La tortue"],"bonne":0,"generation":false},
+  {"id":19010,"theme":"Dinosaures","age":13,"difficulte":"facile","question":"Comment nomme-t-on les dinosaures qui mangeaient des plantes ?","reponses":["Carnivores","Herbivores","Piscivores","Insectivores"],"bonne":1,"generation":false},
+  {"id":19011,"theme":"Dinosaures","age":14,"difficulte":"facile","question":"Quel est le sens du nom « Triceratops » ?","reponses":["Lézard à deux queues","Pied de géant","Visage à trois cornes","Dent de pierre"],"bonne":2,"generation":false},
+  {"id":19012,"theme":"Dinosaures","age":15,"difficulte":"facile","question":"Les dinosaures non aviens se sont éteints lors d’une extinction de masse survenue il y a environ…","reponses":["6 millions d’années","660 000 ans","660 millions d’années","66 millions d’années"],"bonne":3,"generation":false},
+  {"id":19013,"theme":"Dinosaures","age":16,"difficulte":"facile","question":"Quel grand groupe de reptiles marins contemporains des dinosaures n’était pas constitué de dinosaures ?","reponses":["Les plésiosaures","Les sauropodes","Les théropodes","Les ornithopodes"],"bonne":0,"generation":false},
+  {"id":19014,"theme":"Dinosaures","age":17,"difficulte":"facile","question":"À quoi servaient probablement les plaques osseuses du Stegosaurus ?","reponses":["À voler","À plusieurs fonctions possibles, notamment la parade et la thermorégulation","À creuser des terriers profonds","À mâcher les aliments"],"bonne":1,"generation":false},
+  {"id":19015,"theme":"Dinosaures","age":18,"difficulte":"facile","question":"Quel scientifique a donné son nom au Tyrannosaurus rex en 1905 ?","reponses":["Charles Darwin","Mary Anning","Henry Fairfield Osborn","Richard Owen"],"bonne":2,"generation":false},
+  {"id":19016,"theme":"Dinosaures","age":19,"difficulte":"facile","question":"Comment appelle-t-on les empreintes fossilisées laissées par un animal ?","reponses":["Des traces fossiles","Des coprolithes","Des moulages de crâne","Des ammonites"],"bonne":0,"generation":false},
+  {"id":19017,"theme":"Dinosaures","age":20,"difficulte":"facile","question":"Quel mot complète le nom du dinosaure « Velociraptor » : il signifie approximativement « voleur… » ?","reponses":["Géant","Rapide","À cornes","Marin"],"bonne":1,"generation":false},
+  {"id":19018,"theme":"Dinosaures","age":22,"difficulte":"moyen","question":"Quelle période vient après le Trias et avant le Crétacé ?","reponses":["Le Permien","Le Paléogène","Le Jurassique","Le Cambrien"],"bonne":2,"generation":false},
+  {"id":19019,"theme":"Dinosaures","age":24,"difficulte":"moyen","question":"Dans quel pays se trouve la formation de Morrison, célèbre pour ses fossiles jurassiques ?","reponses":["En Égypte","En Inde","Au Japon","Aux États-Unis"],"bonne":3,"generation":false},
+  {"id":19020,"theme":"Dinosaures","age":26,"difficulte":"moyen","question":"Quelle particularité caractérise les ankylosaures comme Ankylosaurus ?","reponses":["Une armure osseuse et souvent une massue caudale","Un très long cou et des pattes avant plus longues","Des ailes membraneuses","Une crête creuse servant de trompette"],"bonne":0,"generation":false},
+  {"id":19021,"theme":"Dinosaures","age":28,"difficulte":"moyen","question":"Quel dinosaure à bec de canard est célèbre pour sa crête creuse ?","reponses":["Brachiosaurus","Parasaurolophus","Allosaurus","Compsognathus"],"bonne":1,"generation":false},
+  {"id":19022,"theme":"Dinosaures","age":30,"difficulte":"moyen","question":"Quel paléontologue américain a découvert des fossiles dans l’Ouest américain lors des « guerres des os » ?","reponses":["Louis Pasteur","Alfred Wegener","Othniel Charles Marsh","Georges Cuvier"],"bonne":2,"generation":false},
+  {"id":19023,"theme":"Dinosaures","age":32,"difficulte":"moyen","question":"Le fossile célèbre « Sue », un squelette presque complet de T. rex, est conservé dans quel musée ?","reponses":["Louvre de Paris","British Museum de Londres","Musée du Prado de Madrid","Field Museum de Chicago"],"bonne":3,"generation":false},
+  {"id":19024,"theme":"Dinosaures","age":34,"difficulte":"moyen","question":"Quel nom donne-t-on aux excréments fossilisés ?","reponses":["Coprolithes","Ammonites","Stromatolites","Mégalithes"],"bonne":0,"generation":false},
+  {"id":19025,"theme":"Dinosaures","age":36,"difficulte":"moyen","question":"Les oiseaux appartiennent à quelle branche de dinosaures ?","reponses":["Les sauropodes","Les théropodes","Les cératopsiens","Les ankylosaures"],"bonne":1,"generation":false},
+  {"id":19026,"theme":"Dinosaures","age":38,"difficulte":"moyen","question":"À quelle période vivait le célèbre dinosaure à plumes Archaeopteryx ?","reponses":["Au Trias inférieur","Au Crétacé supérieur","Au Jurassique supérieur","Au Paléocène"],"bonne":2,"generation":false},
+  {"id":19027,"theme":"Dinosaures","age":40,"difficulte":"moyen","question":"Quel grand herbivore du Crétacé possédait une large collerette et trois cornes faciales ?","reponses":["Iguanodon","Stegosaurus","Plateosaurus","Triceratops"],"bonne":3,"generation":false},
+  {"id":19028,"theme":"Dinosaures","age":42,"difficulte":"moyen","question":"Quel évènement est principalement associé à l’extinction des dinosaures non aviens il y a 66 millions d’années ?","reponses":["L’impact d’un astéroïde à Chicxulub, avec des bouleversements environnementaux","Une éruption unique du Vésuve","La dérive des continents s’est arrêtée","L’apparition des premiers mammifères"],"bonne":0,"generation":false},
+  {"id":19029,"theme":"Dinosaures","age":44,"difficulte":"moyen","question":"Quel dinosaure a été parmi les premiers dont la science moderne a décrit des fossiles, en 1824 ?","reponses":["Tyrannosaurus","Megalosaurus","Velociraptor","Spinosaurus"],"bonne":1,"generation":false},
+  {"id":19030,"theme":"Dinosaures","age":46,"difficulte":"moyen","question":"À quoi correspond le nom « Brachiosaurus » ?","reponses":["Lézard à trois cornes","Lézard rapide","Lézard à bras","Lézard cuirassé"],"bonne":2,"generation":false},
+  {"id":19031,"theme":"Dinosaures","age":50,"difficulte":"moyen","question":"Quels indices peuvent aider à déterminer si un dinosaure était carnivore ?","reponses":["La couleur de sa peau fossilisée","Le nombre de ses vertèbres seulement","La taille de ses œufs uniquement","La forme des dents et des mâchoires, entre autres indices"],"bonne":3,"generation":false},
+  {"id":19032,"theme":"Dinosaures","age":54,"difficulte":"moyen","question":"Quel grand dinosaure carnivore du Crétacé avait un museau allongé et vivait près des milieux aquatiques ?","reponses":["Spinosaurus","Stegosaurus","Triceratops","Apatosaurus"],"bonne":0,"generation":false},
+  {"id":19033,"theme":"Dinosaures","age":60,"difficulte":"moyen","question":"Les fossiles de dinosaures sont le plus souvent découverts dans quel type de roche ?","reponses":["Les roches volcaniques fondues","Les roches sédimentaires","Le granite profond","Le verre naturel"],"bonne":1,"generation":false},
+  {"id":19034,"theme":"Dinosaures","age":65,"difficulte":"moyen","question":"Quel énoncé sur la taille des dinosaures est exact ?","reponses":["Tous dépassaient 10 mètres","Aucun ne mesurait moins d’un mètre","Leurs tailles variaient énormément, de petites espèces à des géants","Les carnivores étaient toujours plus grands que les herbivores"],"bonne":2,"generation":false},
+  {"id":19035,"theme":"Dinosaures","age":68,"difficulte":"difficile","question":"Quel dinosaure fut nommé d’après les fossiles découverts par Mary Anning à Lyme Regis, avant d’être reclassé comme reptile marin ?","reponses":["Iguanodon","Compsognathus","Deinonychus","Plesiosaurus"],"bonne":3,"generation":false},
+  {"id":19036,"theme":"Dinosaures","age":70,"difficulte":"difficile","question":"Quel paléontologue britannique a introduit le terme « Dinosauria » en 1842 ?","reponses":["Richard Owen","William Buckland","Edward Drinker Cope","Gideon Mantell"],"bonne":0,"generation":false},
+  {"id":19037,"theme":"Dinosaures","age":72,"difficulte":"difficile","question":"Dans quel pays ont été découverts les premiers fossiles décrits d’Iguanodon par Gideon Mantell ?","reponses":["En Mongolie","En Angleterre","En Argentine","Au Maroc"],"bonne":1,"generation":false},
+  {"id":19038,"theme":"Dinosaures","age":74,"difficulte":"difficile","question":"Quel site de Mongolie est célèbre pour la découverte de fossiles de Velociraptor et Protoceratops ?","reponses":["La vallée de la Loire","Le désert d’Atacama","Les falaises flamboyantes de Bayanzag","La formation de Hell Creek"],"bonne":2,"generation":false},
+  {"id":19039,"theme":"Dinosaures","age":76,"difficulte":"difficile","question":"Dans quelle formation géologique a été trouvé le fossile de T. rex « Sue » ?","reponses":["La formation de Burgess","La formation de Solnhofen","La formation de Morrison","La formation de Hell Creek"],"bonne":3,"generation":false},
+  {"id":19040,"theme":"Dinosaures","age":78,"difficulte":"difficile","question":"Quelle structure osseuse, parfois préservée chez les théropodes et les oiseaux fossiles, correspond à l’os du souhait ?","reponses":["La furcula","Le tibia","Le sacrum","L’ilium"],"bonne":0,"generation":false},
+  {"id":19041,"theme":"Dinosaures","age":80,"difficulte":"difficile","question":"Quelle est la conclusion actuelle concernant les « dinosaures » et la classification cladistique ?","reponses":["Les oiseaux sont des reptiles marins sans lien avec les dinosaures","Les oiseaux sont des dinosaures théropodes survivants","Les ptérosaures sont les ancêtres directs de tous les dinosaures","Les mammifères font partie des dinosaures"],"bonne":1,"generation":false},
+  {"id":19042,"theme":"Dinosaures","age":82,"difficulte":"difficile","question":"Lequel de ces dinosaures est généralement classé parmi les théropodes ?","reponses":["Apatosaurus","Triceratops","Allosaurus","Edmontosaurus"],"bonne":2,"generation":false},
+  {"id":19043,"theme":"Dinosaures","age":84,"difficulte":"difficile","question":"Qu’appelle-t-on un « taxon-poubelle » en paléontologie historique ?","reponses":["Une espèce dont les fossiles sont toujours trouvés dans des déchets","Un groupe d’animaux exclusivement charognards","Un classement réservé aux œufs fossiles","Un nom autrefois attribué à des fossiles très divers, ensuite réévalué"],"bonne":3,"generation":false},
+  {"id":19044,"theme":"Dinosaures","age":86,"difficulte":"difficile","question":"Quel indice a contribué à établir le lien évolutif entre dinosaures théropodes et oiseaux ?","reponses":["Des similitudes anatomiques et des fossiles de théropodes à plumes","La présence de branchies chez les deux groupes","Des empreintes identiques dans la lave","La découverte d’oiseaux dans des nids de T. rex"],"bonne":0,"generation":false},
+  {"id":19045,"theme":"Dinosaures","age":88,"difficulte":"difficile","question":"Quel genre de dinosaure est célèbre pour avoir été représenté avec des plaques dorsales avant que sa posture réelle soit mieux comprise ?","reponses":["Microraptor","Stegosaurus","Gallimimus","Coelophysis"],"bonne":1,"generation":false},
+  {"id":19046,"theme":"Dinosaures","age":90,"difficulte":"difficile","question":"Quelle limite marque l’extinction Crétacé-Paléogène ?","reponses":["La fin du Jurassique et le début du Crétacé","La fin du Trias et le début du Jurassique","La fin du Crétacé et le début du Paléogène","La fin du Paléozoïque et le début du Mésozoïque"],"bonne":2,"generation":false},
+  {"id":19047,"theme":"Dinosaures","age":92,"difficulte":"difficile","question":"Quel phénomène a suivi l’impact de Chicxulub et a contribué à perturber les écosystèmes ?","reponses":["Une hausse durable de l’oxygène sans changement climatique","La disparition instantanée de toute activité volcanique","La formation immédiate des chaînes alpines","Obscurcissement de l’atmosphère et perturbation de la photosynthèse"],"bonne":3,"generation":false},
+  {"id":19048,"theme":"Dinosaures","age":94,"difficulte":"difficile","question":"Quel genre de dinosaure ornithopode est associé aux premières descriptions de fossiles d’« Iguanodon » ?","reponses":["Iguanodon","Diplodocus","Dimetrodon","Pteranodon"],"bonne":0,"generation":false},
+  {"id":19049,"theme":"Dinosaures","age":96,"difficulte":"difficile","question":"Quelle affirmation sur la reproduction des dinosaures est étayée par les fossiles ?","reponses":["Tous donnaient naissance à des petits vivants","De nombreux dinosaures pondaient des œufs, parfois conservés en nids","Aucun nid fossile n’a été découvert","Les œufs de dinosaures avaient tous la même forme et taille"],"bonne":1,"generation":false},
+  {"id":19050,"theme":"Dinosaures","age":99,"difficulte":"difficile","question":"Comment se nomme l’intervalle de temps géologique débutant après l’extinction Crétacé-Paléogène ?","reponses":["Le Jurassique","Le Trias","Le Paléogène","Le Dévonien"],"bonne":2,"generation":false}
+]
+{
+  "total": 1447,
+  "themes": [
+    {
+      "nom": "Animaux",
+      "slug": "animaux",
+      "nombre": 100,
+      "fichiers": [
+        {
+          "fichier": "questions/animaux/animaux-001.json",
+          "nombre": 50,
+          "ageMin": 4,
+          "ageMax": 60
+        },
+        {
+          "fichier": "questions/animaux/animaux-002.json",
+          "nombre": 50,
+          "ageMin": 4,
+          "ageMax": 60
+        },
+        {
+          "fichier": "questions/animaux/animaux-visuel-001.json",
+          "nombre": 50,
+          "ageMin": 6,
+          "ageMax": 60,
+          "visuel": true
+        }
+      ],
+      "visuel": 50
+    },
+    {
+      "nom": "Arts et littérature",
+      "slug": "arts-et-litterature",
+      "nombre": 50,
+      "fichiers": [
+        {
+          "fichier": "questions/arts-et-litterature/arts-et-litterature-001.json",
+          "nombre": 50,
+          "ageMin": 4,
+          "ageMax": 60
+        }
+      ],
+      "visuel": 0
+    },
+    {
+      "nom": "Cinéma et musique",
+      "slug": "cinema-et-musique",
+      "nombre": 50,
+      "fichiers": [
+        {
+          "fichier": "questions/cinema-et-musique/cinema-et-musique-001.json",
+          "nombre": 50,
+          "ageMin": 7,
+          "ageMax": 62
+        }
+      ],
+      "visuel": 0
+    },
+    {
+      "nom": "Corps humain",
+      "slug": "corps-humain",
+      "nombre": 50,
+      "fichiers": [
+        {
+          "fichier": "questions/corps-humain/corps-humain-001.json",
+          "nombre": 50,
+          "ageMin": 4,
+          "ageMax": 55
+        }
+      ],
+      "visuel": 0
+    },
+    {
+      "nom": "Culture générale",
+      "slug": "culture-generale",
+      "nombre": 400,
+      "fichiers": [
+        {
+          "fichier": "questions/culture-generale/culture-generale-001.json",
+          "nombre": 50,
+          "ageMin": 4,
+          "ageMax": 52
+        },
+        {
+          "fichier": "questions/culture-generale/culture-generale-002.json",
+          "nombre": 50,
+          "ageMin": 4,
+          "ageMax": 62
+        },
+        {
+          "fichier": "questions/culture-generale/culture-generale-003.json",
+          "nombre": 50,
+          "ageMin": 13,
+          "ageMax": 60
+        },
+        {
+          "fichier": "questions/culture-generale/culture-generale-004.json",
+          "nombre": 50,
+          "ageMin": 11,
+          "ageMax": 63
+        },
+        {
+          "fichier": "questions/culture-generale/culture-generale-005.json",
+          "nombre": 50,
+          "ageMin": 11,
+          "ageMax": 63
+        },
+        {
+          "fichier": "questions/culture-generale/culture-generale-006.json",
+          "nombre": 50,
+          "ageMin": 7,
+          "ageMax": 63
+        },
+        {
+          "fichier": "questions/culture-generale/culture-generale-007.json",
+          "nombre": 50,
+          "ageMin": 7,
+          "ageMax": 60
+        },
+        {
+          "fichier": "questions/culture-generale/culture-generale-008.json",
+          "nombre": 50,
+          "ageMin": 7,
+          "ageMax": 60
+        }
+      ],
+      "visuel": 0
+    },
+    {
+      "nom": "Dinosaures",
+      "slug": "dinosaures",
+      "nombre": 50,
+      "fichiers": [
+        {
+          "fichier": "questions/dinosaures/dinosaures-001.json",
+          "nombre": 50,
+          "ageMin": 4,
+          "ageMax": 99
+        }
+      ],
+      "visuel": 0
+    },
+    {
+      "nom": "Disney",
+      "slug": "disney",
+      "nombre": 50,
+      "fichiers": [
+        {
+          "fichier": "questions/disney/disney-001.json",
+          "nombre": 50,
+          "ageMin": 4,
+          "ageMax": 99
+        }
+      ],
+      "visuel": 0
+    },
+    {
+      "nom": "Espace",
+      "slug": "espace",
+      "nombre": 50,
+      "fichiers": [
+        {
+          "fichier": "questions/espace/espace-001.json",
+          "nombre": 50,
+          "ageMin": 5,
+          "ageMax": 60
+        }
+      ],
+      "visuel": 0
+    },
+    {
+      "nom": "Géographie",
+      "slug": "geographie",
+      "nombre": 50,
+      "fichiers": [
+        {
+          "fichier": "questions/geographie/geographie-001.json",
+          "nombre": 50,
+          "ageMin": 6,
+          "ageMax": 61
+        }
+      ],
+      "visuel": 0
+    },
+    {
+      "nom": "Harry Potter",
+      "slug": "harry-potter",
+      "nombre": 100,
+      "fichiers": [
+        {
+          "fichier": "questions/harry-potter/harry-potter-001.json",
+          "nombre": 50,
+          "ageMin": 7,
+          "ageMax": 12
+        },
+        {
+          "fichier": "questions/harry-potter/harry-potter-002.json",
+          "nombre": 50,
+          "ageMin": 7,
+          "ageMax": 12
+        },
+        {
+          "fichier": "questions/harry-potter/harry-potter-visuel-001.json",
+          "nombre": 37,
+          "ageMin": 7,
+          "ageMax": 12,
+          "visuel": true
+        }
+      ],
+      "visuel": 37
+    },
+    {
+      "nom": "Histoire",
+      "slug": "histoire",
+      "nombre": 100,
+      "fichiers": [
+        {
+          "fichier": "questions/histoire/histoire-001.json",
+          "nombre": 29,
+          "ageMin": 8,
+          "ageMax": 99
+        },
+        {
+          "fichier": "questions/histoire/histoire-002.json",
+          "nombre": 21,
+          "ageMin": 7,
+          "ageMax": 45
+        }
+      ],
+      "visuel": 0
+    },
+    {
+      "nom": "Langues étrangères",
+      "slug": "langues-etrangeres",
+      "nombre": 50,
+      "fichiers": [
+        {
+          "fichier": "questions/langues-etrangeres/langues-etrangeres-001.json",
+          "nombre": 50,
+          "ageMin": 7,
+          "ageMax": 35,
+          "visuel": true
+        }
+      ],
+      "visuel": 50
+    },
+    {
+      "nom": "Math",
+      "slug": "math",
+      "nombre": 100,
+      "fichiers": [
+        {
+          "fichier": "questions/math/math-001.json",
+          "nombre": 50,
+          "ageMin": 5,
+          "ageMax": 60
+        },
+        {
+          "fichier": "questions/math/math-002.json",
+          "nombre": 50,
+          "ageMin": 7,
+          "ageMax": 45
+        }
+      ],
+      "visuel": 0
+    },
+    {
+      "nom": "Musique",
+      "slug": "musique",
+      "nombre": 50,
+      "fichiers": [
+        {
+          "fichier": "questions/musique/musique-001.json",
+          "nombre": 50,
+          "ageMin": 7,
+          "ageMax": 99
+        }
+      ],
+      "visuel": 0
+    },
+    {
+      "nom": "Nature",
+      "slug": "nature",
+      "nombre": 100,
+      "fichiers": [
+        {
+          "fichier": "questions/nature/nature-001.json",
+          "nombre": 50,
+          "ageMin": 4,
+          "ageMax": 60
+        },
+        {
+          "fichier": "questions/nature/nature-002.json",
+          "nombre": 50,
+          "ageMin": 4,
+          "ageMax": 60
+        }
+      ],
+      "visuel": 0
+    },
+    {
+      "nom": "Sciences",
+      "slug": "sciences",
+      "nombre": 50,
+      "fichiers": [
+        {
+          "fichier": "questions/sciences/sciences-001.json",
+          "nombre": 50,
+          "ageMin": 5,
+          "ageMax": 60
+        }
+      ],
+      "visuel": 0
+    },
+    {
+      "nom": "Sport",
+      "slug": "sport",
+      "nombre": 50,
+      "fichiers": [
+        {
+          "fichier": "questions/sport/sport-001.json",
+          "nombre": 50,
+          "ageMin": 4,
+          "ageMax": 63
+        }
+      ],
+      "visuel": 0
+    }
+  ]
+}
