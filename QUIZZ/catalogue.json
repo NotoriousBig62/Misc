@@ -1,5 +1,5 @@
 {
-  "total": 1347,
+  "total": 1397,
   "themes": [
     {
       "nom": "Animaux",
@@ -271,32 +271,4 @@
       "visuel": 0
     },
     {
-      "nom": "Sciences",
-      "slug": "sciences",
-      "nombre": 50,
-      "fichiers": [
-        {
-          "fichier": "questions/sciences/sciences-001.json",
-          "nombre": 50,
-          "ageMin": 5,
-          "ageMax": 60
-        }
-      ],
-      "visuel": 0
-    },
-    {
-      "nom": "Sport",
-      "slug": "sport",
-      "nombre": 50,
-      "fichiers": [
-        {
-          "fichier": "questions/sport/sport-001.json",
-          "nombre": 50,
-          "ageMin": 4,
-          "ageMax": 63
-        }
-      ],
-      "visuel": 0
-    }
-  ]
-}
+      "nom": 
