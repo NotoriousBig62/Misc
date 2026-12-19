@@ -29,10 +29,17 @@ function validerReponse() {
         score++;
         document.getElementById('score').textContent = 'Score : ' + score;
         document.getElementById('portee').textContent = serie[(index + 1) % serie.length];
+        document.getElementById('portee').classList.add('correct');
+        setTimeout(() => {
+            document.getElementById('portee').classList.remove('correct');
+        }, 1000);
     } else {
         erreurs++;
         document.getElementById('erreurs').textContent = 'Erreurs : ' + erreurs;
         document.getElementById('portee').classList.add('faux');
+        setTimeout(() => {
+            document.getElementById('portee').classList.remove('faux');
+        }, 1000);
     }
 }
 
