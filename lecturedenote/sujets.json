@@ -49,7 +49,7 @@
     "depend_de": [
       5
     ],
-    "statut": "echec"
+    "statut": "a_faire"
   },
   {
     "id": 7,
@@ -112,7 +112,7 @@
     "depend_de": [
       11
     ],
-    "statut": "a_faire"
+    "statut": "fait"
   },
   {
     "id": 14,
@@ -138,6 +138,81 @@
     "description": "Dans index.html, un bouton d'id rejouer. Dans app.js, au clic, position repasse à 0, la div fin est vidée et afficherSerie() est rappelée.",
     "depend_de": [
       15
+    ],
+    "statut": "a_faire"
+  },
+  {
+    "id": 17,
+    "titre": "Score affiché",
+    "description": "Dans index.html, ajoute <p id=\"score\">Score : 0</p> sous le h1. Dans app.js, ajoute let score = 0 et une fonction majScore() qui écrit \"Score : \" + score dans #score. Appelle majScore() au chargement. Ne modifie rien d'autre.",
+    "depend_de": [
+      11
+    ],
+    "statut": "a_faire"
+  },
+  {
+    "id": 18,
+    "titre": "Score sur bonne réponse",
+    "description": "Dans app.js, dans le gestionnaire de clic des boutons de note, quand la réponse est bonne, fais score = score + 1 puis appelle majScore(). Ne modifie rien d'autre.",
+    "depend_de": [
+      17
+    ],
+    "statut": "a_faire"
+  },
+  {
+    "id": 19,
+    "titre": "Compteur d'erreurs",
+    "description": "Dans index.html, ajoute <p id=\"erreurs\">Erreurs : 0</p> sous #score. Dans app.js, ajoute let erreurs = 0 et une fonction majErreurs(). Quand la réponse est fausse, erreurs augmente de 1 puis majErreurs() est appelée. Appelle majErreurs() au chargement. Ne modifie rien d'autre.",
+    "depend_de": [
+      18
+    ],
+    "statut": "a_faire"
+  },
+  {
+    "id": 20,
+    "titre": "Score final",
+    "description": "Dans app.js, quand position atteint SERIE.length, le texte de la div #fin devient \"Bravo ! Erreurs : \" + erreurs. Ne modifie rien d'autre.",
+    "depend_de": [
+      15,
+      19
+    ],
+    "statut": "a_faire"
+  },
+  {
+    "id": 21,
+    "titre": "Rejouer remet les compteurs à zéro",
+    "description": "Dans app.js, au clic sur #rejouer, score et erreurs repassent à 0 puis majScore() et majErreurs() sont appelées. Ne modifie rien d'autre.",
+    "depend_de": [
+      16,
+      19
+    ],
+    "statut": "a_faire"
+  },
+  {
+    "id": 22,
+    "titre": "Masquer Valider",
+    "description": "Dans index.html, ajoute l'attribut hidden au bouton Valider. Ne modifie rien d'autre.",
+    "depend_de": [
+      5
+    ],
+    "statut": "a_faire"
+  },
+  {
+    "id": 23,
+    "titre": "Série aléatoire",
+    "description": "Dans app.js, ajoute une fonction melanger(tableau) qui renvoie une copie mélangée. Remplace const SERIE par let SERIE et initialise-la avec melanger([\"Do\",\"Ré\",\"Mi\",\"Fa\",\"Sol\",\"La\",\"Si\"]). Ne modifie rien d'autre.",
+    "depend_de": [
+      11
+    ],
+    "statut": "a_faire"
+  },
+  {
+    "id": 24,
+    "titre": "Rejouer remélange",
+    "description": "Dans app.js, au clic sur #rejouer, SERIE est remélangée avec melanger() avant l'appel de afficherSerie(). Ne modifie rien d'autre.",
+    "depend_de": [
+      23,
+      16
     ],
     "statut": "a_faire"
   }

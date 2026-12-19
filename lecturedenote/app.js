@@ -49,6 +49,13 @@ document.getElementById("boutons").addEventListener("click", function(event) {
             position = (position + 1) % SERIE.length;
             afficherNote(SERIE[position]);
             afficherSerie();
+        } else {
+            const spans = document.querySelectorAll("#serie span");
+            spans.forEach(span => span.classList.remove("courante", "ok", "faux"));
+            spans[position].classList.add("courante", "faux");
+            position = (position + 1) % SERIE.length;
+            afficherNote(SERIE[position]);
+            afficherSerie();
         }
     }
 });
