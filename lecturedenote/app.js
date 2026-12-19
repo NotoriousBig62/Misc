@@ -22,9 +22,12 @@ function afficherNote(nom) {
 // Afficher la série de notes
 function afficherSerie() {
     const serieDiv = document.getElementById("serie");
-    SERIE.forEach(note => {
+    SERIE.forEach((note, index) => {
         const span = document.createElement("span");
         span.textContent = note + " ";
+        if (index === position) {
+            span.classList.add("courante");
+        }
         serieDiv.appendChild(span);
     });
 }
@@ -38,4 +41,5 @@ afficherSerie();
 document.getElementById("valider").addEventListener("click", function() {
     position = (position + 1) % SERIE.length;
     afficherNote(SERIE[position]);
+    afficherSerie();
 });

@@ -9,3 +9,7 @@
     border: 1px solid #000; /* Bordure fine */
     padding: 5px; /* Padding */
 }
+
+.courante {
+    background-color: yellow; /* Fond jaune */
+}
