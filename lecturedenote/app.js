@@ -1,85 +1,61 @@
-// Créer les boutons dans le div avec l'id "boutons"
-function creerBoutons() {
-    const boutons = ["Do", "Ré", "Mi", "Fa", "Sol", "La", "Si"];
-    const boutonsDiv = document.getElementById("boutons");
+document.addEventListener('DOMContentLoaded', () => {
+    creerBoutons();
+    creerSerie();
+    initCompteur();
+    initRejouer();
+});
 
-    boutons.forEach(boutonTexte => {
-        const bouton = document.createElement("button");
-        bouton.textContent = boutonTexte;
+function creerBoutons() {
+    const boutonsDiv = document.getElementById('boutons');
+    ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'].forEach(note => {
+        const bouton = document.createElement('button');
+        bouton.textContent = note;
+        bouton.addEventListener('click', () => {
+            validerReponse(note);
+        });
         boutonsDiv.appendChild(bouton);
     });
 }
 
-// Afficher la note 'Do' au chargement
-const SERIE = ["Do","Ré","Mi","Fa","Sol","La","Si"];
-let position = 0;
-let bonnesReponses = 0;
-let score = 0;
-
-function afficherNote(nom) {
-    const portee = document.getElementById("portee");
-    portee.textContent = nom;
-}
-
-function majScore() {
-    const scoreElement = document.getElementById("score");
-    scoreElement.textContent = "Score : " + score;
-}
-
-// Appel initial pour afficher le score
-majScore();
-
-function afficherSerie() {
-    const serieDiv = document.getElementById("serie");
-    serieDiv.innerHTML = "";
-    SERIE.forEach(note => {
-        const span = document.createElement("span");
+function creerSerie() {
+    const serieDiv = document.getElementById('serie');
+    ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'].forEach(note => {
+        const span = document.createElement('span');
         span.textContent = note;
-        if (SERIE.indexOf(note) === position) {
-            span.classList.add("courante");
-        }
+        span.classList.add('note');
         serieDiv.appendChild(span);
     });
 }
 
-function validerReponse() {
-    const boutons = document.querySelectorAll("#boutons button");
-    boutons.forEach(bouton => {
-        bouton.disabled = true;
+function initCompteur() {
+    let compteur = 0;
+    const compteurDiv = document.getElementById('compteur');
+    compteurDiv.textContent = `${compteur} / 7`;
+    return compteurDiv;
+}
+
+function initRejouer() {
+    const rejouerBtn = document.getElementById('rejouer');
+    rejouerBtn.addEventListener('click', () => {
+        location.reload();
     });
+}
 
-    const reponse = boutons[position].textContent;
-    if (reponse === SERIE[position]) {
-        bonnesReponses++;
-        score++;
+function validerReponse(note) {
+    const serieSpans = document.querySelectorAll('#serie span');
+    const index = Array.from(serieSpans).indexOf(document.querySelector(`span.note:not(.courante)`));
+    if (index !== -1 && serieSpans[index].textContent === note) {
+        serieSpans[index].classList.add('courante');
+        serieSpans[index].classList.add('bonne');
+        majScore();
     } else {
-        score--;
-    }
-
-    majScore();
-    afficherNote(reponse);
-    position++;
-    if (position < SERIE.length) {
-        afficherSerie();
-    } else {
-        afficherFin();
+        serieSpans[index].classList.add('courante');
+        serieSpans[index].classList.add('faux');
     }
 }
 
-function afficherFin() {
-    const portee = document.getElementById("portee");
-    portee.textContent = "Fin du jeu !";
-    const boutons = document.querySelectorAll("#boutons button");
-    boutons.forEach(bouton => {
-        bouton.disabled = true;
-    });
-    const finDiv = document.getElementById("fin");
-    finDiv.textContent = "Score final : " + score;
+function majScore() {
+    const scoreDiv = document.getElementById('score');
+    const score = parseInt(scoreDiv.textContent.split(' : ')[1]);
+    scoreDiv.textContent = `Score : ${score + 1}`;
 }
-
-// Ajouter un écouteur d'événement pour le bouton Valider
-document.getElementById("valider").addEventListener("click", validerReponse);
-
-// Initialiser le jeu
-creerBoutons();
-afficherSerie();

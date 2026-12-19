@@ -2,37 +2,16 @@
 
 #serie {
     display: flex;
-    gap: 10px; /* Espace entre les notes */
+    gap: 10px;
+    margin-bottom: 20px;
 }
 
-#serie span {
-    border: 1px solid #000; /* Bordure fine */
-    padding: 5px; /* Padding */
-}
-
-.courante {
-    background-color: yellow; /* Fond jaune */
-}
-
-.ok {
-    background-color: lightgreen; /* Fond vert clair */
-}
-
-.faux {
-    background-color: lightcoral; /* Fond rouge clair */
-}
-
-#compteur {
-    font-size: 20px;
-    margin-top: 10px;
+#boutons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
 }
 
 #fin {
     margin-top: 20px;
-    font-size: 24px;
-    font-weight: bold;
-}
-
-#rejouer {
-    margin-top: 10px;
 }
