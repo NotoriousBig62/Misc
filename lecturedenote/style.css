@@ -21,3 +21,8 @@
 .faux {
     background-color: lightcoral; /* Fond rouge clair */
 }
+
+#compteur {
+    font-size: 20px;
+    margin-top: 10px;
+}

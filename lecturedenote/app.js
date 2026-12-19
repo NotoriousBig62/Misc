@@ -13,6 +13,7 @@ function creerBoutons() {
 // Afficher la note 'Do' au chargement
 const SERIE = ["Do","Ré","Mi","Fa","Sol","La","Si"];
 let position = 0;
+let bonnesReponses = 0;
 
 function afficherNote(nom) {
     const portee = document.getElementById("portee");
@@ -36,10 +37,17 @@ function afficherSerie() {
     });
 }
 
+// Afficher le compteur de bonnes réponses
+function afficherCompteur() {
+    const compteurDiv = document.getElementById("compteur");
+    compteurDiv.textContent = `${bonnesReponses} / ${SERIE.length}`;
+}
+
 // Appeler la fonction pour créer les boutons, afficher la note 'Do' et la série
 creerBoutons();
 afficherNote(SERIE[position]);
 afficherSerie();
+afficherCompteur();
 
 // Ajouter un écouteur d'événement pour les boutons de note
 document.getElementById("boutons").addEventListener("click", function(event) {
@@ -49,6 +57,8 @@ document.getElementById("boutons").addEventListener("click", function(event) {
             position = (position + 1) % SERIE.length;
             afficherNote(SERIE[position]);
             afficherSerie();
+            bonnesReponses++;
+            afficherCompteur();
         } else {
             const spans = document.querySelectorAll("#serie span");
             spans.forEach(span => span.classList.remove("courante", "ok", "faux"));
