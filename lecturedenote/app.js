@@ -32,6 +32,7 @@ function validerReponse() {
     } else {
         erreurs++;
         document.getElementById('erreurs').textContent = 'Erreurs : ' + erreurs;
+        document.getElementById('portee').classList.add('faux');
     }
 }
 
