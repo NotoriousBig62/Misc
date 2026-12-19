@@ -3,85 +3,80 @@ document.addEventListener('DOMContentLoaded', () => {
     creerSerie();
     initCompteur();
     initRejouer();
-    majErreurs();
+    initScore();
+    initErreurs();
 });
 
+function initScore() {
+    const scoreElement = document.getElementById('score');
+    scoreElement.textContent = 'Score : 0';
+}
+
+function initErreurs() {
+    const erreursElement = document.getElementById('erreurs');
+    erreursElement.textContent = 'Erreurs : 0';
+}
+
+let score = 0;
 let erreurs = 0;
 
-function creerBoutons() {
-    const boutonsDiv = document.getElementById('boutons');
-    ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'].forEach(note => {
-        const bouton = document.createElement('button');
-        bouton.textContent = note;
-        bouton.addEventListener('click', () => {
-            validerReponse(note);
-        });
-        boutonsDiv.appendChild(bouton);
+function validerReponse() {
+    const serie = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'];
+    const reponse = document.getElementById('portee').textContent;
+    const index = serie.indexOf(reponse);
+
+    if (index !== -1) {
+        score++;
+        document.getElementById('score').textContent = 'Score : ' + score;
+        document.getElementById('portee').textContent = serie[(index + 1) % serie.length];
+    } else {
+        erreurs++;
+        document.getElementById('erreurs').textContent = 'Erreurs : ' + erreurs;
+    }
+}
+
+document.getElementById('valider').addEventListener('click', validerReponse);
+
+function afficherMessageFin() {
+    const finElement = document.getElementById('fin');
+    finElement.textContent = 'Bravo ! Erreurs : ' + erreurs;
+}
+
+let position = 0;
+
+function creerSerie() {
+    const serie = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'];
+    const portee = document.getElementById('portee');
+    portee.textContent = serie[position];
+    position++;
+}
+
+function initRejouer() {
+    document.getElementById('rejouer').addEventListener('click', () => {
+        score = 0;
+        erreurs = 0;
+        position = 0;
+        document.getElementById('score').textContent = 'Score : 0';
+        document.getElementById('erreurs').textContent = 'Erreurs : 0';
+        document.getElementById('fin').textContent = '';
+        creerSerie();
     });
 }
 
-function creerSerie() {
-    const serieDiv = document.getElementById('serie');
-    ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'].forEach(note => {
-        const span = document.createElement('span');
-        span.textContent = note;
-        span.classList.add('note');
-        serieDiv.appendChild(span);
+function creerBoutons() {
+    const boutons = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'];
+    const boutonsDiv = document.getElementById('boutons');
+    boutons.forEach(bouton => {
+        const button = document.createElement('button');
+        button.textContent = bouton;
+        button.addEventListener('click', () => {
+            document.getElementById('portee').textContent = bouton;
+        });
+        boutonsDiv.appendChild(button);
     });
 }
 
 function initCompteur() {
-    let compteur = 0;
-    const compteurDiv = document.getElementById('compteur');
-    compteurDiv.textContent = `${compteur} / 7`;
-    return compteurDiv;
-}
-
-function initRejouer() {
-    const rejouerBtn = document.getElementById('rejouer');
-    rejouerBtn.addEventListener('click', () => {
-        location.reload();
-    });
-}
-
-function majErreurs() {
-    const erreursDiv = document.getElementById('erreurs');
-    erreursDiv.textContent = `Erreurs : ${erreurs}`;
-}
-
-function validerReponse(note) {
-    const serieDiv = document.getElementById('serie');
-    const spans = serieDiv.getElementsByTagName('span');
-    for (let i = 0; i < spans.length; i++) {
-        if (spans[i].textContent === note) {
-            spans[i].classList.add('bonne');
-            majCompteur();
-            return;
-        }
-    }
-    erreurs++;
-    majErreurs();
-    spans[0].classList.add('faux');
-    majCompteur();
-}
-
-function majCompteur() {
-    const compteurDiv = document.getElementById('compteur');
-    const serieDiv = document.getElementById('serie');
-    const spans = serieDiv.getElementsByTagName('span');
-    let compteur = 0;
-    for (let i = 0; i < spans.length; i++) {
-        if (spans[i].classList.contains('bonne')) {
-            compteur++;
-        }
-    }
-    compteurDiv.textContent = `${compteur} / 7`;
-    if (compteur === spans.length) {
-        afficherFin();
-    }
-}
-
-function afficherFin() {
-    const finDiv = document.getElementById('fin');
-    finDiv.textContent = 'Bravo ! Vous avez terminé le jeu.';
+    const compteur = document.getElementById('compteur');
+    compteur.textContent = '0 / 7';
 }
