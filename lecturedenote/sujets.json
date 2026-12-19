@@ -121,7 +121,7 @@
     "depend_de": [
       13
     ],
-    "statut": "a_faire"
+    "statut": "echec"
   },
   {
     "id": 15,
@@ -130,7 +130,7 @@
     "depend_de": [
       11
     ],
-    "statut": "a_faire"
+    "statut": "fait"
   },
   {
     "id": 16,
