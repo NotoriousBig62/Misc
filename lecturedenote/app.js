@@ -3,7 +3,10 @@ document.addEventListener('DOMContentLoaded', () => {
     creerSerie();
     initCompteur();
     initRejouer();
+    majErreurs();
 });
+
+let erreurs = 0;
 
 function creerBoutons() {
     const boutonsDiv = document.getElementById('boutons');
@@ -41,21 +44,44 @@ function initRejouer() {
     });
 }
 
+function majErreurs() {
+    const erreursDiv = document.getElementById('erreurs');
+    erreursDiv.textContent = `Erreurs : ${erreurs}`;
+}
+
 function validerReponse(note) {
-    const serieSpans = document.querySelectorAll('#serie span');
-    const index = Array.from(serieSpans).indexOf(document.querySelector(`span.note:not(.courante)`));
-    if (index !== -1 && serieSpans[index].textContent === note) {
-        serieSpans[index].classList.add('courante');
-        serieSpans[index].classList.add('bonne');
-        majScore();
-    } else {
-        serieSpans[index].classList.add('courante');
-        serieSpans[index].classList.add('faux');
+    const serieDiv = document.getElementById('serie');
+    const spans = serieDiv.getElementsByTagName('span');
+    for (let i = 0; i < spans.length; i++) {
+        if (spans[i].textContent === note) {
+            spans[i].classList.add('bonne');
+            majCompteur();
+            return;
+        }
+    }
+    erreurs++;
+    majErreurs();
+    spans[0].classList.add('faux');
+    majCompteur();
+}
+
+function majCompteur() {
+    const compteurDiv = document.getElementById('compteur');
+    const serieDiv = document.getElementById('serie');
+    const spans = serieDiv.getElementsByTagName('span');
+    let compteur = 0;
+    for (let i = 0; i < spans.length; i++) {
+        if (spans[i].classList.contains('bonne')) {
+            compteur++;
+        }
+    }
+    compteurDiv.textContent = `${compteur} / 7`;
+    if (compteur === spans.length) {
+        afficherFin();
     }
 }
 
-function majScore() {
-    const scoreDiv = document.getElementById('score');
-    const score = parseInt(scoreDiv.textContent.split(' : ')[1]);
-    scoreDiv.textContent = `Score : ${score + 1}`;
+function afficherFin() {
+    const finDiv = document.getElementById('fin');
+    finDiv.textContent = 'Bravo ! Vous avez terminé le jeu.';
 }
