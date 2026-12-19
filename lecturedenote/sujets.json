@@ -49,6 +49,96 @@
     "depend_de": [
       5
     ],
+    "statut": "echec"
+  },
+  {
+    "id": 7,
+    "titre": "Liste de notes",
+    "description": "Dans app.js, ajoute un tableau const SERIE = [\"Do\",\"Ré\",\"Mi\",\"Fa\",\"Sol\",\"La\",\"Si\"] et une variable let position = 0. Ne modifie rien d'autre.",
+    "depend_de": [
+      4
+    ],
+    "statut": "fait"
+  },
+  {
+    "id": 8,
+    "titre": "Affichage de la série",
+    "description": "Dans index.html, ajoute une div d'id serie. Dans app.js, une fonction afficherSerie() remplit cette div avec un span par note de SERIE, dans l'ordre. Appelle-la au chargement.",
+    "depend_de": [
+      7
+    ],
+    "statut": "a_faire"
+  },
+  {
+    "id": 9,
+    "titre": "Style de la série",
+    "description": "Dans style.css, la div #serie est en flex avec un espace entre les notes. Chaque span a une bordure fine et un padding.",
+    "depend_de": [
+      8
+    ],
+    "statut": "a_faire"
+  },
+  {
+    "id": 10,
+    "titre": "Note courante en surbrillance",
+    "description": "Dans app.js, afficherSerie() ajoute la classe courante au span dont l'index vaut position. Dans style.css, .courante a un fond jaune.",
+    "depend_de": [
+      8
+    ],
+    "statut": "a_faire"
+  },
+  {
+    "id": 11,
+    "titre": "Bonne réponse avance",
+    "description": "Dans app.js, au clic sur un bouton de note, si le texte du bouton égale SERIE[position] alors position augmente de 1 puis afficherSerie() est rappelée.",
+    "depend_de": [
+      10
+    ],
+    "statut": "a_faire"
+  },
+  {
+    "id": 12,
+    "titre": "Bonne note en vert",
+    "description": "Dans app.js, une note déjà validée (index inférieur à position) reçoit la classe ok. Dans style.css, .ok a un fond vert clair.",
+    "depend_de": [
+      11
+    ],
+    "statut": "a_faire"
+  },
+  {
+    "id": 13,
+    "titre": "Fausse note en rouge",
+    "description": "Dans app.js, si la réponse est fausse, le span de la note courante reçoit la classe faux pendant que la bonne reste affichée. Dans style.css, .faux a un fond rouge clair.",
+    "depend_de": [
+      11
+    ],
+    "statut": "a_faire"
+  },
+  {
+    "id": 14,
+    "titre": "Correction de la note fausse",
+    "description": "Dans app.js, après une fausse réponse, le texte du span courant est remplacé par le nom du bouton cliqué, puis après 1 seconde (setTimeout) remis à la bonne note et la classe faux est retirée. position n'avance pas.",
+    "depend_de": [
+      13
+    ],
+    "statut": "a_faire"
+  },
+  {
+    "id": 15,
+    "titre": "Message de fin",
+    "description": "Dans app.js, quand position atteint SERIE.length, afficher dans une div d'id fin le texte \"Bravo !\". Ajoute cette div vide dans index.html.",
+    "depend_de": [
+      11
+    ],
+    "statut": "a_faire"
+  },
+  {
+    "id": 16,
+    "titre": "Bouton Rejouer",
+    "description": "Dans index.html, un bouton d'id rejouer. Dans app.js, au clic, position repasse à 0, la div fin est vidée et afficherSerie() est rappelée.",
+    "depend_de": [
+      15
+    ],
     "statut": "a_faire"
   }
 ]

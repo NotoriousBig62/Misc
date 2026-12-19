@@ -11,6 +11,9 @@ function creerBoutons() {
 }
 
 // Afficher la note 'Do' au chargement
+const SERIE = ["Do","Ré","Mi","Fa","Sol","La","Si"];
+let position = 0;
+
 function afficherNote(nom) {
     const portee = document.getElementById("portee");
     portee.textContent = nom;
@@ -18,9 +21,10 @@ function afficherNote(nom) {
 
 // Appeler la fonction pour créer les boutons et afficher la note 'Do'
 creerBoutons();
-afficherNote('Do');
+afficherNote(SERIE[position]);
 
 // Ajouter un écouteur d'événement pour le bouton "Valider"
 document.getElementById("valider").addEventListener("click", function() {
-    alert("Bouton Valider cliqué !");
+    position = (position + 1) % SERIE.length;
+    afficherNote(SERIE[position]);
 });
