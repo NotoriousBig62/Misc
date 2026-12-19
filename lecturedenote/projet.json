@@ -1,0 +1,7 @@
+{
+  "nom": "lecturedenote",
+  "description": "Entraînement à la lecture des notes en clé de sol",
+  "fichiers": ["index.html", "style.css", "app.js"],
+  "actif": true,
+  "priorite": 1
+}

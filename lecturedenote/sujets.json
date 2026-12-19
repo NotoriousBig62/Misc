@@ -1,0 +1,14 @@
+[
+  {"id": 1, "titre": "Squelette HTML",
+   "description": "index.html : doctype, titre h1 'Lecture de notes', div#portee, div#boutons, lien vers style.css et app.js.",
+   "depend_de": [], "statut": "a_faire"},
+  {"id": 2, "titre": "Style de base",
+   "description": "style.css : police lisible, page centrée, fond clair, #portee avec bordure et hauteur 150px.",
+   "depend_de": [1], "statut": "a_faire"},
+  {"id": 3, "titre": "Boutons des notes",
+   "description": "app.js : créer dans #boutons sept boutons Do Ré Mi Fa Sol La Si, avec une fonction creerBoutons().",
+   "depend_de": [1], "statut": "a_faire"},
+  {"id": 4, "titre": "Note affichée",
+   "description": "app.js : fonction afficherNote(nom) qui écrit le nom de la note dans #portee ; appeler afficherNote('Do') au chargement.",
+   "depend_de": [3], "statut": "a_faire"}
+]
