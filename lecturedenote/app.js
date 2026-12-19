@@ -22,6 +22,7 @@ function afficherNote(nom) {
 // Afficher la série de notes
 function afficherSerie() {
     const serieDiv = document.getElementById("serie");
+    serieDiv.innerHTML = ""; // Effacer la série précédente
     SERIE.forEach((note, index) => {
         const span = document.createElement("span");
         span.textContent = note + " ";
@@ -36,6 +37,18 @@ function afficherSerie() {
 creerBoutons();
 afficherNote(SERIE[position]);
 afficherSerie();
+
+// Ajouter un écouteur d'événement pour les boutons de note
+document.getElementById("boutons").addEventListener("click", function(event) {
+    if (event.target.tagName === "BUTTON") {
+        const noteClickee = event.target.textContent;
+        if (noteClickee === SERIE[position]) {
+            position = (position + 1) % SERIE.length;
+            afficherNote(SERIE[position]);
+            afficherSerie();
+        }
+    }
+});
 
 // Ajouter un écouteur d'événement pour le bouton "Valider"
 document.getElementById("valider").addEventListener("click", function() {
