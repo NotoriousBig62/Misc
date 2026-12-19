@@ -29,6 +29,9 @@ function afficherSerie() {
         if (index === position) {
             span.classList.add("courante");
         }
+        if (index < position) {
+            span.classList.add("ok");
+        }
         serieDiv.appendChild(span);
     });
 }
