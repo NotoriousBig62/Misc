@@ -10,5 +10,12 @@ function creerBoutons() {
     });
 }
 
-// Appeler la fonction pour créer les boutons
+// Afficher la note 'Do' au chargement
+function afficherNote(nom) {
+    const portee = document.getElementById("portee");
+    portee.textContent = nom;
+}
+
+// Appeler la fonction pour créer les boutons et afficher la note 'Do'
 creerBoutons();
+afficherNote('Do');
