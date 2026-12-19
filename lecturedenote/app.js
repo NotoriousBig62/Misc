@@ -19,3 +19,8 @@ function afficherNote(nom) {
 // Appeler la fonction pour créer les boutons et afficher la note 'Do'
 creerBoutons();
 afficherNote('Do');
+
+// Ajouter un écouteur d'événement pour le bouton "Valider"
+document.getElementById("valider").addEventListener("click", function() {
+    alert("Bouton Valider cliqué !");
+});

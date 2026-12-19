@@ -32,5 +32,23 @@
       3
     ],
     "statut": "fait"
+  },
+  {
+    "id": 5,
+    "titre": "Bouton Valider",
+    "description": "Ajoute un bouton Valider dans index.html",
+    "depend_de": [
+      4
+    ],
+    "statut": "fait"
+  },
+  {
+    "id": 6,
+    "titre": "Compteur",
+    "description": "Ajoute un compteur de bonnes réponses dans index.html",
+    "depend_de": [
+      5
+    ],
+    "statut": "a_faire"
   }
 ]
