@@ -43,6 +43,12 @@ function afficherCompteur() {
     compteurDiv.textContent = `${bonnesReponses} / ${SERIE.length}`;
 }
 
+// Afficher le message de fin
+function afficherFin() {
+    const finDiv = document.getElementById("fin");
+    finDiv.textContent = "Bravo ! Vous avez terminé le jeu.";
+}
+
 // Appeler la fonction pour créer les boutons, afficher la note 'Do' et la série
 creerBoutons();
 afficherNote(SERIE[position]);
@@ -57,22 +63,30 @@ document.getElementById("boutons").addEventListener("click", function(event) {
             position = (position + 1) % SERIE.length;
             afficherNote(SERIE[position]);
             afficherSerie();
-            bonnesReponses++;
             afficherCompteur();
+            bonnesReponses++;
         } else {
-            const spans = document.querySelectorAll("#serie span");
-            spans.forEach(span => span.classList.remove("courante", "ok", "faux"));
-            spans[position].classList.add("courante", "faux");
             position = (position + 1) % SERIE.length;
             afficherNote(SERIE[position]);
             afficherSerie();
+            afficherCompteur();
         }
     }
 });
 
-// Ajouter un écouteur d'événement pour le bouton "Valider"
+// Ajouter un écouteur d'événement pour le bouton Valider
 document.getElementById("valider").addEventListener("click", function() {
-    position = (position + 1) % SERIE.length;
+    if (position === SERIE.length) {
+        afficherFin();
+    }
+});
+
+// Ajouter un écouteur d'événement pour le bouton Rejouer
+document.getElementById("rejouer").addEventListener("click", function() {
+    position = 0;
+    bonnesReponses = 0;
     afficherNote(SERIE[position]);
     afficherSerie();
+    afficherCompteur();
+    document.getElementById("fin").textContent = "";
 });
