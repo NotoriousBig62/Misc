@@ -40,7 +40,7 @@ document.getElementById('valider').addEventListener('click', validerReponse);
 
 function afficherMessageFin() {
     const finElement = document.getElementById('fin');
-    finElement.textContent = 'Bravo ! Erreurs : ' + erreurs;
+    finElement.textContent = 'Bravo !';
 }
 
 let position = 0;
@@ -50,6 +50,9 @@ function creerSerie() {
     const portee = document.getElementById('portee');
     portee.textContent = serie[position];
     position++;
+    if (position === serie.length) {
+        afficherMessageFin();
+    }
 }
 
 function initRejouer() {
