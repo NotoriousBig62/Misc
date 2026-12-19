@@ -19,9 +19,20 @@ function afficherNote(nom) {
     portee.textContent = nom;
 }
 
-// Appeler la fonction pour créer les boutons et afficher la note 'Do'
+// Afficher la série de notes
+function afficherSerie() {
+    const serieDiv = document.getElementById("serie");
+    SERIE.forEach(note => {
+        const span = document.createElement("span");
+        span.textContent = note + " ";
+        serieDiv.appendChild(span);
+    });
+}
+
+// Appeler la fonction pour créer les boutons, afficher la note 'Do' et la série
 creerBoutons();
 afficherNote(SERIE[position]);
+afficherSerie();
 
 // Ajouter un écouteur d'événement pour le bouton "Valider"
 document.getElementById("valider").addEventListener("click", function() {
