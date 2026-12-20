@@ -304,7 +304,7 @@
     "id": 32,
     "titre": "Appel de la fonction de mise à jour du score",
     "description": "Appelez la fonction majScore() lors du chargement de la page pour initialiser le score.",
-    "statut": "a_faire",
+    "statut": "fait",
     "decoupe_de": 17,
     "depend_de": [
       31

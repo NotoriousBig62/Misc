@@ -51,6 +51,10 @@ function valider() {
     messageDiv.classList.add('fin');
 }
 
+function mettreAJourScore() {
+    document.getElementById('score').textContent = `Score : ${score}`;
+}
+
 window.onload = () => {
     creerBoutons();
     afficherSerie();
