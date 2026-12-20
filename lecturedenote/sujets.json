@@ -81,7 +81,7 @@
     "depend_de": [
       8
     ],
-    "statut": "echec"
+    "statut": "fait"
   },
   {
     "id": 10,
@@ -90,7 +90,7 @@
     "depend_de": [
       8
     ],
-    "statut": "echec"
+    "statut": "a_faire"
   },
   {
     "id": 11,
