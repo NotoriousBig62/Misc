@@ -1,3 +1,6 @@
+const SERIE = ["Do","Ré","Mi","Fa","Sol","La","Si"];
+let position = 0;
+
 function creerBoutons() {
     const boutons = ['Do', 'Ré', 'Mi', 'Fa', 'Sol', 'La', 'Si'];
     const boutonsDiv = document.getElementById('boutons');
