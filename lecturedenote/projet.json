@@ -3,5 +3,9 @@
   "description": "Entraînement à la lecture des notes en clé de sol",
   "fichiers": ["index.html", "style.css", "app.js"],
   "actif": true,
-  "priorite": 1
+  "priorite": 1,
+  "test_final": [
+  "memoriser: #score >> cliquer_bonne_note: .current | #boutons button >> texte_different: #score de memoire",
+  "memoriser: #score >> cliquer_fausse_note: .current | #boutons button >> texte_identique: #score de memoire"
+]
 }
