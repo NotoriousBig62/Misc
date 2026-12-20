@@ -14,6 +14,7 @@ function creerBoutons() {
             if (boutonText === SERIE[position]) {
                 bonnesReponses++;
                 messageDiv.textContent = 'Note correcte';
+                bouton.classList.add('correct');
             } else {
                 messageDiv.textContent = 'Note incorrecte';
             }

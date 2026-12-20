@@ -61,3 +61,7 @@ body {
 #serie span.current {
     color: red;
 }
+
+#serie span.correct {
+    color: green;
+}
