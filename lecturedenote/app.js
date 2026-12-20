@@ -12,4 +12,12 @@ function creerBoutons() {
     });
 }
 
-window.onload = creerBoutons;
+function valider() {
+    const messageDiv = document.getElementById('message');
+    messageDiv.textContent = 'Opération réussie';
+}
+
+window.onload = () => {
+    creerBoutons();
+    document.getElementById('valider').addEventListener('click', valider);
+};
