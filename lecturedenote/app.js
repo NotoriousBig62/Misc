@@ -1,5 +1,6 @@
 const SERIE = ["Do","Ré","Mi","Fa","Sol","La","Si"];
 let position = 0;
+let bonnesReponses = 0; // Ajout du compteur de bonnes réponses
 
 function creerBoutons() {
     const boutons = ['Do', 'Ré', 'Mi', 'Fa', 'Sol', 'La', 'Si'];
@@ -9,7 +10,18 @@ function creerBoutons() {
         const bouton = document.createElement('button');
         bouton.textContent = boutonText;
         bouton.addEventListener('click', () => {
-            alert(`Note sélectionnée : ${boutonText}`);
+            const messageDiv = document.getElementById('message');
+            if (boutonText === SERIE[position]) {
+                bonnesReponses++; // Incrémentation du compteur
+                messageDiv.textContent = 'Note correcte';
+            } else {
+                messageDiv.textContent = 'Note incorrecte';
+            }
+            document.getElementById('compteur').textContent = `${bonnesReponses}/7`; // Mise à jour du compteur
+            position++;
+            if (position >= SERIE.length) {
+                document.getElementById('valider').hidden = false;
+            }
         });
         boutonsDiv.appendChild(bouton);
     });

@@ -45,3 +45,9 @@ body {
     font-size: 18px;
     color: green;
 }
+
+#compteur { /* Style pour le compteur */
+    margin-top: 20px;
+    font-size: 18px;
+    color: blue;
+}

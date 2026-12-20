@@ -49,7 +49,12 @@
     "depend_de": [
       5
     ],
-    "statut": "echec"
+    "statut": "echec",
+    "decoupe_en": [
+      25,
+      26,
+      27
+    ]
   },
   {
     "id": 7,
@@ -215,5 +220,35 @@
       16
     ],
     "statut": "a_faire"
+  },
+  {
+    "id": 25,
+    "titre": "Ajouter un compteur de bonnes réponses dans index.html",
+    "description": "",
+    "statut": "fait",
+    "decoupe_de": 6,
+    "depend_de": [
+      5
+    ]
+  },
+  {
+    "id": 26,
+    "titre": "Ajouter une fonction pour vérifier la réponse de l'utilisateur et mettre à jour le compteur",
+    "description": "",
+    "statut": "a_faire",
+    "decoupe_de": 6,
+    "depend_de": [
+      25
+    ]
+  },
+  {
+    "id": 27,
+    "titre": "Ajouter une interface utilisateur pour afficher le compteur de bonnes réponses",
+    "description": "",
+    "statut": "a_faire",
+    "decoupe_de": 6,
+    "depend_de": [
+      26
+    ]
   }
 ]
