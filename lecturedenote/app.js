@@ -17,6 +17,7 @@ function creerBoutons() {
                 bouton.classList.add('correct');
             } else {
                 messageDiv.textContent = 'Note incorrecte';
+                bouton.classList.add('incorrect');
             }
             document.getElementById('compteur').textContent = `${bonnesReponses}/7`;
             position++;
