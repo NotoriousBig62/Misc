@@ -235,7 +235,7 @@
     "id": 26,
     "titre": "Ajouter une fonction pour vérifier la réponse de l'utilisateur et mettre à jour le compteur",
     "description": "",
-    "statut": "a_faire",
+    "statut": "fait",
     "decoupe_de": 6,
     "depend_de": [
       25
