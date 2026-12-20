@@ -13,7 +13,7 @@
     "depend_de": [
       1
     ],
-    "statut": "fait"
+    "statut": "a_faire"
   },
   {
     "id": 3,
@@ -22,7 +22,7 @@
     "depend_de": [
       1
     ],
-    "statut": "fait"
+    "statut": "a_faire"
   },
   {
     "id": 4,
@@ -31,7 +31,7 @@
     "depend_de": [
       3
     ],
-    "statut": "fait"
+    "statut": "a_faire"
   },
   {
     "id": 5,
@@ -40,7 +40,7 @@
     "depend_de": [
       4
     ],
-    "statut": "fait"
+    "statut": "a_faire"
   },
   {
     "id": 6,
@@ -49,7 +49,7 @@
     "depend_de": [
       5
     ],
-    "statut": "fait"
+    "statut": "a_faire"
   },
   {
     "id": 7,
@@ -58,7 +58,7 @@
     "depend_de": [
       4
     ],
-    "statut": "fait"
+    "statut": "a_faire"
   },
   {
     "id": 8,
@@ -67,7 +67,7 @@
     "depend_de": [
       7
     ],
-    "statut": "fait"
+    "statut": "a_faire"
   },
   {
     "id": 9,
@@ -76,7 +76,7 @@
     "depend_de": [
       8
     ],
-    "statut": "fait"
+    "statut": "a_faire"
   },
   {
     "id": 10,
@@ -85,7 +85,7 @@
     "depend_de": [
       8
     ],
-    "statut": "fait"
+    "statut": "a_faire"
   },
   {
     "id": 11,
@@ -94,7 +94,7 @@
     "depend_de": [
       10
     ],
-    "statut": "fait"
+    "statut": "a_faire"
   },
   {
     "id": 12,
@@ -103,7 +103,7 @@
     "depend_de": [
       11
     ],
-    "statut": "fait"
+    "statut": "a_faire"
   },
   {
     "id": 13,
@@ -112,7 +112,7 @@
     "depend_de": [
       11
     ],
-    "statut": "fait"
+    "statut": "a_faire"
   },
   {
     "id": 14,
@@ -121,7 +121,7 @@
     "depend_de": [
       13
     ],
-    "statut": "fait"
+    "statut": "a_faire"
   },
   {
     "id": 15,
@@ -130,7 +130,7 @@
     "depend_de": [
       11
     ],
-    "statut": "fait"
+    "statut": "a_faire"
   },
   {
     "id": 16,
@@ -139,7 +139,7 @@
     "depend_de": [
       15
     ],
-    "statut": "fait"
+    "statut": "a_faire"
   },
   {
     "id": 17,
@@ -148,7 +148,7 @@
     "depend_de": [
       11
     ],
-    "statut": "fait"
+    "statut": "a_faire"
   },
   {
     "id": 18,
@@ -157,7 +157,7 @@
     "depend_de": [
       17
     ],
-    "statut": "fait"
+    "statut": "a_faire"
   },
   {
     "id": 19,
@@ -166,7 +166,7 @@
     "depend_de": [
       18
     ],
-    "statut": "fait"
+    "statut": "a_faire"
   },
   {
     "id": 20,
@@ -176,7 +176,7 @@
       15,
       19
     ],
-    "statut": "fait"
+    "statut": "a_faire"
   },
   {
     "id": 21,
@@ -186,7 +186,7 @@
       16,
       19
     ],
-    "statut": "echec"
+    "statut": "a_faire"
   },
   {
     "id": 22,
@@ -195,7 +195,7 @@
     "depend_de": [
       5
     ],
-    "statut": "echec"
+    "statut": "a_faire"
   },
   {
     "id": 23,
@@ -204,7 +204,7 @@
     "depend_de": [
       11
     ],
-    "statut": "echec"
+    "statut": "a_faire"
   },
   {
     "id": 24,
