@@ -294,7 +294,7 @@
     "id": 31,
     "titre": "Initialisation du score et mise à jour",
     "description": "Définissez la variable score à 0 et créez la fonction majScore() qui met à jour le contenu de l'élément avec l'ID \"score\".",
-    "statut": "a_faire",
+    "statut": "fait",
     "decoupe_de": 17,
     "depend_de": [
       30
