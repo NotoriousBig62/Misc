@@ -1,6 +1,7 @@
 const SERIE = ["Do","Ré","Mi","Fa","Sol","La","Si"];
 let position = 0;
 let bonnesReponses = 0;
+let score = 0;
 
 function creerBoutons() {
     const boutons = ['Do', 'Ré', 'Mi', 'Fa', 'Sol', 'La', 'Si'];
@@ -13,6 +14,7 @@ function creerBoutons() {
             const messageDiv = document.getElementById('message');
             if (boutonText === SERIE[position]) {
                 bonnesReponses++;
+                score++;
                 messageDiv.textContent = 'Note correcte';
                 bouton.classList.add('correct');
             } else {
@@ -20,6 +22,7 @@ function creerBoutons() {
                 bouton.classList.add('incorrect');
             }
             document.getElementById('compteur').textContent = `${bonnesReponses}/7`;
+            document.getElementById('score').textContent = `Score : ${score}`;
             position++;
             if (position >= SERIE.length) {
                 document.getElementById('valider').hidden = false;

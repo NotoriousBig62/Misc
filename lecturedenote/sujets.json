@@ -144,7 +144,11 @@
     "depend_de": [
       15
     ],
-    "statut": "a_faire"
+    "statut": "echec",
+    "decoupe_en": [
+      28,
+      29
+    ]
   },
   {
     "id": 17,
@@ -153,14 +157,19 @@
     "depend_de": [
       11
     ],
-    "statut": "a_faire"
+    "statut": "echec",
+    "decoupe_en": [
+      30,
+      31,
+      32
+    ]
   },
   {
     "id": 18,
     "titre": "Score sur bonne réponse",
     "description": "Dans app.js, dans le gestionnaire de clic des boutons de note, quand la réponse est bonne, fais score = score + 1 puis appelle majScore(). Ne modifie rien d'autre.",
     "depend_de": [
-      17
+      32
     ],
     "statut": "a_faire"
   },
@@ -188,7 +197,7 @@
     "titre": "Rejouer remet les compteurs à zéro",
     "description": "Dans app.js, au clic sur #rejouer, score et erreurs repassent à 0 puis majScore() et majErreurs() sont appelées. Ne modifie rien d'autre.",
     "depend_de": [
-      16,
+      29,
       19
     ],
     "statut": "a_faire"
@@ -209,7 +218,7 @@
     "depend_de": [
       11
     ],
-    "statut": "a_faire"
+    "statut": "echec"
   },
   {
     "id": 24,
@@ -217,7 +226,7 @@
     "description": "Dans app.js, au clic sur #rejouer, SERIE est remélangée avec melanger() avant l'appel de afficherSerie(). Ne modifie rien d'autre.",
     "depend_de": [
       23,
-      16
+      29
     ],
     "statut": "a_faire"
   },
@@ -249,6 +258,56 @@
     "decoupe_de": 6,
     "depend_de": [
       26
+    ]
+  },
+  {
+    "id": 28,
+    "titre": "Ajouter le bouton Rejouer",
+    "description": "Ajouter un bouton avec l'id \"rejouer\" dans le fichier index.html.",
+    "statut": "echec",
+    "decoupe_de": 16,
+    "depend_de": [
+      15
+    ]
+  },
+  {
+    "id": 29,
+    "titre": "Ajouter la gestion du bouton Rejouer",
+    "description": "Dans app.js, ajouter un écouteur d'événement pour le bouton \"rejouer\" qui réinitialise la position à 0, vide la div \"fin\", et appelle la fonction afficherSerie().",
+    "statut": "a_faire",
+    "decoupe_de": 16,
+    "depend_de": [
+      28
+    ]
+  },
+  {
+    "id": 30,
+    "titre": "Ajout du score dans l'interface utilisateur",
+    "description": "Ajoutez le paragraphe avec l'ID \"score\" sous le titre h1 dans index.html.",
+    "statut": "fait",
+    "decoupe_de": 17,
+    "depend_de": [
+      11
+    ]
+  },
+  {
+    "id": 31,
+    "titre": "Initialisation du score et mise à jour",
+    "description": "Définissez la variable score à 0 et créez la fonction majScore() qui met à jour le contenu de l'élément avec l'ID \"score\".",
+    "statut": "a_faire",
+    "decoupe_de": 17,
+    "depend_de": [
+      30
+    ]
+  },
+  {
+    "id": 32,
+    "titre": "Appel de la fonction de mise à jour du score",
+    "description": "Appelez la fonction majScore() lors du chargement de la page pour initialiser le score.",
+    "statut": "a_faire",
+    "decoupe_de": 17,
+    "depend_de": [
+      31
     ]
   }
 ]
