@@ -57,3 +57,7 @@ body {
     font-weight: bold;
     color: #333;
 }
+
+#serie span.current {
+    color: red;
+}

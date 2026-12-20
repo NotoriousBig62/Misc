@@ -29,10 +29,13 @@ function creerBoutons() {
 
 function afficherSerie() {
     const serieDiv = document.getElementById('serie');
-    SERIE.forEach(note => {
+    SERIE.forEach((note, index) => {
         const span = document.createElement('span');
         span.textContent = note;
         span.style.margin = '5px';
+        if (index === position) {
+            span.classList.add('current');
+        }
         serieDiv.appendChild(span);
     });
 }
