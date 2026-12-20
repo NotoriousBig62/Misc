@@ -45,6 +45,7 @@ function afficherSerie() {
 function valider() {
     const messageDiv = document.getElementById('message');
     messageDiv.textContent = 'Opération réussie';
+    messageDiv.classList.add('fin');
 }
 
 window.onload = () => {
