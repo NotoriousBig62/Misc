@@ -245,7 +245,7 @@
     "id": 27,
     "titre": "Ajouter une interface utilisateur pour afficher le compteur de bonnes réponses",
     "description": "",
-    "statut": "a_faire",
+    "statut": "fait",
     "decoupe_de": 6,
     "depend_de": [
       26
