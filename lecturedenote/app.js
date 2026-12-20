@@ -15,6 +15,16 @@ function creerBoutons() {
     });
 }
 
+function afficherSerie() {
+    const serieDiv = document.getElementById('serie');
+    SERIE.forEach(note => {
+        const span = document.createElement('span');
+        span.textContent = note;
+        span.style.margin = '5px';
+        serieDiv.appendChild(span);
+    });
+}
+
 function valider() {
     const messageDiv = document.getElementById('message');
     messageDiv.textContent = 'Opération réussie';
@@ -22,5 +32,6 @@ function valider() {
 
 window.onload = () => {
     creerBoutons();
+    afficherSerie();
     document.getElementById('valider').addEventListener('click', valider);
 };

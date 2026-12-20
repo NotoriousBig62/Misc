@@ -19,6 +19,13 @@ body {
     background-color: #fff;
 }
 
+#serie {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
 #boutons {
     margin-top: 20px;
     display: flex;
