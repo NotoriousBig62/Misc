@@ -17,9 +17,11 @@ function creerBoutons() {
                 score++;
                 messageDiv.textContent = 'Note correcte';
                 bouton.classList.add('correct');
+                bouton.classList.remove('current');
             } else {
                 messageDiv.textContent = 'Note incorrecte';
                 bouton.classList.add('incorrect');
+                bouton.classList.remove('current');
             }
             document.getElementById('compteur').textContent = `${bonnesReponses}/7`;
             document.getElementById('score').textContent = `Score : ${score}`;

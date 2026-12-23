@@ -90,14 +90,18 @@
     "depend_de": [
       8
     ],
-    "statut": "fait"
+    "statut": "echec",
+    "decoupe_en": [
+      33,
+      34
+    ]
   },
   {
     "id": 11,
     "titre": "Bonne réponse avance",
     "description": "Dans app.js, au clic sur un bouton de note, si le texte du bouton égale SERIE[position] alors position augmente de 1 puis afficherSerie() est rappelée.",
     "depend_de": [
-      10
+      34
     ],
     "statut": "fait"
   },
@@ -309,5 +313,22 @@
     "depend_de": [
       31
     ]
+  },
+  {
+    "id": 33,
+    "titre": "1. Ajouter la classe \"courante\" au span dont l'index vaut position dans la fonction afficherSerie()",
+    "description": "",
+    "statut": "echec",
+    "decoupe_de": 10,
+    "depend_de": [
+      8
+    ]
+  },
+  {
+    "id": 34,
+    "titre": "Déplacer la surbrillance après un clic",
+    "description": "Après chaque clic sur une note, déplacer la classe current sur la note suivante de #serie",
+    "depend_de": [],
+    "statut": "fait"
   }
 ]
