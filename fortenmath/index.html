@@ -603,13 +603,3 @@
   function paintAnswer(){
     var a=document.getElementById("answer");
     a.classList.toggle("reveal", G.revealed);
-    a.classList.toggle("empty", G.input==="" && !G.revealed);
-    if(G.revealed) a.textContent = String(G.cur.ans);
-    else a.textContent = G.input==="" ? "?" : G.input;
-  }
-  function setMsg(text, cls){
-    var m=document.getElementById("msg");
-    m.textContent=text; m.className="msg"+(cls?" "+cls:"");
-  }
-  function paintProgress(){
-    var pct = G.total ? Math.round(100*G.closed/G.total) :
