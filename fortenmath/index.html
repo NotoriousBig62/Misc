@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -21,40 +21,46 @@
   </div>
 </header>
 
-<main>
+<main class="wrap">
+
   <!-- MENU -->
   <section id="menu" class="screen active">
-    <div class="card intro">
-      <p class="kicker">LES MATHS, C’EST GAGNÉ !</p>
-      <h2>Choisis ton jeu</h2>
-      <p class="lead">Un petit défi à la fois, et les étoiles s’accumulent.</p>
-    </div>
-    <div class="themes" id="themes"></div>
-    <div class="card shelf-card">
-      <div class="shelf-head">
-        <div><h2>Ma collection</h2><p>Des stickers à gagner, et des badges à collectionner.</p></div>
-        <div class="shelf-count" id="shelf-count">0 / 20</div>
-      </div>
-      <div class="sticker-grid" id="sticker-grid"></div>
-      <details class="badges-details">
-        <summary>Mes badges</summary>
-        <div class="badges-list" id="badges-list"></div>
-      </details>
-    </div>
+    <h1>À toi de jouer !</h1>
+    <p class="lead">Choisis un jeu de calcul et gagne des étoiles.</p>
+    <div class="cards" id="cards"></div>
+
+    <section class="collection card">
+      <h3 id="coll-title">🎒 Ma collection</h3>
+      <p class="coll-line" id="coll-stars"></p>
+      <p class="coll-line" id="coll-next"></p>
+      <p class="coll-sub" id="coll-sticker-count"></p>
+      <div class="coll-grid" id="coll-stickers"></div>
+      <p class="coll-sub">🏅 Badges</p>
+      <div class="badges" id="coll-badges"></div>
+    </section>
   </section>
 
   <!-- GAME -->
   <section id="game" class="screen">
-    <div class="card game-head">
-      <div><p class="kicker" id="game-kicker"></p><h2 id="game-title"></h2></div>
-      <div class="game-pills"><span class="pill" id="q-count"></span><span class="pill" id="run-stars">⭐ 0</span></div>
+    <div class="game-top">
+      <button id="quit-btn" class="btn alt" type="button">← Menu</button>
+      <h2 id="game-title"></h2>
     </div>
-    <div class="layout">
-      <div class="card question-card">
-        <div class="question-top"><div class="mascot" id="mascot">🐸</div><div class="progress"><div class="bar"><div id="bar-fill"></div></div><span id="progress-label"></span></div></div>
-        <div class="question" id="question"></div>
-        <div class="answer-row"><input id="answer" type="text" inputmode="numeric" autocomplete="off" maxlength="3" aria-label="Ta réponse"><button class="btn" id="check-btn" type="button">Valider</button></div>
-        <div class="feedback" id="feedback" aria-live="polite"></div>
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div id="bar"></div>
+    </div>
+    <p id="progress-text"></p>
+
+    <div class="game-body">
+      <div class="card">
+        <div class="question" id="question">
+          <div class="mascot" id="mascot" aria-hidden="true">🐸</div>
+          <p class="prompt" id="prompt"></p>
+          <div class="frame" id="frame" hidden></div>
+          <div class="answer empty" id="answer" aria-live="polite">?</div>
+          <p class="msg" id="msg" aria-live="polite"></p>
+          <button id="next-btn" class="btn" type="button" hidden>Passer à la suite</button>
+        </div>
       </div>
 
       <div class="side">
@@ -76,9 +82,16 @@
       <h2 id="end-title">Partie terminée !</h2>
       <p class="score" id="end-score"></p>
       <p id="end-msg"></p>
-      <div class="end-actions"><button class="btn" id="again-btn" type="button">Rejouer</button><button class="btn secondary" id="menu-btn" type="button">Retour au menu</button></div>
+      <p id="end-gain" class="gain"></p>
+      <p id="end-best" class="coll-sub"></p>
+      <div id="end-unlock" class="unlock-banner" hidden></div>
+      <div class="end-actions">
+        <button id="again-btn" class="btn" type="button">Rejouer</button>
+        <button id="menu-btn" class="btn alt" type="button">Retour au menu</button>
+      </div>
     </div>
   </section>
+
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <audio id="frog-call" hidden preload="auto" aria-hidden="true">
