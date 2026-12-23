@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
-<title>Fort en Maths – Jeux de calcul CE1</title>
-<link rel="stylesheet" href="style.css?v=4">
+<title>Fort en Maths</title>
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
 <header class="top">
-  <div class="hdr-left">
-    <div class="brand">🐸 Fort en Maths</div>
-    <div class="tagline">Jeux de calcul CE1</div>
+  <div class="brand">
+    <span aria-hidden="true" style="font-size:1.9rem">🐸</span>
+    <h1>Fort en Maths</h1>
   </div>
   <div class="hdr-right">
-    <span class="stars-chip" id="stars-chip">⭐ 0</span>
-    <button class="sound-btn" id="sound-btn" type="button" aria-pressed="true">🔊 Son : oui</button>
+    <span class="chip stars" id="stars-chip" aria-live="polite">⭐ 0</span>
+    <button class="chip" id="sound-btn" type="button" aria-pressed="true">🔊 Son : oui</button>
   </div>
 </header>
 
@@ -64,14 +64,13 @@
       </div>
 
       <div class="side">
-        <div class="card keypad-card">
-          <div class="keypad" id="keypad">
-            <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
-            <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
-            <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
-            <button data-k="del" class="delete">⌫</button><button data-k="0">0</button><button data-k="ok" class="ok">OK</button>
-          </div>
+        <div class="keypad" id="keypad" role="group" aria-label="Clavier numérique">
+          <button class="key" type="button" data-k="1">1</button><button class="key" type="button" data-k="2">2</button><button class="key" type="button" data-k="3">3</button>
+          <button class="key" type="button" data-k="4">4</button><button class="key" type="button" data-k="5">5</button><button class="key" type="button" data-k="6">6</button>
+          <button class="key" type="button" data-k="7">7</button><button class="key" type="button" data-k="8">8</button><button class="key" type="button" data-k="9">9</button>
+          <button class="key fn" type="button" data-k="del" aria-label="Effacer">⌫</button><button class="key" type="button" data-k="0">0</button><button class="key ok" type="button" data-k="ok" aria-label="Valider">OK</button>
         </div>
+        <p class="hint">Au clavier : chiffres, Retour arrière pour effacer, Entrée pour valider.</p>
       </div>
     </div>
   </section>
@@ -79,7 +78,7 @@
   <!-- END -->
   <section id="end" class="screen">
     <div class="card end-card">
-      <div id="end-stars" class="end-stars"></div>
+      <div id="end-stars" class="big-stars"></div>
       <h2 id="end-title">Partie terminée !</h2>
       <p class="score" id="end-score"></p>
       <p id="end-msg"></p>
@@ -96,9 +95,9 @@
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app1.js?v=4"></script>
-<script src="app2.js?v=4"></script>
-<script src="app3.js?v=5"></script>
-<script src="app4.js?v=4"></script>
+<script src="app1.js?v=5"></script>
+<script src="app2.js?v=5"></script>
+<script src="app3.js?v=6"></script>
+<script src="app4.js?v=5"></script>
 </body>
 </html>
