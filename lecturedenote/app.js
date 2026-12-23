@@ -23,6 +23,7 @@ function creerBoutons() {
                 bouton.classList.add('incorrect');
                 bouton.classList.remove('current');
             }
+            deplacerSurbrillance();
             document.getElementById('compteur').textContent = `${bonnesReponses}/7`;
             document.getElementById('score').textContent = `Score : ${score}`;
             position++;
@@ -54,6 +55,12 @@ function valider() {
     const messageDiv = document.getElementById('message');
     messageDiv.textContent = 'Opération réussie';
     messageDiv.classList.add('fin');
+}
+
+function deplacerSurbrillance() {
+    const spans = document.querySelectorAll('#serie span');
+    spans.forEach(span => span.classList.remove('current'));
+    spans[position].classList.add('current');
 }
 
 function mettreAJourScore() {
