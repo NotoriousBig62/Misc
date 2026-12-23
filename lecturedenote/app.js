@@ -43,6 +43,9 @@ function afficherSerie() {
         if (index === position) {
             span.classList.add('current');
         }
+        if (index === position - 1) {
+            span.classList.add('courante');
+        }
         serieDiv.appendChild(span);
     });
 }

@@ -318,7 +318,7 @@
     "id": 33,
     "titre": "1. Ajouter la classe \"courante\" au span dont l'index vaut position dans la fonction afficherSerie()",
     "description": "",
-    "statut": "echec",
+    "statut": "fait",
     "decoupe_de": 10,
     "depend_de": [
       8
