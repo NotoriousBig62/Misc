@@ -94,7 +94,7 @@ g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
 o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+dur+0.03);
 }catch(e){}
 }
-function croak(){
+function synthCroak(){
 if(!soundOn) return;
 try{
 var c=ctx(), t=c.currentTime+0.01, stop=t+0.74;
@@ -112,6 +112,42 @@ var lfo=c.createOscillator(), lfoGain=c.createGain(); lfo.type="square"; lfo.fre
 mix.connect(c.destination); osc.start(t+0.035); lfo.start(t+0.035); osc.stop(stop+0.01); lfo.stop(stop+0.01);
 }catch(e){}
 }
+var frogMedia=document.getElementById("frog-call");
+var frogStopTimer=null, frogPlaybackGeneration=0, frogPrimed=false;
+function resetFrogMedia(){
+try{ frogMedia.pause(); frogMedia.currentTime=0; }catch(e){}
+}
+function primeFrogAudio(){
+if(frogPrimed || !soundOn || !frogMedia) return;
+frogMedia.muted=true;
+var generation=frogPlaybackGeneration;
+try{
+var priming=frogMedia.play();
+if(priming && typeof priming.then==="function"){
+priming.then(function(){
+if(generation!==frogPlaybackGeneration) return;
+resetFrogMedia(); frogMedia.muted=false; frogPrimed=true;
+}).catch(function(){ frogMedia.muted=false; });
+} else { resetFrogMedia(); frogMedia.muted=false; frogPrimed=true; }
+}catch(e){ frogMedia.muted=false; }
+}
+function croak(){
+if(!soundOn) return;
+clearTimeout(frogStopTimer); frogStopTimer=null;
+var generation=++frogPlaybackGeneration;
+try{
+resetFrogMedia(); frogMedia.muted=false;
+var playing=frogMedia.play();
+frogStopTimer=setTimeout(function(){
+if(generation!==frogPlaybackGeneration) return;
+resetFrogMedia(); frogStopTimer=null;
+},1000);
+if(playing && typeof playing.catch==="function") playing.catch(function(){
+if(generation!==frogPlaybackGeneration) return;
+clearTimeout(frogStopTimer); frogStopTimer=null; resetFrogMedia(); synthCroak();
+});
+}catch(e){ resetFrogMedia(); synthCroak(); }
+}
 function sfxTry(){ tone(260,0.22,"triangle"); }
 function sfxShow(){ tone(440,0.3,"sine"); }
 function sfxEnd(){ [523,659,784,1046].forEach(function(f,i){ setTimeout(function(){ tone(f,0.22); }, i*140); }); }
@@ -123,7 +159,10 @@ sndBtn.setAttribute("aria-pressed", String(soundOn));
 }
 sndBtn.addEventListener("click", function(){
 soundOn = !soundOn; save("fortenmath:sound", soundOn); paintSound(); if(soundOn) tone(660,0.1);
+if(!soundOn){ clearTimeout(frogStopTimer); frogStopTimer=null; frogPlaybackGeneration++; resetFrogMedia(); frogMedia.muted=true; }
 });
+document.addEventListener("click", primeFrogAudio, true);
+document.addEventListener("keydown", primeFrogAudio, true);
 paintSound();
 function shuffle(arr){
 var a=arr.slice();
