@@ -54,6 +54,7 @@ if(!s.stickers || typeof s.stickers!=="object") s.stickers = {};
 if(!s.badges) s.badges = [];
 if(typeof s.milestones!=="number") s.milestones = Math.floor(s.stars/STAR_STEP);
 if(typeof s.gotStickers!=="number") s.gotStickers = 0;
+s.stars = (s.stars>=0 && isFinite(s.stars)) ? Math.floor(s.stars) : 0;
 return s;
 }
 function isUnlocked(key, stars){ return stars >= THEME_BY[key].need; }
@@ -182,6 +183,8 @@ return r>=0.9 ? 3 : r>=0.6 ? 2 : 1;
 }
 function bestText(key){
 var b=load(bestKey(key), null);
-if(!b) return "Pas encore joué.";
-return "Meilleur : " + "⭐".repeat(b.stars) + " (" + b.first + " / " + b.total + " du premier coup)";
+var n = (b && typeof b==="object") ? Math.floor(Number(b.stars)) : 0;
+if(!(n>=1)) return "Pas encore joué.";
+n=Math.min(3,n);
+return "Meilleur : " + "⭐".repeat(n) + " (" + (Number(b.first)||0) + " / " + (Number(b.total)||0) + " du premier coup)";
 }
