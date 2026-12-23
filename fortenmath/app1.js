@@ -1,24 +1,17 @@
 "use strict";
-function item(set, text, ans, frame){
-return { set:set, text:text, ans:ans, frame:(frame===undefined ? null : frame), misses:0 };
-}
+function item(set, text, ans, frame){ return { set:set, text:text, ans:ans, frame:(frame===undefined ? null : frame), misses:0 }; }
 var SETS = {
-d1:  { title:"Doubles de 1 à 10", build:function(){
-var a=[]; for(var n=1;n<=10;n++) a.push(item("d1", n+" + "+n, 2*n)); return a; } },
-c10: { title:"Compléments à 10", build:function(){
-var a=[]; for(var n=9;n>=0;n--) a.push(item("c10", n+" pour aller à 10 :", 10-n, n)); return a; } },
-s11: { title:"Sommes à 11 et 12", build:function(){
-var p=[[10,1],[9,2],[8,3],[7,4],[6,5],[10,2],[9,3],[8,4],[7,5],[6,6]];
-return p.map(function(x){ return item("s11", x[0]+" + "+x[1], x[0]+x[1]); }); } },
-d2:  { title:"Doubles jusqu’à 100", build:function(){
-var a=[]; for(var n=5;n<=50;n+=5) a.push(item("d2", n+" + "+n, 2*n)); return a; } }
+d1:  { title:"Doubles de 1 à 10", build:function(){ var a=[]; for(var n=1;n<=10;n++) a.push(item("d1", n+" + "+n, 2*n)); return a; } },
+c10: { title:"Compléments à 10", build:function(){ var a=[]; for(var n=9;n>=0;n--) a.push(item("c10", n+" pour aller à 10 :", 10-n, n)); return a; } },
+s11: { title:"Sommes à 11 et 12", build:function(){ var p=[[10,1],[9,2],[8,3],[7,4],[6,5],[10,2],[9,3],[8,4],[7,5],[6,6]]; return p.map(function(x){ return item("s11", x[0]+" + "+x[1], x[0]+x[1]); }); } },
+d2:  { title:"Doubles jusqu’à 100", build:function(){ var a=[]; for(var n=5;n<=50;n+=5) a.push(item("d2", n+" + "+n, 2*n)); return a; } }
 };
 var THEMES = [
-{ key:"d1",  need:0,  icon:"🎲", accent:"#0b6e69", title:"Doubles de 1 à 10",   desc:"n + n pour n de 1 à 10" },
-{ key:"c10", need:6,  icon:"🔟", accent:"#1d6fa5", title:"Compléments à 10",    desc:"« N pour aller à 10 : »" },
-{ key:"s11", need:12, icon:"🚀", accent:"#5b3fb0", title:"Sommes à 11 et 12",   desc:"10 + 1, 9 + 2, 6 + 6…" },
+{ key:"d1",  need:0,  icon:"🎲", accent:"#0b6e69", title:"Doubles de 1 à 10", desc:"n + n pour n de 1 à 10" },
+{ key:"c10", need:6,  icon:"🔟", accent:"#1d6fa5", title:"Compléments à 10", desc:"« N pour aller à 10 : »" },
+{ key:"s11", need:12, icon:"🚀", accent:"#5b3fb0", title:"Sommes à 11 et 12", desc:"10 + 1, 9 + 2, 6 + 6…" },
 { key:"d2",  need:18, icon:"🌟", accent:"#b4500a", title:"Doubles jusqu’à 100", desc:"5 + 5, 10 + 10, … 50 + 50" },
-{ key:"mix", need:24, icon:"🏆", accent:"#c0392b", title:"Défi mélangé",        desc:"Les questions des 4 jeux, mélangées.", wide:true }
+{ key:"mix", need:24, icon:"🏆", accent:"#c0392b", title:"Défi mélangé", desc:"Les questions des 4 jeux, mélangées.", wide:true }
 ];
 var THEME_BY = {}; THEMES.forEach(function(t){ THEME_BY[t.key]=t; });
 var STICKERS = ["🐸","🦊","🐱","🐶","🦄","🐢","🐙","🦋","🌈","🚀","🍀","🌟","🎈","🍭","🐞","🐧","🐼","🦉","🐝","🌻"];
@@ -115,30 +108,26 @@ function synthCroak(){
 if(!soundOn) return;
 try{
 var c=ctx(), t=c.currentTime+0.01;
-croakPulse(c, t, 430, 170, 0.20, 0.30);
-croakPulse(c, t+0.21, 360, 130, 0.26, 0.32);
+croakPulse(c, t,        430, 170, 0.20, 0.30);
+croakPulse(c, t+0.21,   360, 130, 0.26, 0.32);
 }catch(e){}
 }
 var frogMedia=document.getElementById("frog-call");
-var frogStopTimer=null, frogMediaFailed=!!(frogMedia && frogMedia.error);
+var frogMediaFailed=!!(frogMedia && frogMedia.error);
 if(frogMedia) frogMedia.addEventListener("error", function(){ frogMediaFailed=true; });
 function croak(){
 if(!soundOn) return;
-clearTimeout(frogStopTimer); frogStopTimer=null;
 if(!frogMedia || frogMediaFailed || frogMedia.error){ synthCroak(); return; }
 try{
 frogMedia.pause();
 frogMedia.currentTime=0;
 frogMedia.muted=false;
 var playing=frogMedia.play();
-frogStopTimer=setTimeout(function(){ frogMedia.pause(); frogStopTimer=null; },1000);
 if(playing && typeof playing.catch==="function") playing.catch(function(){
-clearTimeout(frogStopTimer); frogStopTimer=null;
-if(frogMedia.error){ frogMediaFailed=true; synthCroak(); }
+ frogMediaFailed=true; synthCroak();
 });
 }catch(e){
-clearTimeout(frogStopTimer); frogStopTimer=null;
-if(frogMedia.error){ frogMediaFailed=true; synthCroak(); }
+frogMediaFailed=true; synthCroak();
 }
 }
 function sfxTry(){ tone(260,0.22,"triangle"); }
@@ -151,7 +140,10 @@ sndBtn.textContent = soundOn ? "🔊 Son : oui" : "🔇 Son : non";
 sndBtn.setAttribute("aria-pressed", String(soundOn));
 }
 sndBtn.addEventListener("click", function(){
-soundOn = !soundOn; save("fortenmath:sound", soundOn); paintSound(); if(soundOn) tone(660,0.1);
+soundOn = !soundOn;
+save("fortenmath:sound", soundOn);
+paintSound();
+if(soundOn) tone(660,0.1);
 });
 paintSound();
 function shuffle(arr){
@@ -194,9 +186,7 @@ clearTimeout(toastTimer);
 toastTimer=setTimeout(function(){ t.classList.remove("show"); }, ms||2000);
 }
 function show(id){
-["menu","game","end"].forEach(function(s){
-document.getElementById(s).classList.toggle("active", s===id);
-});
+["menu","game","end"].forEach(function(s){ document.getElementById(s).classList.toggle("active", s===id); });
 window.scrollTo(0,0);
 }
 function starsFor(first, total){
