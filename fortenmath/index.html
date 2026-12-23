@@ -43,10 +43,10 @@
   <!-- GAME -->
   <section id="game" class="screen">
     <div class="game-top">
-      <button id="back-btn" class="btn alt" type="button">← Menu</button>
+      <button id="quit-btn" class="btn alt" type="button">← Menu</button>
       <h2 id="game-title"></h2>
     </div>
-    <div class="progress-wrap">
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
       <div id="bar"></div>
     </div>
     <p id="progress-text"></p>
@@ -54,36 +54,23 @@
     <div class="game-body">
       <div class="card">
         <div class="question" id="question">
-          <div class="q-emoji" id="q-emoji" aria-hidden="true">🐸</div>
+          <div class="mascot" id="mascot" aria-hidden="true">🐸</div>
           <p class="prompt" id="prompt"></p>
           <div class="frame" id="frame" hidden></div>
+          <div class="answer empty" id="answer" aria-live="polite">?</div>
+          <p class="msg" id="msg" aria-live="polite"></p>
+          <button id="next-btn" class="btn" type="button" hidden>Passer à la suite</button>
         </div>
       </div>
 
       <div class="side">
-        <div class="answer-box">
-          <label for="answer">Ta réponse</label>
-          <input id="answer" type="text" inputmode="numeric" autocomplete="off" aria-describedby="helper">
-          <div class="keypad" id="keypad" aria-label="Clavier numérique">
-            <button type="button" data-key="1">1</button>
-            <button type="button" data-key="2">2</button>
-            <button type="button" data-key="3">3</button>
-            <button type="button" data-key="4">4</button>
-            <button type="button" data-key="5">5</button>
-            <button type="button" data-key="6">6</button>
-            <button type="button" data-key="7">7</button>
-            <button type="button" data-key="8">8</button>
-            <button type="button" data-key="9">9</button>
-            <button type="button" data-key="back">⌫</button>
-            <button type="button" data-key="0">0</button>
-            <button class="ok" id="submit-btn" type="button">OK</button>
-          </div>
-          <p class="helper" id="helper">Au clavier : chiffres, Retour arrière pour effacer, Entrée pour valider.</p>
-          <p class="feedback" id="feedback" aria-live="polite"></p>
-          <div class="actions">
-            <button id="skip-btn" class="btn alt" type="button">Passer à la suite</button>
-          </div>
+        <div class="keypad" id="keypad" role="group" aria-label="Clavier numérique">
+          <button class="key" type="button" data-k="1">1</button><button class="key" type="button" data-k="2">2</button><button class="key" type="button" data-k="3">3</button>
+          <button class="key" type="button" data-k="4">4</button><button class="key" type="button" data-k="5">5</button><button class="key" type="button" data-k="6">6</button>
+          <button class="key" type="button" data-k="7">7</button><button class="key" type="button" data-k="8">8</button><button class="key" type="button" data-k="9">9</button>
+          <button class="key fn" type="button" data-k="del" aria-label="Effacer">⌫</button><button class="key" type="button" data-k="0">0</button><button class="key ok" type="button" data-k="ok" aria-label="Valider">OK</button>
         </div>
+        <p class="hint">Au clavier : chiffres, Retour arrière pour effacer, Entrée pour valider.</p>
       </div>
     </div>
   </section>
@@ -97,7 +84,7 @@
       <p id="end-msg"></p>
       <p id="end-gain" class="gain"></p>
       <p id="end-best" class="coll-sub"></p>
-      <p id="unlock-banner" class="unlock-banner" hidden></p>
+      <div id="end-unlock" class="unlock-banner" hidden></div>
       <div class="end-actions">
         <button id="again-btn" class="btn" type="button">Rejouer</button>
         <button id="menu-btn" class="btn alt" type="button">Retour au menu</button>
