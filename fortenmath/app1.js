@@ -111,13 +111,35 @@ lfo.connect(lfoG); lfoG.connect(g.gain);
 o.connect(bp); bp.connect(g); g.connect(c.destination);
 o.start(t); lfo.start(t); o.stop(t+dur+0.03); lfo.stop(t+dur+0.03);
 }
-function croak(){
+function synthCroak(){
 if(!soundOn) return;
 try{
 var c=ctx(), t=c.currentTime+0.01;
-croakPulse(c, t,        430, 170, 0.20, 0.30);
-croakPulse(c, t+0.21,   360, 130, 0.26, 0.32);
+croakPulse(c, t, 430, 170, 0.20, 0.30);
+croakPulse(c, t+0.21, 360, 130, 0.26, 0.32);
 }catch(e){}
+}
+var frogMedia=document.getElementById("frog-call");
+var frogStopTimer=null, frogMediaFailed=!!(frogMedia && frogMedia.error);
+if(frogMedia) frogMedia.addEventListener("error", function(){ frogMediaFailed=true; });
+function croak(){
+if(!soundOn) return;
+clearTimeout(frogStopTimer); frogStopTimer=null;
+if(!frogMedia || frogMediaFailed || frogMedia.error){ synthCroak(); return; }
+try{
+frogMedia.pause();
+frogMedia.currentTime=0;
+frogMedia.muted=false;
+var playing=frogMedia.play();
+frogStopTimer=setTimeout(function(){ frogMedia.pause(); frogStopTimer=null; },1000);
+if(playing && typeof playing.catch==="function") playing.catch(function(){
+clearTimeout(frogStopTimer); frogStopTimer=null;
+if(frogMedia.error){ frogMediaFailed=true; synthCroak(); }
+});
+}catch(e){
+clearTimeout(frogStopTimer); frogStopTimer=null;
+if(frogMedia.error){ frogMediaFailed=true; synthCroak(); }
+}
 }
 function sfxTry(){ tone(260,0.22,"triangle"); }
 function sfxShow(){ tone(440,0.3,"sine"); }
