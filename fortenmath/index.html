@@ -2,32 +2,34 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Fort en Maths : jeux de calcul mental pour le CE1 : doubles, compléments à 10, sommes à 11 et 12.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
 <title>Fort en Maths – Jeux de calcul CE1</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
 <header class="top">
-  <div class="brand"><span aria-hidden="true" style="font-size:1.9rem">🧮</span><h1>Fort en Maths</h1></div>
+  <div class="hdr-left">
+    <div class="brand">🐸 Fort en Maths</div>
+    <div class="tagline">Jeux de calcul CE1</div>
+  </div>
   <div class="hdr-right">
-    <span class="chip stars" id="stars-chip" aria-live="polite">⭐ 0</span>
-    <button class="chip" id="sound-btn" type="button" aria-pressed="true">🔊 Son : oui</button>
+    <span class="stars-chip" id="stars-chip">⭐ 0</span>
+    <button class="sound-btn" id="sound-btn" type="button" aria-pressed="true">🔊 Son : oui</button>
   </div>
 </header>
 
 <main class="wrap">
 
   <!-- MENU -->
-  <section id="menu" class="screen active" aria-labelledby="menu-title">
-    <h2 id="menu-title" class="screen-title">Choisis un jeu !</h2>
-    <p class="lead">Tape ta réponse avec le clavier de l’écran ou avec ton clavier.</p>
+  <section id="menu" class="screen active">
+    <h1>À toi de jouer !</h1>
+    <p class="lead">Choisis un jeu de calcul et gagne des étoiles.</p>
     <div class="cards" id="cards"></div>
 
-    <section class="set-card collection" id="collection" aria-labelledby="coll-title" style="--accent:#e9b97a">
+    <section class="collection card">
       <h3 id="coll-title">🎒 Ma collection</h3>
       <p class="coll-line" id="coll-stars"></p>
       <p class="coll-line" id="coll-next"></p>
@@ -35,17 +37,16 @@
       <div class="coll-grid" id="coll-stickers"></div>
       <p class="coll-sub">🏅 Badges</p>
       <div class="badges" id="coll-badges"></div>
-      <p class="hint-rewards">🎁 Un autocollant toutes les 3 bonnes réponses. 🏅 Un badge à chaque palier de 3 ⭐ (les paliers continuent après le dernier jeu).</p>
     </section>
   </section>
 
   <!-- GAME -->
-  <section id="game" class="screen" aria-labelledby="game-title">
+  <section id="game" class="screen">
     <div class="game-top">
-      <button class="chip" id="quit-btn" type="button">🏠 Menu</button>
-      <h2 id="game-title" class="screen-title" style="margin:0;font-size:clamp(1.1rem,4vw,1.5rem)"></h2>
+      <button id="quit-btn" class="btn alt" type="button">← Menu</button>
+      <h2 id="game-title"></h2>
     </div>
-    <div class="progress" role="progressbar" aria-label="Avancement" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
       <div id="bar"></div>
     </div>
     <p id="progress-text"></p>
@@ -53,48 +54,41 @@
     <div class="game-body">
       <div class="card">
         <div class="question" id="question">
-          <p class="mascot" id="mascot" aria-hidden="true">🐸</p>
+          <div class="mascot" id="mascot" aria-hidden="true">🐸</div>
           <p class="prompt" id="prompt"></p>
           <div class="frame" id="frame" hidden></div>
-          <div class="answer empty" id="answer" aria-label="Ta réponse">?</div>
-          <p class="msg" id="msg" role="status" aria-live="polite"></p>
-          <button class="btn go" id="next-btn" type="button" hidden>Continuer ➜</button>
+          <div class="answer empty" id="answer" aria-live="polite">?</div>
+          <p class="msg" id="msg" aria-live="polite"></p>
+          <button id="next-btn" class="btn" type="button" hidden>Passer à la suite</button>
         </div>
       </div>
 
       <div class="side">
-        <div class="keypad" id="keypad" role="group" aria-label="Clavier numérique">
-          <button class="key" type="button" data-k="1">1</button>
-          <button class="key" type="button" data-k="2">2</button>
-          <button class="key" type="button" data-k="3">3</button>
-          <button class="key" type="button" data-k="4">4</button>
-          <button class="key" type="button" data-k="5">5</button>
-          <button class="key" type="button" data-k="6">6</button>
-          <button class="key" type="button" data-k="7">7</button>
-          <button class="key" type="button" data-k="8">8</button>
-          <button class="key" type="button" data-k="9">9</button>
-          <button class="key fn" type="button" data-k="del" aria-label="Effacer">⌫</button>
-          <button class="key" type="button" data-k="0">0</button>
-          <button class="key ok" type="button" data-k="ok" aria-label="Valider">Valider</button>
+        <div class="card keypad-card">
+          <div class="keypad" id="keypad">
+            <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+            <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+            <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+            <button data-k="del" class="delete">⌫</button><button data-k="0">0</button><button data-k="ok" class="ok">OK</button>
+          </div>
         </div>
-        <p class="hint">Au clavier : chiffres, Retour arrière pour effacer, Entrée pour valider.</p>
       </div>
     </div>
   </section>
 
   <!-- END -->
-  <section id="end" class="screen" aria-labelledby="end-title">
+  <section id="end" class="screen">
     <div class="card end-card">
-      <h2 id="end-title" class="screen-title" style="margin-top:0">Bravo, c’est fini !</h2>
-      <p class="big-stars" id="end-stars" aria-label="Étoiles"></p>
+      <div id="end-stars" class="end-stars"></div>
+      <h2 id="end-title">Partie terminée !</h2>
       <p class="score" id="end-score"></p>
-      <p class="lead" id="end-msg" style="margin:8px 0 0"></p>
-      <p class="score" id="end-gain" style="font-size:1.1rem;margin-top:10px"></p>
+      <p id="end-msg"></p>
+      <p id="end-gain" class="gain"></p>
+      <p id="end-best" class="coll-sub"></p>
       <div id="end-unlock" class="unlock-banner" hidden></div>
-      <p class="hint" id="end-best" style="margin-top:10px"></p>
       <div class="end-actions">
-        <button class="btn" id="again-btn" type="button">Rejouer</button>
-        <button class="btn alt" id="menu-btn" type="button">Retour au menu</button>
+        <button id="again-btn" class="btn" type="button">Rejouer</button>
+        <button id="menu-btn" class="btn alt" type="button">Retour au menu</button>
       </div>
     </div>
   </section>
@@ -102,8 +96,9 @@
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app1.js?v=3"></script>
-<script src="app2.js?v=3"></script>
-<script src="app3.js?v=3"></script>
+<script src="app1.js?v=4"></script>
+<script src="app2.js?v=4"></script>
+<script src="app3.js?v=4"></script>
+<script src="app4.js?v=4"></script>
 </body>
 </html>
