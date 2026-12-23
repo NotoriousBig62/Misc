@@ -121,13 +121,26 @@ croakPulse(c, t+0.21, 360, 130, 0.26, 0.32);
 }
 var frogMedia=document.getElementById("frog-call");
 var frogMediaFailed=!!(frogMedia && frogMedia.error);
+var frogStopTimer=null;
 if(frogMedia) frogMedia.addEventListener("error", function(){ frogMediaFailed=true; });
+function stopFrogPlayback(){
+if(frogStopTimer!==null){ clearTimeout(frogStopTimer); frogStopTimer=null; }
+if(frogMedia){ frogMedia.pause(); frogMedia.currentTime=0; }
+}
+if(frogMedia) frogMedia.addEventListener("playing", function(){
+if(!soundOn){ stopFrogPlayback(); return; }
+if(frogStopTimer!==null) clearTimeout(frogStopTimer);
+frogStopTimer=setTimeout(function(){
+frogStopTimer=null;
+frogMedia.pause();
+frogMedia.currentTime=0;
+},1000);
+});
 function croak(){
 if(!soundOn) return;
 if(!frogMedia || frogMediaFailed || frogMedia.error){ synthCroak(); return; }
 try{
-frogMedia.pause();
-frogMedia.currentTime=0;
+stopFrogPlayback();
 frogMedia.muted=false;
 var playing=frogMedia.play();
 if(playing && typeof playing.catch==="function") playing.catch(function(){
@@ -151,6 +164,7 @@ soundOn = !soundOn;
 save("fortenmath:sound", soundOn);
 paintSound();
 if(soundOn) tone(660,0.1);
+else stopFrogPlayback();
 });
 paintSound();
 function shuffle(arr){
