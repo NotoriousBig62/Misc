@@ -94,29 +94,22 @@ g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
 o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+dur+0.03);
 }catch(e){}
 }
-function croakPulse(c, t, f0, f1, dur, vol){
-var o=c.createOscillator(); o.type="sawtooth";
-o.frequency.setValueAtTime(f0,t);
-o.frequency.exponentialRampToValueAtTime(f1,t+dur*0.8);
-var bp=c.createBiquadFilter(); bp.type="bandpass"; bp.frequency.setValueAtTime(900,t);
-bp.frequency.exponentialRampToValueAtTime(450,t+dur); bp.Q.value=1.6;
-var g=c.createGain();
-g.gain.setValueAtTime(0.0001,t);
-g.gain.exponentialRampToValueAtTime(vol,t+0.012);
-g.gain.exponentialRampToValueAtTime(vol*0.55,t+dur*0.55);
-g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
-var lfo=c.createOscillator(); lfo.type="square"; lfo.frequency.value=48;
-var lfoG=c.createGain(); lfoG.gain.value=vol*0.4;
-lfo.connect(lfoG); lfoG.connect(g.gain);
-o.connect(bp); bp.connect(g); g.connect(c.destination);
-o.start(t); lfo.start(t); o.stop(t+dur+0.03); lfo.stop(t+dur+0.03);
-}
 function croak(){
 if(!soundOn) return;
 try{
-var c=ctx(), t=c.currentTime+0.01;
-croakPulse(c, t,        430, 170, 0.20, 0.30);
-croakPulse(c, t+0.21,   360, 130, 0.26, 0.32);
+var c=ctx(), t=c.currentTime+0.01, stop=t+0.74;
+// A clipped little "k" followed by one open, falling "aaa" vowel.
+var click=c.createBufferSource(), buf=c.createBuffer(1,Math.ceil(c.sampleRate*0.045),c.sampleRate), data=buf.getChannelData(0);
+for(var i=0;i<data.length;i++) data[i]=(Math.random()*2-1)*(1-i/data.length);
+click.buffer=buf;
+var clickFilter=c.createBiquadFilter(); clickFilter.type="highpass"; clickFilter.frequency.value=900;
+var clickGain=c.createGain(); clickGain.gain.setValueAtTime(0.0001,t); clickGain.gain.exponentialRampToValueAtTime(0.12,t+0.003); clickGain.gain.exponentialRampToValueAtTime(0.0001,t+0.045);
+click.connect(clickFilter); clickFilter.connect(clickGain); clickGain.connect(c.destination); click.start(t); click.stop(t+0.05);
+var osc=c.createOscillator(); osc.type="sawtooth"; osc.frequency.setValueAtTime(230,t+0.035); osc.frequency.exponentialRampToValueAtTime(145,stop);
+var mix=c.createGain(); mix.gain.setValueAtTime(0.0001,t+0.035); mix.gain.exponentialRampToValueAtTime(0.20,t+0.10); mix.gain.setValueAtTime(0.16,t+0.22); mix.gain.exponentialRampToValueAtTime(0.0001,stop);
+[760,1120].forEach(function(freq,i){ var f=c.createBiquadFilter(); f.type="bandpass"; f.frequency.value=freq; f.Q.value=i?2.8:2.1; var g=c.createGain(); g.gain.value=i?0.48:0.62; osc.connect(f); f.connect(g); g.connect(mix); });
+var lfo=c.createOscillator(), lfoGain=c.createGain(); lfo.type="square"; lfo.frequency.value=25; lfoGain.gain.value=0.045; lfo.connect(lfoGain); lfoGain.connect(mix.gain);
+mix.connect(c.destination); osc.start(t+0.035); lfo.start(t+0.035); osc.stop(stop+0.01); lfo.stop(stop+0.01);
 }catch(e){}
 }
 function sfxTry(){ tone(260,0.22,"triangle"); }
