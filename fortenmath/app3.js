@@ -73,7 +73,7 @@ document.getElementById("progress-text").textContent =
 }
 function typeDigit(d){
 if(G.busy || G.revealed) return;
-if(G.input.length>=3) return;
+if(G.input.length >= (G.key === "bigmix" ? 4 : 3)) return;
 if(G.input==="0") G.input="";
 G.input += d;
 paintAnswer();
