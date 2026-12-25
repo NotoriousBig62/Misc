@@ -49,7 +49,7 @@ function renderCell(cell) {
     const arrow = { N: '↑', E: '→', S: '↓', W: '←' }[cell.direction] || '';
     return '🤖' + arrow;
   }
-  if (cell.flower) return cell.watered ? '💧' : '🌼';
+  if (cell.flower) return cell.watered ? '🌷' : '🌼';
   return cell.watered ? '💧' : '';
 }
 
