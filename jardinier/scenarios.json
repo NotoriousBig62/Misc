@@ -1,0 +1,17 @@
+[
+  {
+    "nom": "Tout arroser en contournant les rochers",
+    "ordres": ["forward", "forward", "forward", "forward", "water", "right", "right", "forward", "forward", "forward", "forward", "water", "left", "left", "forward", "forward", "forward", "forward", "water"],
+    "attendu": "win"
+  },
+  {
+    "nom": "Un mur bloque le robot",
+    "ordres": ["forward", "right", "forward", "forward", "right", "forward", "forward"],
+    "attendu": "blocked"
+  },
+  {
+    "nom": "Une fleur ne se compte qu'une fois",
+    "ordres": ["forward", "forward", "forward", "forward", "water", "water"],
+    "attendu": "one-flower"
+  }
+]
