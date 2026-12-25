@@ -1,0 +1,28 @@
+[
+  {
+    "nom": "Une commande exécutée par pas",
+    "clics": ["button[data-order=left]", "#run"],
+    "attendus": [
+      {"select": ".cell.robot", "texte": "🤖↑"},
+      {"select": "#status", "texte": "Le robot tourne."},
+      {"select": "#queue li", "compte": 0}
+    ]
+  },
+  {
+    "nom": "Un pas par clic et blocage au bord",
+    "clics": ["button[data-order=left]", "#run", "button[data-order=forward]", "#run"],
+    "attendus": [
+      {"select": "#status", "texte": "Obstacle : le robot reste sur place."},
+      {"select": ".cell.robot", "texte": "🤖↑"}
+    ]
+  },
+  {
+    "nom": "Réinitialiser vide la file et remet le robot au départ",
+    "clics": ["button[data-order=water]", "#reset"],
+    "attendus": [
+      {"select": "#queue li", "compte": 0},
+      {"select": ".cell.robot", "texte": "🤖→"},
+      {"select": "#status", "texte": "Prêt à jardiner. Ajoute des ordres !"}
+    ]
+  }
+]
