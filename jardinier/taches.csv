@@ -2,5 +2,5 @@ id;fonction;depend_de;contrat
 1;turn;;Retourne une direction N/E/S/W d’un quart de tour gauche ou droite, sans mutation, direction inconnue inchangée.
 2;stepForward;1;Retourne une nouvelle position après un pas, bloque aux bords 0..4 et devant un mur, n’altère aucun argument.
 3;waterFlower;;Retourne une nouvelle liste de coordonnées arrosées, ajout unique si la position porte une fleur.
-4;executeOrder;1,2,3;Retourne un nouvel état après un ordre forward/left/right/water, position bloquée aux obstacles, met à jour message et won. La victoire (won=true) survient quand toutes les fleurs sont arrosées, quel que soit l’emplacement du robot; afficher « Bravo ! Toutes les fleurs sont arrosées. ».
+4;executeOrder;1,2,3;Retourne un nouvel état après un ordre forward/left/right/water, position bloquée aux obstacles, met à jour message et won. La victoire (won=true) survient quand toutes les fleurs sont arrosées, quel que soit l’emplacement du robot, et le message reste celui de l’ordre exécuté (« Fleur arrosée ! » pour la dernière fleur).
 5;renderCell;;Retourne une chaîne HTML pour une cellule (mur, fleur, robot, arrosée ou vide), sans DOM.
