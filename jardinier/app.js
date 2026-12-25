@@ -80,7 +80,13 @@ function executeOrder(state, order) {
   newState.won = newState.watered.length === flowers.length;
   return newState;
 }
-function renderCell(cell) { return null; }
+function renderCell(cell) {
+  if (cell.wall) return '🪨';
+  if (cell.robot) return `🤖${cell.direction ? {N: '↑', S: '↓', E: '→', W: '←'}[cell.direction] : ''}`;
+  if (cell.flower && cell.watered) return '🌷';
+  if (cell.flower) return '🌼';
+  return '';
+}
 
 const WIDTH=5, HEIGHT=5, walls=[[1,1],[3,1],[1,3],[3,3]], flowers=[[4,0],[0,2],[4,4]];
 const initial=()=>({x:0,y:0,direction:'E',watered:[],message:'Prêt à jardiner. Ajoute des ordres !',won:false});
