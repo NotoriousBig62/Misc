@@ -44,24 +44,41 @@ function waterFlower(position, flowers, watered) {
   return watered;
 }
 function executeOrder(state, order) {
-  const next = { ...state, watered: (state.watered || []).map(([x, y]) => [x, y]), won: false };
-  let message = '';
-  if (order === 'left' || order === 'right') {
-    next.direction = turn(state.direction, order);
-    message = 'Le robot tourne.';
-  } else if (order === 'forward') {
-    const position = stepForward(state, state.direction, [[1, 1], [3, 1], [1, 3], [3, 3]]);
-    next.x = position.x;
-    next.y = position.y;
-    message = position.x === state.x && position.y === state.y ? 'Obstacle : le robot reste sur place.' : 'Le robot avance.';
-  } else if (order === 'water') {
-    next.watered = waterFlower(state, [[4, 0], [0, 2], [4, 4]], next.watered);
-    message = next.watered.length > (state.watered || []).length
-      ? 'Fleur arrosée !' : 'Aucune fleur ici.';
+  const newState = { ...state, watered: [...state.watered || []], message: '' };
+  switch (order) {
+    case 'left':
+      newState.direction = turn(state.direction, 'left');
+      newState.message = 'Le robot tourne.';
+      break;
+    case 'right':
+      newState.direction = turn(state.direction, 'right');
+      newState.message = 'Le robot tourne.';
+      break;
+    case 'forward':
+      const newPosition = stepForward({ x: state.x, y: state.y }, state.direction, walls);
+      if (newPosition.x !== state.x || newPosition.y !== state.y) {
+        newState.x = newPosition.x;
+        newState.y = newPosition.y;
+        newState.message = 'Le robot avance.';
+      } else {
+        newState.message = 'Obstacle : le robot reste sur place.';
+      }
+      break;
+    case 'water':
+      const newWatered = waterFlower({ x: state.x, y: state.y }, flowers, newState.watered);
+      if (newWatered.length > newState.watered.length) {
+        newState.watered = newWatered;
+        newState.message = 'Fleur arrosée !';
+      } else {
+        newState.message = 'Aucune fleur ici.';
+      }
+      break;
+    default:
+      newState.message = '';
+      break;
   }
-  next.won = next.watered.length === 3;
-  next.message = message;
-  return next;
+  newState.won = newState.watered.length === flowers.length;
+  return newState;
 }
 function renderCell(cell) { return null; }
 
