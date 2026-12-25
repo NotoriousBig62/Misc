@@ -36,7 +36,13 @@ function stepForward(position, direction, walls) {
 
   return { x, y };
 }
-function waterFlower(position, flowers, watered) { return null; }
+function waterFlower(position, flowers, watered) {
+  const { x, y } = position;
+  if (flowers.some(flower => flower[0] === x && flower[1] === y) && !watered.some(wateredPos => wateredPos[0] === x && wateredPos[1] === y)) {
+    return [...watered, [x, y]];
+  }
+  return watered;
+}
 function executeOrder(state, order) { return null; }
 function renderCell(cell) { return null; }
 
