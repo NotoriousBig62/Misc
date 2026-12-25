@@ -1,5 +1,16 @@
 // Les fonctions pures ci-dessous sont les tâches à compléter. Ne pas accéder au DOM ici.
-function turn(direction, rotation) { return null; }
+function turn(direction, rotation) {
+  if (direction === "N") {
+    return rotation === "left" ? "W" : rotation === "right" ? "E" : direction;
+  } else if (direction === "E") {
+    return rotation === "left" ? "N" : rotation === "right" ? "S" : direction;
+  } else if (direction === "S") {
+    return rotation === "left" ? "E" : rotation === "right" ? "W" : direction;
+  } else if (direction === "W") {
+    return rotation === "left" ? "S" : rotation === "right" ? "N" : direction;
+  }
+  return direction;
+}
 function stepForward(position, direction, walls) { return null; }
 function waterFlower(position, flowers, watered) { return null; }
 function executeOrder(state, order) { return null; }
