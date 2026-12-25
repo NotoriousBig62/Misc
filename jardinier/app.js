@@ -11,7 +11,31 @@ function turn(direction, rotation) {
   }
   return direction;
 }
-function stepForward(position, direction, walls) { return null; }
+function stepForward(position, direction, walls) {
+  const { x, y } = position;
+  let newX = x, newY = y;
+
+  switch (direction) {
+    case "N":
+      newY = y > 0 ? y - 1 : y;
+      break;
+    case "S":
+      newY = y < HEIGHT - 1 ? y + 1 : y;
+      break;
+    case "E":
+      newX = x < WIDTH - 1 ? x + 1 : x;
+      break;
+    case "W":
+      newX = x > 0 ? x - 1 : x;
+      break;
+  }
+
+  if (!walls.some(wall => wall[0] === newX && wall[1] === newY)) {
+    return { x: newX, y: newY };
+  }
+
+  return { x, y };
+}
 function waterFlower(position, flowers, watered) { return null; }
 function executeOrder(state, order) { return null; }
 function renderCell(cell) { return null; }
