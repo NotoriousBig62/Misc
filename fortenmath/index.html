@@ -1,22 +1,113 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Les défis de calcul de la grenouille</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Fort en Maths</title>
 <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
-<header class="topbar"><div class="brand"><span class="frog">🐸</span><strong>Les défis de calcul de la grenouille</strong></div><div class="top-actions"><button id="sound-toggle" class="icon-btn" aria-label="Activer ou couper le son">🔊</button><button id="reset-btn" class="icon-btn" aria-label="Réinitialiser la progression">↻</button></div></header>
-<main>
-<section id="menu" class="screen active"><div class="hero"><p class="eyebrow">Une petite question à la fois</p><h1>Entraîne ton cerveau.<br><em>Joue avec les nombres.</em></h1><p class="sub">Des défis de calcul tout doux, pour progresser à ton rythme.</p><div class="progress"><span id="progress-label"></span><div class="progress-track"><div id="progress-bar"></div></div></div></div><section class="card-grid" id="cards"></section></section>
-<section id="game" class="screen"><div class="game-head"><button id="quit-btn" class="back-btn">← Menu</button><div class="game-meta"><span id="level-label"></span><span id="score-label"></span><span id="timer-display" hidden>⏱️ <b id="timer-value"></b></span></div></div><div class="game-wrap"><div class="card"><div class="card-top"><div class="question-count" id="question-count"></div><div class="streak" id="streak"></div></div><div id="question"></div><div class="answer-box" id="answer-box"></div><div id="feedback"></div><button id="next-btn" hidden>Suivant</button></div><div class="frog-side"><span class="frog-big">🐸</span><div class="speech" id="speech">À toi de jouer !</div></div></div><div class="keypad" id="keypad"></div></section>
-<section id="end" class="screen"><div class="end-card"><p class="eyebrow">Bravo, tu as terminé !</p><h2 id="end-title">Partie terminée !</h2><p id="end-message"></p><div id="end-score"></div><div id="end-stars"></div><div id="end-badges"></div><button id="home-btn">Retour au menu</button></div></section>
+
+<header class="top">
+  <div class="brand">
+    <span aria-hidden="true" style="font-size:1.9rem">🐸</span>
+    <h1>Fort en Maths</h1>
+  </div>
+  <div class="hdr-right">
+    <span class="chip stars" id="stars-chip" aria-live="polite">⭐ 0</span>
+    <button class="chip" id="sound-btn" type="button" aria-pressed="true">🔊 Son : oui</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- MENU -->
+  <section id="menu" class="screen active">
+    <h1>À toi de jouer !</h1>
+    <p class="lead">Choisis un jeu de calcul et gagne des étoiles.</p>
+    <div class="cards" id="cards"></div>
+
+    <section class="collection card">
+      <h3 id="coll-title">🎒 Ma collection</h3>
+      <p class="coll-line" id="coll-stars"></p>
+      <p class="coll-line" id="coll-next"></p>
+      <p class="coll-sub" id="coll-sticker-count"></p>
+      <div class="coll-grid" id="coll-stickers"></div>
+      <p class="coll-sub">🏅 Badges</p>
+      <div class="badges" id="coll-badges"></div>
+      <p class="coll-sub">🎖️ Badges des défis</p>
+      <div class="badges" id="coll-challenge-badges"></div>
+    </section>
+  </section>
+
+  <!-- GAME -->
+  <section id="game" class="screen">
+    <div class="game-top">
+      <button id="quit-btn" class="btn alt" type="button">← Menu</button>
+      <h2 id="game-title"></h2>
+    </div>
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div id="bar"></div>
+    </div>
+    <p id="progress-text"></p>
+    <p id="timer-display" class="timer-display" hidden role="timer" aria-live="polite"></p>
+
+    <div class="game-body">
+      <div class="card">
+        <div class="question" id="question">
+          <div class="mascot" id="mascot" aria-hidden="true">🐸</div>
+          <p class="prompt" id="prompt"></p>
+          <div class="frame" id="frame" hidden></div>
+          <div class="answer empty" id="answer" aria-live="polite">?</div>
+          <p class="msg" id="msg" aria-live="polite"></p>
+          <button id="next-btn" class="btn" type="button" hidden>Passer à la suite</button>
+        </div>
+      </div>
+
+      <div class="side">
+        <div class="keypad" id="keypad" role="group" aria-label="Clavier numérique">
+          <button class="key" type="button" data-k="1">1</button><button class="key" type="button" data-k="2">2</button><button class="key" type="button" data-k="3">3</button>
+          <button class="key" type="button" data-k="4">4</button><button class="key" type="button" data-k="5">5</button><button class="key" type="button" data-k="6">6</button>
+          <button class="key" type="button" data-k="7">7</button><button class="key" type="button" data-k="8">8</button><button class="key" type="button" data-k="9">9</button>
+          <button class="key fn" type="button" data-k="del" aria-label="Effacer">⌫</button><button class="key" type="button" data-k="0">0</button><button class="key ok" type="button" data-k="ok" aria-label="Valider">OK</button>
+        </div>
+        <p class="hint">Au clavier : chiffres, Retour arrière pour effacer, Entrée pour valider.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- END -->
+  <section id="end" class="screen">
+    <div class="card end-card">
+      <div id="end-stars" class="big-stars"></div>
+      <h2 id="end-title">Partie terminée !</h2>
+      <p class="score" id="end-score"></p>
+      <p id="end-msg"></p>
+      <p id="end-gain" class="gain"></p>
+      <p id="end-best" class="coll-sub"></p>
+      <div id="end-unlock" class="unlock-banner" hidden></div>
+      <div class="end-actions">
+        <button id="again-btn" class="btn" type="button">Rejouer</button>
+        <button id="menu-btn" class="btn alt" type="button">Retour au menu</button>
+      </div>
+    </div>
+  </section>
+
 </main>
-<audio id="frog-call" src="frog.mp3" preload="auto"></audio>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<audio id="frog-call" hidden preload="auto" aria-hidden="true">
+  <source src="https://upload.wikimedia.org/wikipedia/commons/9/9f/Single_Frog_Croak.oga" type="audio/ogg; codecs=vorbis">
+  <source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9f/Single_Frog_Croak.oga/Single_Frog_Croak.oga.mp3" type="audio/mpeg">
+</audio>
+<footer style="text-align:center;font-size:.75rem;color:#667; padding:1rem .75rem 1.5rem;">
+  Enregistrement « Single Frog Croak » par <a href="https://commons.wikimedia.org/wiki/File:Single_Frog_Croak.oga" target="_blank" rel="noopener noreferrer">MichaeltheFox8621 (Wikimedia Commons)</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.
+</footer>
+
 <script src="app1.js?v=12"></script>
 <script src="app2.js?v=7"></script>
 <script src="app3.js?v=8"></script>
-<script src="app4.js?v=9"></script>
+<script src="app4.js?v=8"></script>
 </body>
 </html>
