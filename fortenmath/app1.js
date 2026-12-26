@@ -31,6 +31,14 @@ function load(k, d){ try{ var v=localStorage.getItem(k); return v ? JSON.parse(v
 function save(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 function bestKey(k){ return "fortenmath:best:"+k; }
 var STORE_KEY = "fortenmath:v2";
+var CHALLENGE_BADGES = [
+{ id:"challenge-finish", emoji:"🧩", label:"Défi mélangé terminé", hint:"Terminer le Défi mélangé ou un niveau suivant." },
+{ id:"challenge-first8", emoji:"🎯", label:"8 bonnes réponses du premier coup", hint:"Réussir 8 questions du premier coup en Défi mélangé ou après." },
+{ id:"timer-finish", emoji:"⏱️", label:"Défi chrono terminé", hint:"Terminer Défi mélangé chrono ou Mode champion." },
+{ id:"champion-finish", emoji:"👑", label:"Mode champion terminé", hint:"Terminer le Mode champion." },
+{ id:"challenge-clean10", emoji:"💫", label:"10 du premier coup", hint:"Faire 10 premières tentatives réussies dans une partie Défi ou supérieure." },
+{ id:"challenge-streak5", emoji:"🔥", label:"Série de 5", hint:"Réussir 5 questions de suite du premier coup en Défi ou supérieur." }
+];
 function emptyStore(){ return { v:2, stars:0, milestones:0, badges:[], stickers:{}, gotStickers:0 }; }
 function milestoneBadge(k){
 return { id:"m"+k, emoji:BADGE_EMOJI[(k-1)%BADGE_EMOJI.length], label:"Palier "+(k*STAR_STEP)+" ⭐" };
@@ -54,6 +62,7 @@ if(!s.stickers || typeof s.stickers!=="object") s.stickers = {};
 if(!s.badges) s.badges = [];
 if(typeof s.milestones!=="number") s.milestones = Math.floor(s.stars/STAR_STEP);
 if(typeof s.gotStickers!=="number") s.gotStickers = 0;
+if(!Array.isArray(s.challengeBadges)) s.challengeBadges = [];
 s.stars = (s.stars>=0 && isFinite(s.stars)) ? Math.floor(s.stars) : 0;
 return s;
 }
@@ -67,6 +76,11 @@ var target = Math.floor(S.stars/STAR_STEP), newMil = [];
 while(S.milestones < target){ S.milestones++; var mb=milestoneBadge(S.milestones); newMil.push(mb); S.badges.push(mb); }
 save(STORE_KEY, S);
 return { newly:newly, newMilestones:newMil, stars:S.stars, gained:n };
+}
+function grantChallengeBadge(id){
+var S=getStore();
+if(S.challengeBadges.indexOf(id)>=0) return false;
+S.challengeBadges.push(id); save(STORE_KEY,S); return true;
 }
 function awardSticker(){
 var S = getStore();

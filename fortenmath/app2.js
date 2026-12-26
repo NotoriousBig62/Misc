@@ -24,7 +24,7 @@ head.appendChild(icon); head.appendChild(txt); art.appendChild(head);
 var row=document.createElement("div"); row.className="btn-row";
 var btn=document.createElement("button"); btn.type="button"; btn.className="btn";
 if(unlocked){
-btn.textContent = t.key==="mix" ? "Lancer le défi" : "Jouer";
+btn.textContent = t.key==="mix" ? "Lancer le défi" : (t.timed ? "Lancer le chrono" : "Jouer");
 btn.addEventListener("click", function(){ startGame(t.key); });
 row.appendChild(btn); art.appendChild(row);
 var best=document.createElement("p"); best.className="best"; best.textContent=bestText(t.key);
@@ -70,5 +70,12 @@ var e0=document.createElement("span"); e0.className="coll-line"; e0.textContent=
 }
 S.badges.slice().reverse().forEach(function(bd){
 var s=document.createElement("span"); s.className="badge"; s.textContent=bd.emoji+" "+bd.label; b.appendChild(s);
+});
+var cb=document.getElementById("coll-challenge-badges"); cb.innerHTML="";
+CHALLENGE_BADGES.forEach(function(bd){
+var earned=S.challengeBadges.indexOf(bd.id)>=0; var el=document.createElement("span");
+el.className="badge challenge-badge"+(earned?" earned":" locked-badge");
+el.textContent=(earned?bd.emoji:"🔒")+" "+bd.label+(earned?"":" · "+bd.hint);
+el.setAttribute("aria-label",(earned?"Débloqué : ":"Verrouillé : ")+bd.label); cb.appendChild(el);
 });
 }
