@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joyeux anniversaire - instrument en si bémol</title>
+<style>
+  body { margin: 0; padding: 20px; font-family: Georgia, serif; }
+  main { max-width: 800px; margin: auto; }
+  h1, p { text-align: center; }
+  #partition svg { width: 100%; height: auto; }
+  @media print { @page { size: A4; margin: 12mm; } body { padding: 0; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Joyeux anniversaire</h1>
+  <p>Instrument en si♭ (partie écrite en sol majeur, son réel en fa majeur)</p>
+  <div id="partition">Chargement de la partition…</div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.2/build/cjs/vexflow.js"></script>
+<script>
+const VF = Vex.Flow;
+const div = document.getElementById("partition");
+div.innerHTML = "";
+
+const renderer = new VF.Renderer(div, VF.Renderer.Backends.SVG);
+renderer.resize(800, 600);
+const ctx = renderer.getContext();
+ctx.setFont("Georgia", 11);
+
+// Une note : [hauteur, durée, syllabe]
+const lignes = [
+  [ // levée + mesures 1 et 2
+    [["d/4","8","Jo-"], ["d/4","8","yeux"]],
+    [["e/4","q","an-"], ["d/4","q","ni-"], ["g/4","q","ver-"]],
+    [["f#/4","h","saire,"], ["d/4","8","jo-"], ["d/4","8","yeux"]]
+  ],
+  [ // mesures 3 et 4
+    [["e/4","q","an-"], ["d/4","q","ni-"], ["a/4","q","ver-"]],
+    [["g/4","h","saire,"], ["d/4","8","jo-"], ["d/4","8","yeux"]]
+  ],
+  [ // mesures 5 et 6
+    [["d/5","q","an-"], ["b/4","q","ni-"], ["g/4","q","ver-"]],
+    [["f#/4","q","sai-"], ["e/4","q","re,"], ["c/5","8","jo-"], ["c/5","8","yeux"]]
+  ],
+  [ // mesures 7 et 8
+    [["b/4","q","an-"], ["g/4","q","ni-"], ["a/4","q","ver-"]],
+    [["g/4","h","saire !"]]
+  ]
+];
+
+lignes.forEach((mesures, i) => {
+  let x = 10;
+  const y = 20 + i * 140;
+  const largeurs = i === 0 ? [170, 300, 310] : [410, 370];
+
+  mesures.forEach((contenu, j) => {
+    const stave = new VF.Stave(x, y, largeurs[j]);
+    if (j === 0) {
+      stave.addClef("treble").addKeySignature("G");
+      if (i === 0) stave.addTimeSignature("3/4");
+    }
+    if (i === 3 && j === mesures.length - 1) {
+      stave.setEndBarType(VF.Barline.type.END);
+    }
+    stave.setContext(ctx).draw();
+
+    const notes = contenu.map(([hauteur, duree]) =>
+      new VF.StaveNote({ keys: [hauteur], duration: duree, auto_stem: true }));
+
+    // Ligature des paires de croches
+    const croches = notes.filter((n, k) => contenu[k][1] === "8");
+    const ligature = croches.length ? new VF.Beam(croches, true) : null;
+
+    const voix = new VF.Voice({ num_beats: 3, beat_value: 4 })
+      .setStrict(false)
+      .addTickables(notes);
+    new VF.Formatter().joinVoices([voix]).formatToStave([voix], stave);
+    voix.draw(ctx, stave);
+    if (ligature) ligature.setContext(ctx).draw();
+
+    // Paroles alignées sous la portée
+    ctx.save();
+    ctx.setFont("Georgia", 11);
+    notes.forEach((note, k) => {
+      const texte = contenu[k][2];
+      const largeur = ctx.measureText(texte).width;
+      ctx.fillText(texte, note.getAbsoluteX() + 6 - largeur / 2, y + 115);
+    });
+    ctx.restore();
+
+    x += largeurs[j];
+  });
+});
+
+div.querySelector("svg").setAttribute("viewBox", "0 0 800 600");
+</script>
+</body>
+</html>
