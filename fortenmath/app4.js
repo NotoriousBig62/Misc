@@ -3,7 +3,7 @@ SETS.bigmix = { title:"Calculs jusqu’à 1 000", build:function(){
 var a=[];
 for(var i=0;i<10;i++){
 var large=11+Math.floor(Math.random()*989), small=1+Math.floor(Math.random()*9), plus=Math.random()<0.5;
-a.push(item("bigmix", large+(plus?" + ":" − "), plus?large+small:large-small));
+a.push(item("bigmix", large+(plus?" + ":" − ")+small, plus?large+small:large-small));
 }
 return a;
 } };
