@@ -54,11 +54,14 @@
 <script>
 (() => {
   'use strict';
-  const VF = Vex.Flow;
   const host = document.getElementById('partition');
   const playButton = document.getElementById('play');
   const stopButton = document.getElementById('stop');
   const status = document.getElementById('status');
+
+  try {
+  host.textContent = '';
+  const VF = Vex.Flow;
 
   // Durée de chaque note en temps de noire; le pickup est une noire au total.
   // Noms = écriture Sib; la lecture transpose chaque note une seconde majeure vers le bas.
@@ -97,13 +100,13 @@
       const notes = bar.notes.map(([key,duration]) => new VF.StaveNote({keys:[key], duration:duration==='hd'?'hd':duration, auto_stem:true}));
       const voice = new VF.Voice({num_beats:bar.pickup ? 1 : 3, beat_value:4, resolution:VF.RESOLUTION}).setStrict(false).addTickables(notes);
       new VF.Formatter().joinVoices([voice]).formatToStave([voice], stave);
-      voice.draw(ctx, stave);
       const beams = [];
       for (let k=0;k<bar.notes.length-1;k++) {
         if (bar.notes[k][1]==='8' && bar.notes[k+1][1]==='8') {
           beams.push(new VF.Beam([notes[k],notes[k+1]], true)); k++;
         }
       }
+      voice.draw(ctx, stave);
       beams.forEach(beam => beam.setContext(ctx).draw());
       ctx.save(); ctx.setFont('Georgia', 10);
       notes.forEach((note,k) => {
@@ -156,6 +159,11 @@
   stopButton.addEventListener('click',stopPlayback);
   document.getElementById('export').addEventListener('click',() => window.print());
   window.__scoreTest = {audioEvents, bars};
+  } catch (error) {
+    const message = 'Erreur lors du chargement de la partition' + (error && error.message ? ' : ' + error.message : '.');
+    host.textContent = message;
+    status.textContent = message;
+  }
 })();
 </script>
 </body>
