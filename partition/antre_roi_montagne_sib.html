@@ -5,162 +5,140 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dans l’antre du roi de la montagne — partie en si♭</title>
 <style>
-  :root { color-scheme: light; --ink:#20231f; --muted:#666b64; --paper:#fffefa; --accent:#315b4c; }
-  * { box-sizing:border-box; }
-  body { margin:0; padding:30px 22px 40px; color:var(--ink); background:#f1efe8; font-family:Georgia,'Times New Roman',serif; }
-  main { max-width:980px; margin:0 auto; padding:30px 34px 28px; background:var(--paper); border:1px solid #d9d6ca; box-shadow:0 14px 40px #28281a12; }
-  header { text-align:center; margin-bottom:18px; }
-  .eyebrow { color:var(--accent); font:600 11px/1.4 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase; }
-  h1 { margin:7px 0 5px; font-size:clamp(27px,4vw,38px); font-weight:normal; }
-  .subtitle { margin:0; color:var(--muted); font-size:15px; }
-  .controls { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin:20px 0 8px; font-family:system-ui,sans-serif; }
-  button { border:1px solid var(--accent); border-radius:3px; padding:10px 18px; background:var(--accent); color:white; font:600 13px system-ui,sans-serif; cursor:pointer; }
-  button.secondary { color:var(--accent); background:transparent; }
-  button:hover { filter:brightness(.92); } button:focus-visible { outline:3px solid #b78b43; outline-offset:3px; }
+  body { margin:0; padding:30px 22px; color:#20231f; background:#f1efe8; font-family:Georgia,serif; }
+  main { max-width:980px; margin:auto; padding:28px; background:#fffefa; text-align:center; }
+  h1 { font-weight:normal; margin:6px 0; }
+  button { border:1px solid #315b4c; border-radius:3px; padding:10px 18px; margin:4px; background:#315b4c; color:white; cursor:pointer; }
   button:disabled { opacity:.45; cursor:default; }
-  #status { min-height:1.3em; margin:5px 0 0; color:var(--muted); text-align:center; font:12px system-ui,sans-serif; }
-  #partition { width:100%; margin:10px auto 0; }
-  #partition svg { display:block; width:100%; height:auto; overflow:visible; }
-  .credit { margin:2px 0 0; text-align:center; color:var(--muted); font-size:12px; }
+  #partition svg { display:block; width:100%; height:auto; }
   @page { size:A4 portrait; margin:10mm; }
-  @media print {
-    body { padding:0; background:white; }
-    main { width:100%; max-width:none; margin:0; padding:0; border:0; box-shadow:none; }
-    header { margin:0 0 3mm; } .eyebrow { font-size:8pt; }
-    h1 { margin:1mm 0; font-size:21pt; } .subtitle { font-size:9pt; }
-    .controls,#status,.credit { display:none!important; }
-    #partition { margin:0; width:100%; break-inside:avoid; }
-    #partition svg { width:100%; height:auto; max-height:255mm; }
-  }
+  @media print { body,main { padding:0; margin:0; background:white; max-width:none; } .controls,#status { display:none; } }
 </style>
 </head>
 <body>
 <main>
-  <header>
-    <div class="eyebrow">Partition · instrument en si♭</div>
-    <h1>Dans l’antre du roi de la montagne</h1>
-    <p class="subtitle">Edvard Grieg · Peer Gynt · partie écrite en si mineur · son réel en la mineur</p>
-  </header>
-  <nav class="controls" aria-label="Commandes de la partition">
+  <h1>Dans l’antre du roi de la montagne</h1>
+  <p>Edvard Grieg · instrument en si♭ · écrit en ré mineur, son réel en do mineur</p>
+  <nav class="controls">
     <button id="play" type="button">▶ Lire</button>
-    <button id="stop" class="secondary" type="button" disabled>■ Arrêter</button>
-    <button id="export" class="secondary" type="button">⇩ Exporter en PDF</button>
+    <button id="stop" type="button" disabled>■ Arrêter</button>
+    <button id="export" type="button">⇩ Exporter en PDF</button>
   </nav>
-  <p id="status" role="status" aria-live="polite"></p>
-  <div id="partition" aria-label="Partition de Dans l’antre du roi de la montagne">Chargement de la partition…</div>
-  <p class="credit">Thème principal · 4/4 · accelerando e crescendo</p>
+  <p id="status" role="status"></p>
+  <div id="partition">Chargement de la partition…</div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.2/build/cjs/vexflow.js"></script>
 <script>
 (() => {
   'use strict';
-  const host=document.getElementById('partition'), playButton=document.getElementById('play');
-  const stopButton=document.getElementById('stop'), status=document.getElementById('status');
+  const host = document.getElementById('partition'), play = document.getElementById('play');
+  const stop = document.getElementById('stop'), status = document.getElementById('status');
+
+  // Note : hauteur écrite ; q = noire (sinon croche) ; > = accent ; r = soupir.
+  // n = bécarre affiché. Toutes les notes sont piquées.
+  const m1 = 'd4 e4 f4 g4 a4> f4 a4q';
+  const m2 = 'g#4> e4 g#4q gn4> eb4 g4q';
+  const m3 = 'd4 e4 f4 g4 a4 f4 a4 d5';
+  const m4 = 'c5> a4 f4 a4 c5q> r';
+  const m9 = 'a4 bn4 c#5 d5 e5> c#5 e5q';
+  const m10 = 'f5> d5 f5q e5> c#5 e5q';
+  const m12 = 'f5> d5 f5q e5q> r';
+  const bars = [m1,m2,m3,m4, m1,m2,m3,m4, m9,m10,m9,m12, m9,m10,m9,m12].map(bar => bar.split(' ').map(t => {
+    if (t === 'r') return { rest:true, beats:1 };
+    const m = t.match(/^([a-g])([#bn]?)(\d)(q?)(>?)$/);
+    return { letter:m[1], acc:m[2], octave:Number(m[3]), beats:m[4] ? 1 : 0.5, accent:!!m[5] };
+  }));
+
   try {
-    host.textContent='';
-    const VF=Vex.Flow;
-    // Motif noté en si mineur : B-D-E-F#; D# est explicitement noté dans la réponse.
-    // Chaque mesure vaut exactement huit croches (= 4/4). Répétition en trois paliers.
-    const phrases=[
-      ['b/3','d/4','e/4','f#/4','d/4','f#/4','e/4','d/4'],
-      ['c#/4','e/4','g/4','f#/4','d/4','f#/4','e/4','d/4'],
-      ['c#/4','e/4','g/4','f#/4','e/4','g/4','f#/4','e/4'],
-      ['d/4','f#/4','a/4','g/4','e/4','g/4','f#/4','e/4'],
-      ['d/4','f#/4','a/4','g/4','f#/4','a/4','g/4','f#/4'],
-      ['e/4','g/4','b/4','a/4','f#/4','a/4','g/4','f#/4'],
-      ['e/4','g/4','b/4','a/4','g/4','b/4','a/4','g/4'],
-      ['f#/4','a/4','c#/5','b/4','g/4','b/4','a/4','g/4'],
-      ['f#/4','a/4','c#/5','b/4','a/4','c#/5','b/4','a/4'],
-      ['g/4','b/4','d/5','c#/5','a/4','c#/5','b/4','a/4'],
-      ['f#/4','a/4','c#/5','b/4','g/4','b/4','a/4','g/4'],
-      ['b/3','d/4','e/4','f#/4','b/3','b/3','b/3','b/3']
-    ];
-    const bars=phrases.map(phrase=>({notes:phrase.map(key=>[key,'8'])}));
-    const systems=[[0,1,2,3],[4,5,6,7],[8,9,10,11]];
-    const svgWidth=820, rowHeight=188, svgHeight=systems.length*rowHeight+8;
-    const renderer=new VF.Renderer(host,VF.Renderer.Backends.SVG);
-    renderer.resize(svgWidth,svgHeight);
-    const ctx=renderer.getContext(); ctx.setFont('Georgia',11);
-    const systemText=[
-      {tempo:'♩ = 76 · poco accel.', dynamic:'p  ·  cresc. poco'},
-      {tempo:'♩ ≈ 92 · accel. sempre', dynamic:'mf  ·  cresc. sempre'},
-      {tempo:'♩ ≈ 108 → 122 · più mosso', dynamic:'f  ·  cresc. sempre'}
-    ];
-    const widths=[235,190,190,190];
-    systems.forEach((indices,row)=>{
-      const y=54+row*rowHeight; let x=8;
-      ctx.save(); ctx.setFillStyle('#315b4c'); ctx.setFont('Georgia',12);
-      ctx.fillText(systemText[row].tempo,20,y-28);
-      ctx.setFillStyle('#20231f'); ctx.setFont('Georgia',12);
-      ctx.fillText(systemText[row].dynamic,svgWidth-206,y-28);
-      ctx.restore();
-      indices.forEach((barIndex,col)=>{
-        const width=widths[col], bar=bars[barIndex];
-        const stave=new VF.Stave(x,y,width);
-        if(col===0) {
-          stave.addClef('treble').addKeySignature('Bm');
-          if(row===0) stave.addTimeSignature('4/4');
-        }
-        if(barIndex===bars.length-1) stave.setEndBarType(VF.Barline.type.END);
-        stave.setContext(ctx).draw();
-        const notes=bar.notes.map(([key,duration])=>new VF.StaveNote({keys:[key],duration,auto_stem:true}));
-        // D-sharp is not part of the B-minor signature: mark its first occurrence in each bar.
-        if(bar.notes.some(([key])=>key==='d#/4')) {
-          const firstSharp=bar.notes.findIndex(([key])=>key==='d#/4');
-          notes[firstSharp].addModifier(new VF.Accidental('#'),0);
-        }
-        const voice=new VF.Voice({num_beats:4,beat_value:4,resolution:VF.RESOLUTION}).setStrict(true).addTickables(notes);
-        new VF.Formatter().joinVoices([voice]).formatToStave([voice],stave);
-        // Make beams before voice.draw so beams own the eighth-note flags.
-        const beams=[];
-        for(let k=0;k<notes.length;k+=2) beams.push(new VF.Beam([notes[k],notes[k+1]],true));
-        voice.draw(ctx,stave);
-        beams.forEach(beam=>beam.setContext(ctx).draw());
-        x+=width;
+    const VF = Vex.Flow;
+    host.textContent = '';
+    const renderer = new VF.Renderer(host, VF.Renderer.Backends.SVG);
+    renderer.resize(900, 4 * 130 + 20);
+    const ctx = renderer.getContext();
+    let x = 8;
+    bars.forEach((bar, i) => {
+      const col = i % 4, y = 20 + Math.floor(i / 4) * 130;
+      if (col === 0) x = 8;
+      const width = col === 0 ? 270 : 204;
+      const stave = new VF.Stave(x, y, width);
+      if (col === 0) {
+        stave.addClef('treble').addKeySignature('Dm');
+        if (i === 0) stave.addTimeSignature('4/4');
+        else stave.setMeasure(i + 1);
+      }
+      if (i === bars.length - 1) stave.setEndBarType(VF.Barline.type.END);
+      stave.setContext(ctx).draw();
+
+      const notes = bar.map(n => {
+        if (n.rest) return new VF.StaveNote({ keys:['b/4'], duration:'qr' });
+        const note = new VF.StaveNote({ keys:[n.letter + (n.acc === 'n' ? '' : n.acc) + '/' + n.octave], duration:n.beats === 1 ? 'q' : '8', auto_stem:true });
+        if (n.acc) note.addModifier(new VF.Accidental(n.acc), 0);
+        return note;
       });
-    });
-    // Written B minor; B-flat instrument sounds one major second lower (minus 2 semitones).
-    const semitones={c:0,d:2,e:4,f:5,g:7,a:9,b:11};
-    const audioEvents=[];
-    bars.forEach((bar,barIndex)=>bar.notes.forEach(([key])=>{
-      const m=key.match(/^([a-g])(#?)\/(\d)$/i), letter=m[1].toLowerCase();
-      const sharp=m[2]==='#'||(!m[2]&&['f','c'].includes(letter));
-      const midi=12*(Number(m[3])+1)+semitones[letter]+(sharp?1:0)-2;
-      const n=audioEvents.length, qpm=76+(122-76)*(n/95);
-      const level=0.08+(0.20*n/95);
-      audioEvents.push({frequency:440*Math.pow(2,(midi-69)/12),duration:30/qpm,level,bar:barIndex});
-    }));
-    let audioContext=null,active=[],runId=0,finishTimer=null;
-    function stopPlayback(){
-      runId++; if(finishTimer!==null){clearTimeout(finishTimer);finishTimer=null;}
-      active.forEach(({osc,gain})=>{try{const now=audioContext.currentTime;gain.gain.cancelScheduledValues(now);gain.gain.setTargetAtTime(0,now,.012);osc.stop(now+.06);}catch(_){}});
-      active=[];playButton.disabled=false;stopButton.disabled=true;status.textContent='Lecture arrêtée.';
-    }
-    playButton.addEventListener('click',async()=>{
-      if(active.length) stopPlayback();
-      const Audio=window.AudioContext||window.webkitAudioContext;
-      if(!Audio){status.textContent='La lecture audio Web n’est pas disponible dans ce navigateur.';return;}
-      audioContext ||= new Audio();
-      if(audioContext.state==='suspended') await audioContext.resume();
-      const currentRun=++runId,start=audioContext.currentTime+.08; let cursor=0;
-      audioEvents.forEach((event,index)=>{
-        const at=start+cursor,end=at+event.duration,osc=audioContext.createOscillator(),gain=audioContext.createGain();
-        osc.type='sine';osc.frequency.setValueAtTime(event.frequency,at);
-        gain.gain.setValueAtTime(.0001,at);gain.gain.exponentialRampToValueAtTime(event.level,at+.012);
-        gain.gain.setValueAtTime(event.level,Math.max(at+.013,end-.02));gain.gain.exponentialRampToValueAtTime(.0001,end);
-        osc.connect(gain);gain.connect(audioContext.destination);osc.start(at);osc.stop(end+.005);active.push({osc,gain});cursor+=event.duration;
+      // Croches consécutives liées par temps, ou par quatre comme sur le modèle.
+      const beams = [];
+      let beat = 0;
+      for (let k = 0; k < bar.length;) {
+        const four = beat % 2 === 0 && bar.slice(k, k + 4).length === 4 && bar.slice(k, k + 4).every(n => n.beats === 0.5);
+        const size = four ? 4 : (bar[k].beats === 0.5 ? 2 : 1);
+        if (size > 1) beams.push(new VF.Beam(notes.slice(k, k + size), true));
+        beat += four ? 2 : 1;
+        k += size;
+      }
+      // Articulations placées du côté de la tête, après orientation des hampes.
+      bar.forEach((n, k) => {
+        if (n.rest) return;
+        const position = notes[k].getStemDirection() === 1 ? VF.Modifier.Position.BELOW : VF.Modifier.Position.ABOVE;
+        notes[k].addModifier(new VF.Articulation('a.').setPosition(position), 0);
+        if (n.accent) notes[k].addModifier(new VF.Articulation('a>').setPosition(position), 0);
       });
-      playButton.disabled=true;stopButton.disabled=false;
-      status.textContent='Lecture en cours · la mineur · accelerando et crescendo.';
-      finishTimer=window.setTimeout(()=>{if(runId===currentRun){active=[];finishTimer=null;playButton.disabled=false;stopButton.disabled=true;status.textContent='Lecture terminée.';}},(cursor+.3)*1000);
+      const voice = new VF.Voice({ num_beats:4, beat_value:4 }).addTickables(notes);
+      new VF.Formatter().joinVoices([voice]).formatToStave([voice], stave);
+      voice.draw(ctx, stave);
+      beams.forEach(beam => beam.setContext(ctx).draw());
+      x += width;
     });
-    stopButton.addEventListener('click',stopPlayback);
-    document.getElementById('export').addEventListener('click',()=>window.print());
-    window.__scoreTest={audioEvents,bars,systems};
-  } catch(error) {
-    const message='Erreur lors du chargement de la partition'+(error&&error.message?' : '+error.message:'.');
-    host.textContent=message;status.textContent=message;
+  } catch (error) {
+    host.textContent = 'Erreur lors du chargement de la partition : ' + error.message;
   }
+
+  let audio = null, active = [], timer = null;
+  function finish(message) {
+    clearTimeout(timer);
+    active.forEach(osc => { try { osc.stop(); } catch (_) {} });
+    active = []; play.disabled = false; stop.disabled = true; status.textContent = message;
+  }
+  play.addEventListener('click', async () => {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) { status.textContent = 'Lecture audio indisponible dans ce navigateur.'; return; }
+    play.disabled = true;
+    audio = audio || new Audio();
+    await audio.resume();
+    const semitones = { c:0, d:2, e:4, f:5, g:7, a:9, b:11 };
+    const start = audio.currentTime + 0.1;
+    let time = 0, beats = 0;
+    bars.flat().forEach(n => {
+      const tempo = 100 + 80 * beats / 64; // accélération progressive
+      const length = n.beats * 60 / tempo;
+      if (!n.rest) {
+        const midi = 12 * (n.octave + 1) + semitones[n.letter] + (n.acc === '#' ? 1 : n.acc === 'b' ? -1 : 0) - 2;
+        const level = (0.06 + 0.1 * beats / 64) * (n.accent ? 1.6 : 1);
+        const osc = audio.createOscillator(), gain = audio.createGain(), at = start + time, end = at + length * 0.6;
+        osc.type = 'triangle';
+        osc.frequency.value = 440 * Math.pow(2, (midi - 69) / 12);
+        gain.gain.setValueAtTime(0.0001, at);
+        gain.gain.exponentialRampToValueAtTime(level, at + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, end);
+        osc.connect(gain); gain.connect(audio.destination); osc.start(at); osc.stop(end);
+        active.push(osc);
+      }
+      time += length; beats += n.beats;
+    });
+    stop.disabled = false; status.textContent = 'Lecture en cours…';
+    timer = setTimeout(() => finish('Lecture terminée.'), (time + 0.2) * 1000);
+  });
+  stop.addEventListener('click', () => finish('Lecture arrêtée.'));
+  document.getElementById('export').addEventListener('click', () => window.print());
 })();
 </script>
 </body>
