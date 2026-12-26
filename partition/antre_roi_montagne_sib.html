@@ -64,8 +64,8 @@
   const order = [
     'A','B','C','D','A','B','C','D','E','F','E','G','E','F','E','G',
     'A','B','C','D','A','B','C','X','A','B','C','D','A','B','C','D',
-    'E','F','E','G','E','H','E','I','J','K','L','M','J','K','N','O',
-    'R','R','N','P','R','R','N','P','S','S','T','U','W','W','S'
+    'E','F','E','G','E','H','E','I','J','K','L','M','J','K','L','N',
+    'R','R','L','P','R','R','L','P','S','S','T','U','W','W','S'
   ];
   const bars = order.map(id => patterns[id].split(/\s+/).map(token => {
     if (/^[r][qhw]?$/.test(token)) return {rest:true, dur:token.slice(1)||'q'};
@@ -97,13 +97,13 @@
   systems.forEach((sys,si)=>{
     const wrap=document.createElement('section'); wrap.className='system'; wrap.setAttribute('aria-label',`Mesures ${sys.start+1} à ${sys.start+sys.count}`); host.appendChild(wrap);
     const final=si===systems.length-1, cell=final?178:220;
-    const width=final?1320:900, height=190;
+    const width=final?1320:900, height=260;
     const renderer=new VF.Renderer(wrap,VF.Renderer.Backends.SVG); renderer.resize(width,height);
     const ctx=renderer.getContext();
     let x=final?4:8;
     for(let j=0;j<sys.count;j++) {
       const idx=sys.start+j, bar=bars[idx], sw=final?cell:(j===0?270:204), stave=new VF.Stave(x,48,sw);
-      if(j===0) { stave.addClef('treble').addKeySignature('F').addTimeSignature('4/4'); }
+      if(j===0) { stave.addClef('treble').addKeySignature('F'); if(idx===0) stave.addTimeSignature('4/4'); }
       stave.setMeasure(idx+1);
       if(idx===62) stave.setEndBarType(VF.Barline.type.END);
       stave.setContext(ctx).draw();
@@ -141,7 +141,7 @@
       voice.draw(ctx,stave); beams.forEach(b=>b.setContext(ctx).draw());
       if(idx===16 || idx===40) {
         const label=document.createElementNS('http://www.w3.org/2000/svg','text');
-        label.setAttribute('x',String(x+10)); label.setAttribute('y','150');
+        label.setAttribute('x',String(x+80)); label.setAttribute('y','196');
         label.setAttribute('font-family','serif'); label.setAttribute('font-size','14'); label.setAttribute('font-style','italic');
         label.textContent=idx===16?'mf':'f'; wrap.querySelector('svg').appendChild(label);
       }
@@ -149,7 +149,7 @@
     }
     if(si===11) {
       const hp=new VF.StaveHairpin({first_note:renderedNotes[46][0],last_note:renderedNotes[47][3],type:VF.StaveHairpin.type.CRESC},VF.Modifier.Position.BELOW);
-      hp.setContext(ctx).setStave(new VF.Stave(8,48,width-8)); hp.draw();
+      hp.setContext(ctx); hp.draw();
     }
   });
   let audio=null, active=[], timer=null;
