@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dans l’antre du roi de la montagne — partie en si♭</title>
+<style>
+  :root { color-scheme: light; --ink:#20231f; --muted:#666b64; --paper:#fffefa; --accent:#315b4c; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:30px 22px 40px; color:var(--ink); background:#f1efe8; font-family:Georgia,'Times New Roman',serif; }
+  main { max-width:980px; margin:0 auto; padding:30px 34px 28px; background:var(--paper); border:1px solid #d9d6ca; box-shadow:0 14px 40px #28281a12; }
+  header { text-align:center; margin-bottom:18px; }
+  .eyebrow { color:var(--accent); font:600 11px/1.4 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase; }
+  h1 { margin:7px 0 5px; font-size:clamp(27px,4vw,38px); font-weight:normal; }
+  .subtitle { margin:0; color:var(--muted); font-size:15px; }
+  .controls { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin:20px 0 8px; font-family:system-ui,sans-serif; }
+  button { border:1px solid var(--accent); border-radius:3px; padding:10px 18px; background:var(--accent); color:white; font:600 13px system-ui,sans-serif; cursor:pointer; }
+  button.secondary { color:var(--accent); background:transparent; }
+  button:hover { filter:brightness(.92); } button:focus-visible { outline:3px solid #b78b43; outline-offset:3px; }
+  button:disabled { opacity:.45; cursor:default; }
+  #status { min-height:1.3em; margin:5px 0 0; color:var(--muted); text-align:center; font:12px system-ui,sans-serif; }
+  #partition { width:100%; margin:10px auto 0; }
+  #partition svg { display:block; width:100%; height:auto; overflow:visible; }
+  .credit { margin:2px 0 0; text-align:center; color:var(--muted); font-size:12px; }
+  @page { size:A4 portrait; margin:10mm; }
+  @media print {
+    body { padding:0; background:white; }
+    main { width:100%; max-width:none; margin:0; padding:0; border:0; box-shadow:none; }
+    header { margin:0 0 3mm; } .eyebrow { font-size:8pt; }
+    h1 { margin:1mm 0; font-size:21pt; } .subtitle { font-size:9pt; }
+    .controls,#status,.credit { display:none!important; }
+    #partition { margin:0; width:100%; break-inside:avoid; }
+    #partition svg { width:100%; height:auto; max-height:255mm; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">Partition · instrument en si♭</div>
+    <h1>Dans l’antre du roi de la montagne</h1>
+    <p class="subtitle">Edvard Grieg · Peer Gynt · partie écrite en si mineur · son réel en la mineur</p>
+  </header>
+  <nav class="controls" aria-label="Commandes de la partition">
+    <button id="play" type="button">▶ Lire</button>
+    <button id="stop" class="secondary" type="button" disabled>■ Arrêter</button>
+    <button id="export" class="secondary" type="button">⇩ Exporter en PDF</button>
+  </nav>
+  <p id="status" role="status" aria-live="polite"></p>
+  <div id="partition" aria-label="Partition de Dans l’antre du roi de la montagne">Chargement de la partition…</div>
+  <p class="credit">Thème principal · 4/4 · accelerando e crescendo</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.2/build/cjs/vexflow.js"></script>
+<script>
+(() => {
+  'use strict';
+  const host=document.getElementById('partition'), playButton=document.getElementById('play');
+  const stopButton=document.getElementById('stop'), status=document.getElementById('status');
+  try {
+    host.textContent='';
+    const VF=Vex.Flow;
+    // Motif noté en si mineur : B-D-E-F#; D# est explicitement noté dans la réponse.
+    // Chaque mesure vaut exactement huit croches (= 4/4). Répétition en trois paliers.
+    const phrases=[
+      ['b/3','d/4','e/4','f#/4','d/4','f#/4','e/4','d/4'],
+      ['c#/4','e/4','g/4','f#/4','d/4','f#/4','e/4','d/4'],
+      ['c#/4','e/4','g/4','f#/4','e/4','g/4','f#/4','e/4'],
+      ['d/4','f#/4','a/4','g/4','e/4','g/4','f#/4','e/4'],
+      ['d/4','f#/4','a/4','g/4','f#/4','a/4','g/4','f#/4'],
+      ['e/4','g/4','b/4','a/4','f#/4','a/4','g/4','f#/4'],
+      ['e/4','g/4','b/4','a/4','g/4','b/4','a/4','g/4'],
+      ['f#/4','a/4','c#/5','b/4','g/4','b/4','a/4','g/4'],
+      ['f#/4','a/4','c#/5','b/4','a/4','c#/5','b/4','a/4'],
+      ['g/4','b/4','d/5','c#/5','a/4','c#/5','b/4','a/4'],
+      ['f#/4','a/4','c#/5','b/4','g/4','b/4','a/4','g/4'],
+      ['b/3','d/4','e/4','f#/4','b/3','b/3','b/3','b/3']
+    ];
+    const bars=phrases.map(phrase=>({notes:phrase.map(key=>[key,'8'])}));
+    const systems=[[0,1,2,3],[4,5,6,7],[8,9,10,11]];
+    const svgWidth=820, rowHeight=188, svgHeight=systems.length*rowHeight+8;
+    const renderer=new VF.Renderer(host,VF.Renderer.Backends.SVG);
+    renderer.resize(svgWidth,svgHeight);
+    const ctx=renderer.getContext(); ctx.setFont('Georgia',11);
+    const systemText=[
+      {tempo:'♩ = 76 · poco accel.', dynamic:'p  ·  cresc. poco'},
+      {tempo:'♩ ≈ 92 · accel. sempre', dynamic:'mf  ·  cresc. sempre'},
+      {tempo:'♩ ≈ 108 → 122 · più mosso', dynamic:'f  ·  cresc. sempre'}
+    ];
+    const widths=[235,190,190,190];
+    systems.forEach((indices,row)=>{
+      const y=54+row*rowHeight; let x=8;
+      ctx.save(); ctx.setFillStyle('#315b4c'); ctx.setFont('Georgia',12);
+      ctx.fillText(systemText[row].tempo,20,y-28);
+      ctx.setFillStyle('#20231f'); ctx.setFont('Georgia',12);
+      ctx.fillText(systemText[row].dynamic,svgWidth-206,y-28);
+      ctx.restore();
+      indices.forEach((barIndex,col)=>{
+        const width=widths[col], bar=bars[barIndex];
+        const stave=new VF.Stave(x,y,width);
+        if(col===0) {
+          stave.addClef('treble').addKeySignature('Bm');
+          if(row===0) stave.addTimeSignature('4/4');
+        }
+        if(barIndex===bars.length-1) stave.setEndBarType(VF.Barline.type.END);
+        stave.setContext(ctx).draw();
+        const notes=bar.notes.map(([key,duration])=>new VF.StaveNote({keys:[key],duration,auto_stem:true}));
+        // D-sharp is not part of the B-minor signature: mark its first occurrence in each bar.
+        if(bar.notes.some(([key])=>key==='d#/4')) {
+          const firstSharp=bar.notes.findIndex(([key])=>key==='d#/4');
+          notes[firstSharp].addModifier(new VF.Accidental('#'),0);
+        }
+        const voice=new VF.Voice({num_beats:4,beat_value:4,resolution:VF.RESOLUTION}).setStrict(true).addTickables(notes);
+        new VF.Formatter().joinVoices([voice]).formatToStave([voice],stave);
+        // Make beams before voice.draw so beams own the eighth-note flags.
+        const beams=[];
+        for(let k=0;k<notes.length;k+=2) beams.push(new VF.Beam([notes[k],notes[k+1]],true));
+        voice.draw(ctx,stave);
+        beams.forEach(beam=>beam.setContext(ctx).draw());
+        x+=width;
+      });
+    });
+    // Written B minor; B-flat instrument sounds one major second lower (minus 2 semitones).
+    const semitones={c:0,d:2,e:4,f:5,g:7,a:9,b:11};
+    const audioEvents=[];
+    bars.forEach((bar,barIndex)=>bar.notes.forEach(([key])=>{
+      const m=key.match(/^([a-g])(#?)\/(\d)$/i), letter=m[1].toLowerCase();
+      const sharp=m[2]==='#'||(!m[2]&&['f','c'].includes(letter));
+      const midi=12*(Number(m[3])+1)+semitones[letter]+(sharp?1:0)-2;
+      const n=audioEvents.length, qpm=76+(122-76)*(n/95);
+      const level=0.08+(0.20*n/95);
+      audioEvents.push({frequency:440*Math.pow(2,(midi-69)/12),duration:30/qpm,level,bar:barIndex});
+    }));
+    let audioContext=null,active=[],runId=0,finishTimer=null;
+    function stopPlayback(){
+      runId++; if(finishTimer!==null){clearTimeout(finishTimer);finishTimer=null;}
+      active.forEach(({osc,gain})=>{try{const now=audioContext.currentTime;gain.gain.cancelScheduledValues(now);gain.gain.setTargetAtTime(0,now,.012);osc.stop(now+.06);}catch(_){}});
+      active=[];playButton.disabled=false;stopButton.disabled=true;status.textContent='Lecture arrêtée.';
+    }
+    playButton.addEventListener('click',async()=>{
+      if(active.length) stopPlayback();
+      const Audio=window.AudioContext||window.webkitAudioContext;
+      if(!Audio){status.textContent='La lecture audio Web n’est pas disponible dans ce navigateur.';return;}
+      audioContext ||= new Audio();
+      if(audioContext.state==='suspended') await audioContext.resume();
+      const currentRun=++runId,start=audioContext.currentTime+.08; let cursor=0;
+      audioEvents.forEach((event,index)=>{
+        const at=start+cursor,end=at+event.duration,osc=audioContext.createOscillator(),gain=audioContext.createGain();
+        osc.type='sine';osc.frequency.setValueAtTime(event.frequency,at);
+        gain.gain.setValueAtTime(.0001,at);gain.gain.exponentialRampToValueAtTime(event.level,at+.012);
+        gain.gain.setValueAtTime(event.level,Math.max(at+.013,end-.02));gain.gain.exponentialRampToValueAtTime(.0001,end);
+        osc.connect(gain);gain.connect(audioContext.destination);osc.start(at);osc.stop(end+.005);active.push({osc,gain});cursor+=event.duration;
+      });
+      playButton.disabled=true;stopButton.disabled=false;
+      status.textContent='Lecture en cours · la mineur · accelerando et crescendo.';
+      finishTimer=window.setTimeout(()=>{if(runId===currentRun){active=[];finishTimer=null;playButton.disabled=false;stopButton.disabled=true;status.textContent='Lecture terminée.';}},(cursor+.3)*1000);
+    });
+    stopButton.addEventListener('click',stopPlayback);
+    document.getElementById('export').addEventListener('click',()=>window.print());
+    window.__scoreTest={audioEvents,bars,systems};
+  } catch(error) {
+    const message='Erreur lors du chargement de la partition'+(error&&error.message?' : '+error.message:'.');
+    host.textContent=message;status.textContent=message;
+  }
+})();
+</script>
+</body>
+</html>
