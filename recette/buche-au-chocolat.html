@@ -1,104 +1,117 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bûche au chocolat — Mes recettes</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f0e5">
+  <meta name="description" content="La recette pas à pas d’une bûche roulée au chocolat, avec ganache et éclats craquants.">
+  <title>Bûche au chocolat — Carnet de cuisine</title>
   <style>
-    /* Infobulles : au survol à la souris, au toucher ou au clavier */
-    main { position: relative; }
-    .tip { cursor: help; border: 1px solid #6b3e26; border-radius: 50%; display: inline-block; width: 1.3em; text-align: center; color: #6b3e26; font-weight: bold; }
-    .tip-text { display: none; position: absolute; left: 0; right: 0; max-width: 24em; margin-top: 1.6em; padding: 0.6em 0.8em; background: #3b2316; color: #fff; border-radius: 6px; font-weight: normal; text-align: left; z-index: 1; }
-    .tip:hover .tip-text, .tip:focus .tip-text { display: block; }
+    :root{--paper:#f6f0e5;--ink:#30221d;--muted:#77685d;--cocoa:#46251e;--dark:#281614;--red:#aa4e37;--gold:#d9a55b;--cream:#fffaf1;--line:#e5d8c6;--leaf:#637153;--serif:Georgia,'Times New Roman',serif;--sans:'Avenir Next',Avenir,'Segoe UI',sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1.5rem}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65}a{color:inherit}a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--red);outline-offset:3px}.wrap{width:min(1160px,calc(100% - 48px));margin-inline:auto}
+    .topbar{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;color:var(--cocoa)}.brand-mark{width:31px;height:31px;border:1px solid var(--red);border-radius:50%;display:grid;place-items:center;color:var(--red);font:italic 1.15rem var(--serif)}.top-link{text-decoration:none;border-bottom:1px solid #bdab97;padding:5px 0}
+    .hero{position:relative;display:grid;grid-template-columns:1fr .96fr;align-items:center;gap:4vw;padding:54px 0 48px;min-height:492px}.eyebrow{margin:0 0 17px;color:var(--red);font-weight:700;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase}.hero h1{font:normal clamp(3.5rem,7.6vw,6.7rem)/.88 var(--serif);letter-spacing:-.065em;margin:0;color:var(--cocoa);max-width:600px}.hero h1 em{font-weight:normal;color:var(--red)}.dek{font:1.08rem/1.75 var(--serif);color:var(--muted);max-width:440px;margin:25px 0}.meta{display:flex;gap:10px;flex-wrap:wrap}.pill{border:1px solid #d7c8b3;border-radius:99px;padding:6px 12px;font-size:.78rem;color:#57463a}.pill b{color:var(--cocoa)}
+    .hero-art{min-width:0;position:relative}.art-frame{background:#eadcc5;border-radius:50% 50% 42% 48% / 48% 45% 55% 50%;aspect-ratio:1.12;display:grid;place-items:center;overflow:hidden;position:relative}.art-frame:before,.art-frame:after{content:"";position:absolute;border:1px solid rgba(112,74,49,.17);border-radius:50%;inset:9% 12%;transform:rotate(-21deg)}.art-frame:after{inset:14% 7%;transform:rotate(25deg)}.dessert-svg{width:112%;position:relative;z-index:1;filter:drop-shadow(0 16px 10px rgba(62,32,22,.18));animation:arrive .85s both cubic-bezier(.2,.8,.2,1)}.art-note{position:absolute;z-index:2;right:-1%;bottom:10%;background:var(--cream);padding:12px 16px;box-shadow:0 6px 22px #5c382019;font:italic 1rem var(--serif);color:var(--cocoa);transform:rotate(-4deg)}.art-note span{color:var(--red)}@keyframes arrive{from{opacity:0;transform:translateY(15px) rotate(-2deg)}to{opacity:1;transform:translateY(0) rotate(0)}}
+    .intro{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 0;display:flex;justify-content:space-between;gap:25px;color:var(--muted);font-size:.91rem}.intro strong{color:var(--cocoa)}
+    .section-kicker{font-size:.73rem;letter-spacing:.18em;text-transform:uppercase;color:var(--red);font-weight:700;margin:0 0 8px}.ingredients{margin:50px 0 62px;background:var(--cocoa);color:var(--cream);border-radius:8px;padding:34px 38px 35px;position:relative;overflow:hidden}.ingredients:after{content:"";position:absolute;width:270px;height:270px;border:1px solid #ffffff14;border-radius:50%;right:-82px;top:-150px;box-shadow:0 0 0 24px #ffffff08,0 0 0 50px #ffffff06;pointer-events:none}.ingredients .section-kicker{color:#e7b878}.ingredients-head{display:flex;align-items:end;justify-content:space-between;gap:20px;position:relative;z-index:1}.ingredients h2{font:normal 2.05rem/1.1 var(--serif);margin:0}.choc-split{font-size:.82rem;color:#ead8c6;text-align:right}.choc-split strong{color:#fff}.ingredient-grid{list-style:none;padding:22px 0 0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 26px;position:relative;z-index:1}.ingredient-grid li{border-top:1px solid #ffffff26;padding:10px 0;font-size:.92rem}.ingredient-grid li:before{content:"✳";color:#e7b878;margin-right:9px;font-size:.75rem}.beginner-note{position:relative;z-index:1;margin:16px 0 0;font-size:.82rem;color:#ead8c6}.beginner-note b{color:#fff}
+    .equipment{margin:-32px 0 66px;padding:0 2px}.equipment h2{font:normal 1.45rem var(--serif);margin:0 0 12px;color:var(--cocoa)}.equipment p{margin:0;color:var(--muted);font-size:.9rem}.equipment strong{color:var(--ink)}
+    .recipe{display:grid;grid-template-columns:245px minmax(0,1fr);gap:8vw;align-items:start}.rail{position:sticky;top:22px}.rail-label{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}.rail ol{padding:0;margin:0;list-style:none;border-left:1px solid #d7c8b3}.rail li a{display:block;text-decoration:none;padding:8px 0 8px 15px;color:var(--muted);font:1.03rem var(--serif);border-left:2px solid transparent;margin-left:-1px}.rail li a:hover,.rail li a:focus{color:var(--red);border-color:var(--red)}.rail-tip{margin-top:26px;padding:15px;background:#ede3d3;color:#69594d;font-size:.82rem;border-radius:5px}.rail-tip strong{color:var(--cocoa)}
+    .step{border-top:1px solid var(--line);padding:27px 0 39px;scroll-margin-top:16px}.step:first-child{border-top:0;padding-top:0}.step-title{display:flex;align-items:baseline;gap:14px;margin-bottom:23px}.step-no{font:italic 1.15rem var(--serif);color:var(--red)}.step h2{font:normal clamp(1.8rem,3.2vw,2.4rem)/1.1 var(--serif);color:var(--cocoa);margin:0;letter-spacing:-.03em}.step h3{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:25px 0 10px}.step ul{padding-left:20px;margin:0;columns:2;column-gap:32px}.step ul li{padding:2px 0;break-inside:avoid}.step ol{list-style:none;padding:0;margin:0;counter-reset:method}.step ol li{counter-increment:method;position:relative;padding:0 0 15px 43px;min-height:32px}.step ol li:last-child{padding-bottom:0}.step ol li:before{content:counter(method,decimal-leading-zero);position:absolute;left:0;top:1px;color:#a58b72;font:italic .92rem var(--serif)}.step ol li+li:after{content:"";position:absolute;left:12px;top:-10px;height:8px;border-left:1px solid #ddcebb}
+    .tip{position:relative;display:inline-block;vertical-align:baseline;margin-left:4px}.tip-button{width:21px;height:21px;padding:0;line-height:19px;border:1px solid #b58254;border-radius:50%;background:#fff7e9;color:#81512f;font:bold .76rem var(--sans);cursor:help;vertical-align:middle}.tip-text{display:none;position:absolute;z-index:9;left:0;top:calc(100% + 8px);width:min(290px,75vw);padding:12px 14px;background:var(--dark);color:#fff8ed;border-radius:5px;box-shadow:0 6px 22px #24131038;font-size:.83rem;font-weight:400;line-height:1.55;text-align:left}.tip:hover .tip-text,.tip:focus-within .tip-text,.tip.is-open .tip-text{display:block}.tip-text:before{content:"";position:absolute;bottom:100%;left:8px;border:7px solid transparent;border-bottom-color:var(--dark)}
+    .note-card{background:#eee4d4;border-left:3px solid var(--gold);padding:15px 18px;margin:22px 0;color:#69584b;font-size:.87rem}.note-card strong{color:var(--cocoa)}.note-card p{margin:0}.note-card p+p{margin-top:7px}.finish{margin:8px 0 70px;background:var(--dark);color:#f7eee3;border-radius:7px;padding:25px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px}.finish p{margin:0}.finish .script{font:italic 1.4rem var(--serif);color:#e5b675}.footer{border-top:1px solid var(--line);padding:22px 0 35px;color:var(--muted);font-size:.78rem;display:flex;justify-content:space-between}
+    @media(max-width:800px){.wrap{width:min(100% - 36px,620px)}.hero{grid-template-columns:1fr .78fr;gap:14px;min-height:380px;padding:37px 0}.hero h1{font-size:clamp(3.3rem,9vw,5rem)}.recipe{grid-template-columns:175px minmax(0,1fr);gap:5vw}.ingredient-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){body{font-size:15px}.wrap{width:calc(100% - 36px)}.topbar{height:60px;font-size:.68rem}.top-link{font-size:.67rem}.hero{grid-template-columns:1fr;padding:36px 0 20px;gap:14px;min-height:0}.hero h1{font-size:clamp(3.8rem,17vw,5.5rem)}.dek{margin:19px 0 15px;font-size:1rem}.hero-art{width:min(87%,360px);margin:0 auto 4px}.art-note{right:-6%;bottom:6%;font-size:.88rem;padding:9px 12px}.intro{display:block;padding:14px 0;font-size:.86rem}.intro p{margin:5px 0}.ingredients{margin:32px 0 47px;padding:26px 21px}.ingredients-head{align-items:start;display:block}.ingredients h2{font-size:1.8rem}.choc-split{text-align:left;margin:9px 0 0}.ingredient-grid{grid-template-columns:1fr;padding-top:17px}.ingredient-grid li{padding:8px 0}.equipment{margin:-24px 0 45px}.recipe{display:block}.rail{position:relative;top:auto;margin:0 0 36px}.rail ol{display:grid;grid-template-columns:1fr 1fr;border-left:0;border-top:1px solid #d7c8b3;padding-top:7px}.rail li a{padding:7px 9px 7px 0;font-size:.94rem}.rail-tip{margin-top:14px}.step{padding:23px 0 33px}.step:first-child{padding-top:0}.step ul{columns:1}.step-title{gap:10px;margin-bottom:18px}.step h2{font-size:1.9rem}.step ol li{padding-left:38px}.tip-text{left:auto;right:-5px}.tip-text:before{left:auto;right:9px}.finish{align-items:flex-start;display:block;padding:21px}.finish .script{display:block;margin-top:7px}.footer{gap:12px;font-size:.7rem}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+    @media print{body{background:white}.topbar,.rail,.hero-art,.finish .script{display:none}.hero{min-height:auto;padding:18px 0}.hero h1{font-size:42pt}.recipe{display:block}.ingredients{break-inside:avoid}.step{break-inside:avoid}}
   </style>
 </head>
 <body>
-  <nav><a href="index.html">← Retour à l’index des recettes</a></nav>
-  <main>
-    <h1>Bûche au chocolat</h1>
-    <p>Pour 8 personnes. À préparer de préférence la veille.</p>
-    <p>Ordre de réalisation : la génoise, la ganache, le chocolat craquant, puis le montage et le dressage.</p>
-
-    <section id="ingredients">
-      <h2>Liste des ingrédients</h2>
-      <ul>
-        <li>4 œufs</li>
-        <li>170 g de sucre</li>
-        <li>120 g de farine</li>
-        <li>1 pincée de sel</li>
-        <li>30 cl de crème liquide entière</li>
-        <li>30 g de beurre</li>
-        <li>420 g de chocolat noir</li>
-        <li>10 cl d’eau</li>
-      </ul>
+  <header class="topbar wrap"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">c</span><span>Carnet de cuisine</span></a><a class="top-link" href="index.html">← Retour aux recettes</a></header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div><p class="eyebrow">Le goûter des grandes occasions · Nº 04</p><h1 id="page-title">Bûche<br><em>au chocolat</em></h1><p class="dek">Un biscuit tout doux, une ganache généreuse, des éclats qui craquent sous la fourchette.</p><div class="meta"><span class="pill"><b>8</b> parts</span><span class="pill">À préparer la veille</span><span class="pill">Pas à pas · débutant</span></div></div>
+      <div class="hero-art"><div class="art-frame">
+        <svg class="dessert-svg" viewBox="0 0 520 390" role="img" aria-labelledby="dessert-title dessert-desc" xmlns="http://www.w3.org/2000/svg"><title id="dessert-title">Illustration d’une bûche au chocolat et de ses éclats craquants</title><desc id="dessert-desc">Une bûche roulée nappée de ganache, décorée d’éclats de chocolat, sur un plat crème.</desc>
+          <ellipse cx="273" cy="309" rx="202" ry="35" fill="#b9a082" opacity=".4"/><ellipse cx="264" cy="290" rx="201" ry="38" fill="#fff8ed"/><ellipse cx="264" cy="285" rx="181" ry="28" fill="#e6d5bb"/>
+          <path d="M96 224c0-66 71-112 167-112s164 42 164 106v34c0 50-72 88-165 88S96 299 96 252z" fill="#673626"/><path d="M96 221c0-60 74-102 166-102s165 41 165 101-73 101-165 101S96 281 96 221z" fill="#9a5635"/><ellipse cx="262" cy="219" rx="165" ry="99" fill="#4b261f"/><ellipse cx="262" cy="218" rx="147" ry="81" fill="#e7b576"/><ellipse cx="262" cy="218" rx="132" ry="68" fill="#f2d2a1"/><path d="M142 218c0-40 54-69 120-69s120 29 120 69-54 69-120 69-120-29-120-69z" fill="#55271e"/><path d="M160 217c0-30 46-52 102-52s102 22 102 52-46 52-102 52-102-22-102-52z" fill="#d39558"/><path d="M177 217c0-21 38-37 85-37s85 16 85 37-38 37-85 37-85-16-85-37z" fill="#4d251d"/><path d="M95 218c3-42 69-75 167-75 88 0 152 27 164 65l-4 27c-11-39-76-69-160-69-78 0-146 29-166 69z" fill="#713d2a" opacity=".8"/>
+          <path d="M104 211c22-49 86-74 158-74 89 0 148 22 164 59-28-25-70-35-113-33-39 2-67 19-101 19-35 0-72-15-108 29z" fill="#5a2b22"/><path d="M115 199c28-32 67-39 109-35 29 3 47 14 76 10 32-5 64-24 100-8 17 8 27 18 32 31-31-16-62-15-89-4-29 12-49 22-88 16-47-7-82-30-140 4z" fill="#844831"/><path d="M167 155q-9 20-1 36m48-46q-7 18 1 33m50-38q-5 18 3 32m45-27q-2 14 7 27m40-14q0 12 11 22" fill="none" stroke="#be8050" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+          <path d="M179 120l18-37 29 12-6 39z" fill="#54291f"/><path d="M224 111l25-47 30 13-18 45z" fill="#6d3626"/><path d="M288 113l10-35 31 3 2 39z" fill="#4b261f"/><path d="M354 139l27-36 24 17-20 35z" fill="#663323"/><path d="M149 148l13-29 23 6-7 31z" fill="#45221d"/><path d="M196 96l7-8 15 5-8 11zm44-24 10-8 13 7-9 9zm59 10 7-7 14 1 3 9zm63 35 8-8 13 9-8 10z" fill="#bc7945" opacity=".7"/>
+          <circle cx="390" cy="185" r="4" fill="#e6b675"/><circle cx="136" cy="229" r="3" fill="#e6b675"/><path d="M121 268c50 28 148 45 240 2" fill="none" stroke="#fff8ed" stroke-width="2" opacity=".6"/>
+        </svg>
+      </div><div class="art-note">À partager <span>♡</span></div></div>
     </section>
+    <div class="intro"><p><strong>Le bon ordre :</strong> génoise → ganache → chocolat craquant → montage et dressage.</p><p>Prévoyez du temps pour laisser refroidir et raffermir.</p></div>
 
-    <section id="genoise">
-      <h2>1. Génoise</h2>
-      <h3>Ingrédients</h3>
-      <ul>
-        <li>4 œufs</li>
-        <li>120 g de sucre</li>
-        <li>120 g de farine</li>
-        <li>1 pincée de sel</li>
-        <li>Sirop : 10 cl d’eau et 50 g de sucre</li>
-      </ul>
-      <h3>Préparation</h3>
-      <ol>
-        <li>Préchauffez le four à 180 °C.</li>
-        <li>Fouettez les œufs, le sucre et le sel au bain-marie jusqu’à environ 40 °C, puis hors du feu jusqu’à ce que le mélange triple de volume. <span class="tip" tabindex="0" aria-label="Astuce">?<span class="tip-text" role="tooltip">Le fond du bol ne doit pas toucher l’eau. Le mélange est prêt quand il retombe en ruban qui reste visible quelques secondes.</span></span></li>
-        <li>Incorporez délicatement la farine tamisée. <span class="tip" tabindex="0" aria-label="Astuce">?<span class="tip-text" role="tooltip">Ajoutez la farine en plusieurs fois et soulevez la masse de bas en haut avec une maryse, sans fouetter, pour ne pas la faire retomber.</span></span></li>
-        <li>Étalez sur une plaque de 30 × 40 cm recouverte de papier cuisson et enfournez 10 à 12 minutes. <span class="tip" tabindex="0" aria-label="Astuce">?<span class="tip-text" role="tooltip">Étalez sur une épaisseur régulière. La génoise est cuite quand elle est blonde et souple sous le doigt : trop cuite, elle cassera au roulage.</span></span></li>
-        <li>Retournez la génoise sur un torchon, retirez le papier et roulez-la encore tiède. Laissez refroidir. <span class="tip" tabindex="0" aria-label="Astuce">?<span class="tip-text" role="tooltip">Utilisez un torchon propre légèrement humide et roulez dès la sortie du four, sans attendre qu’elle refroidisse.</span></span></li>
-        <li>Portez l’eau et le sucre du sirop à ébullition, puis laissez refroidir.</li>
-      </ol>
+    <section class="ingredients" id="ingredients" aria-labelledby="ingredients-title"><div class="ingredients-head"><div><p class="section-kicker">Tout peser avant de commencer</p><h2 id="ingredients-title">La liste des ingrédients</h2></div><p class="choc-split">Chocolat noir : <strong>420 g au total</strong><br>250 g ganache + 170 g éclats</p></div>
+      <ul class="ingredient-grid"><li>4 œufs</li><li>170 g de sucre</li><li>120 g de farine</li><li>1 pincée de sel</li><li>30 cl de crème liquide entière</li><li>30 g de beurre</li><li>420 g de chocolat noir</li><li>10 cl d’eau</li></ul>
+      <p class="beginner-note"><b>À répartir :</b> le sucre (120 g pour la génoise, 50 g pour le sirop) et le chocolat (250 g pour la ganache, 170 g pour les éclats).</p>
     </section>
+    <aside class="equipment"><h2>Avant de vous lancer</h2><p><strong>À prévoir :</strong> une plaque de four (30 × 40 cm), du papier cuisson, un torchon propre, une casserole et un bol résistant à la chaleur, un fouet, une spatule souple (maryse), une fourchette et un thermomètre de cuisine pour le chocolat. Pour le bain-marie, posez le bol sur la casserole d’eau frémissante sans que son fond touche l’eau. Le thermomètre aide surtout à réussir les éclats.</p></aside>
 
-    <section id="ganache">
-      <h2>2. Ganache au chocolat</h2>
-      <h3>Ingrédients</h3>
-      <ul>
-        <li>250 g de chocolat noir</li>
-        <li>30 cl de crème liquide entière</li>
-        <li>30 g de beurre</li>
-      </ul>
-      <h3>Préparation</h3>
-      <ol>
-        <li>Hachez le chocolat.</li>
-        <li>Portez la crème à ébullition et versez-la en trois fois sur le chocolat, en mélangeant à chaque fois. <span class="tip" tabindex="0" aria-label="Astuce">?<span class="tip-text" role="tooltip">Mélangez en petits cercles en partant du centre jusqu’à obtenir une ganache lisse et brillante.</span></span></li>
-        <li>Ajoutez le beurre et lissez.</li>
-        <li>Laissez épaissir à température ambiante ou au frais jusqu’à obtenir une texture facile à tartiner. <span class="tip" tabindex="0" aria-label="Astuce">?<span class="tip-text" role="tooltip">Au frais, vérifiez et remuez toutes les 10 minutes. Si elle a trop durci, réchauffez-la quelques secondes au bain-marie.</span></span></li>
-      </ol>
-    </section>
+    <div class="recipe">
+      <nav class="rail" aria-label="Sommaire de la recette"><p class="rail-label">Les étapes</p><ol><li><a href="#genoise">01 · Génoise</a></li><li><a href="#ganache">02 · Ganache</a></li><li><a href="#craquant">03 · Chocolat craquant</a></li><li><a href="#montage">04 · Montage &amp; dressage</a></li></ol><div class="rail-tip"><strong>Un mot inconnu ?</strong><br>Les petits <b>?</b> donnent une explication : survolez-les ou touchez-les.</div></nav>
+      <div class="method">
+        <section class="step" id="genoise"><div class="step-title"><span class="step-no">01</span><h2>La génoise</h2></div><h3>Ingrédients</h3><ul><li>4 œufs</li><li>120 g de sucre</li><li>120 g de farine</li><li>1 pincée de sel</li><li>Sirop : 10 cl d’eau et 50 g de sucre</li></ul><h3>Préparation</h3><ol>
+          <li>Préchauffez le four à 180 °C.</li>
+          <li>Fouettez les œufs, le sucre et le sel au bain-marie jusqu’à environ 40 °C, puis hors du feu jusqu’à ce que le mélange triple de volume. <span class="tip"><button class="tip-button" type="button" aria-label="Astuce : bain-marie et ruban" aria-expanded="false">?</button><span class="tip-text" role="tooltip">Le fond du bol ne doit pas toucher l’eau. Le mélange est prêt quand il retombe en ruban qui reste visible quelques secondes.</span></span></li>
+          <li>Incorporez délicatement la farine tamisée. <span class="tip"><button class="tip-button" type="button" aria-label="Astuce : incorporer la farine" aria-expanded="false">?</button><span class="tip-text" role="tooltip">Ajoutez la farine en plusieurs fois et soulevez la masse de bas en haut avec une maryse, sans fouetter, pour ne pas la faire retomber.</span></span></li>
+          <li>Étalez sur une plaque de 30 × 40 cm recouverte de papier cuisson et enfournez 10 à 12 minutes. <span class="tip"><button class="tip-button" type="button" aria-label="Astuce : vérifier la cuisson" aria-expanded="false">?</button><span class="tip-text" role="tooltip">Étalez sur une épaisseur régulière. La génoise est cuite quand elle est blonde et souple sous le doigt : trop cuite, elle cassera au roulage.</span></span></li>
+          <li>Retournez la génoise sur un torchon, retirez le papier et roulez-la encore tiède. Laissez refroidir. <span class="tip"><button class="tip-button" type="button" aria-label="Astuce : rouler la génoise" aria-expanded="false">?</button><span class="tip-text" role="tooltip">Utilisez un torchon propre légèrement humide et roulez dès la sortie du four, sans attendre qu’elle refroidisse.</span></span></li>
+          <li>Portez l’eau et le sucre du sirop à ébullition, puis laissez refroidir.</li>
+        </ol><div class="note-card"><p><strong>En clair — incorporer :</strong> mélanger doucement en soulevant la pâte, pour garder l’air qui la rend légère.</p></div></section>
 
-    <section id="craquant">
-      <h2>3. Chocolat craquant</h2>
-      <h3>Ingrédients</h3>
-      <ul>
-        <li>170 g de chocolat noir</li>
-      </ul>
-      <h3>Préparation</h3>
-      <ol>
-        <li>Hachez le chocolat et faites-en fondre les deux tiers au bain-marie, jusqu’à 50 °C environ.</li>
-        <li>Hors du feu, ajoutez le reste et mélangez jusqu’à 31–32 °C. <span class="tip" tabindex="0" aria-label="Astuce">?<span class="tip-text" role="tooltip">C’est ce tempérage qui donne un chocolat brillant et cassant. Évitez toute goutte d’eau dans le chocolat.</span></span></li>
-        <li>Étalez en couche fine (environ 2 mm) sur une feuille de papier cuisson. <span class="tip" tabindex="0" aria-label="Astuce">?<span class="tip-text" role="tooltip">Travaillez vite, avec une spatule plate, avant que le chocolat ne fige.</span></span></li>
-        <li>Laissez durcir au frais 20 minutes.</li>
-        <li>Cassez la plaque en éclats irréguliers et gardez-les au frais jusqu’au dressage. <span class="tip" tabindex="0" aria-label="Astuce">?<span class="tip-text" role="tooltip">Manipulez les éclats du bout des doigts ou à travers le papier pour ne pas les faire fondre.</span></span></li>
-      </ol>
-    </section>
+        <section class="step" id="ganache"><div class="step-title"><span class="step-no">02</span><h2>La ganache</h2></div><h3>Ingrédients</h3><ul><li>250 g de chocolat noir</li><li>30 cl de crème liquide entière</li><li>30 g de beurre</li></ul><h3>Préparation</h3><ol>
+          <li>Hachez le chocolat.</li>
+          <li>Portez la crème à ébullition et versez-la en trois fois sur le chocolat, en mélangeant à chaque fois. <span class="tip"><button class="tip-button" type="button" aria-label="Astuce : lisser la ganache" aria-expanded="false">?</button><span class="tip-text" role="tooltip">Mélangez en petits cercles en partant du centre jusqu’à obtenir une ganache lisse et brillante.</span></span></li>
+          <li>Ajoutez le beurre et lissez.</li>
+          <li>Laissez épaissir à température ambiante ou au frais jusqu’à obtenir une texture facile à tartiner. <span class="tip"><button class="tip-button" type="button" aria-label="Astuce : texture de la ganache" aria-expanded="false">?</button><span class="tip-text" role="tooltip">Au frais, vérifiez et remuez toutes les 10 minutes. Si elle a trop durci, réchauffez-la quelques secondes au bain-marie.</span></span></li>
+        </ol><div class="note-card"><p><strong>En clair — lisser :</strong> mélanger jusqu’à ce qu’il ne reste plus de morceaux et que la crème soit homogène.</p></div></section>
 
-    <section id="montage">
-      <h2>4. Montage et dressage</h2>
-      <ol>
-        <li>Déroulez la génoise et imbibez-la légèrement de sirop. <span class="tip" tabindex="0" aria-label="Astuce">?<span class="tip-text" role="tooltip">Tamponnez au pinceau sans détremper : une génoise trop imbibée se déchire.</span></span></li>
-        <li>Étalez la moitié de la ganache.</li>
-        <li>Roulez la génoise en serrant sans écraser. <span class="tip" tabindex="0" aria-label="Astuce">?<span class="tip-text" role="tooltip">Laissez 1 cm sans ganache sur le bord final et aidez-vous du torchon pour guider le rouleau. Placez la jointure en dessous.</span></span></li>
-        <li>Filmez et placez 1 heure au frais.</li>
-        <li>Recouvrez du reste de ganache et tracez des stries avec une fourchette.</li>
-        <li>Réservez au réfrigérateur au moins 4 heures.</li>
-        <li>Au moment du dressage, plantez les éclats de chocolat craquant dans la ganache. Sortez la bûche 20 minutes avant de servir.</li>
-      </ol>
-    </section>
+        <section class="step" id="craquant"><div class="step-title"><span class="step-no">03</span><h2>Le chocolat craquant</h2></div><h3>Ingrédients</h3><ul><li>170 g de chocolat noir</li></ul><h3>Préparation</h3><ol>
+          <li>Hachez le chocolat et faites-en fondre les deux tiers au bain-marie, jusqu’à 50 °C environ.</li>
+          <li>Hors du feu, ajoutez le reste et mélangez jusqu’à 31–32 °C. <span class="tip"><button class="tip-button" type="button" aria-label="Astuce : tempérage du chocolat" aria-expanded="false">?</button><span class="tip-text" role="tooltip">C’est ce tempérage qui donne un chocolat brillant et cassant. Évitez toute goutte d’eau dans le chocolat.</span></span></li>
+          <li>Étalez en couche fine (environ 2 mm) sur une feuille de papier cuisson. <span class="tip"><button class="tip-button" type="button" aria-label="Astuce : étaler le chocolat" aria-expanded="false">?</button><span class="tip-text" role="tooltip">Travaillez vite, avec une spatule plate, avant que le chocolat ne fige.</span></span></li>
+          <li>Laissez durcir au frais 20 minutes.</li>
+          <li>Cassez la plaque en éclats irréguliers et gardez-les au frais jusqu’au dressage. <span class="tip"><button class="tip-button" type="button" aria-label="Astuce : manipuler les éclats" aria-expanded="false">?</button><span class="tip-text" role="tooltip">Manipulez les éclats du bout des doigts ou à travers le papier pour ne pas les faire fondre.</span></span></li>
+        </ol><div class="note-card"><p><strong>Petit point technique :</strong> 31–32 °C est la température de travail habituelle du chocolat noir. Un thermomètre de cuisine est nécessaire pour contrôler ces températures ; le résultat dépend aussi du chocolat utilisé.</p></div></section>
+
+        <section class="step" id="montage"><div class="step-title"><span class="step-no">04</span><h2>Montage et dressage</h2></div><ol>
+          <li>Déroulez la génoise et imbibez-la légèrement de sirop. <span class="tip"><button class="tip-button" type="button" aria-label="Astuce : imbiber la génoise" aria-expanded="false">?</button><span class="tip-text" role="tooltip">Tamponnez au pinceau sans détremper : une génoise trop imbibée se déchire.</span></span></li>
+          <li>Étalez la moitié de la ganache.</li>
+          <li>Roulez la génoise en serrant sans écraser. <span class="tip"><button class="tip-button" type="button" aria-label="Astuce : rouler la bûche" aria-expanded="false">?</button><span class="tip-text" role="tooltip">Laissez 1 cm sans ganache sur le bord final et aidez-vous du torchon pour guider le rouleau. Placez la jointure en dessous.</span></span></li>
+          <li>Filmez et placez 1 heure au frais.</li>
+          <li>Recouvrez du reste de ganache et tracez des stries avec une fourchette.</li>
+          <li>Réservez au réfrigérateur au moins 4 heures.</li>
+          <li>Au moment du dressage, plantez les éclats de chocolat craquant dans la ganache. Sortez la bûche 20 minutes avant de servir.</li>
+        </ol><div class="note-card"><p><strong>En clair — dressage :</strong> c’est la touche finale, juste avant de servir. Ajoutez les éclats délicatement dans la ganache pour les faire tenir.</p></div></section>
+      </div>
+    </div>
+    <div class="finish"><p>La bûche est prête. Coupez de belles tranches et régalez-vous.</p><span class="script">Bonne dégustation !</span></div>
   </main>
+  <footer class="footer wrap"><span>Une recette à garder, à refaire, à partager.</span><span>Carnet de cuisine · Chocolat noir</span></footer>
+  <script>
+    // Survol à la souris ; toucher/clic pour ouvrir et fermer les astuces.
+    document.querySelectorAll('.tip-button').forEach(button => {
+      button.addEventListener('click', event => {
+        event.stopPropagation();
+        const tip = button.closest('.tip');
+        const open = tip.classList.toggle('is-open');
+        button.setAttribute('aria-expanded', String(open));
+      });
+    });
+    document.addEventListener('click', event => {
+      document.querySelectorAll('.tip.is-open').forEach(tip => {
+        if (!tip.contains(event.target)) {
+          tip.classList.remove('is-open');
+          tip.querySelector('.tip-button').setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') document.querySelectorAll('.tip.is-open').forEach(tip => {
+        tip.classList.remove('is-open'); tip.querySelector('.tip-button').setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
 </body>
 </html>
