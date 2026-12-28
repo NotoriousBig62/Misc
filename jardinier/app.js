@@ -1,7 +1,12 @@
 // Les fonctions pures ci-dessous sont les tâches à compléter. Ne pas accéder au DOM ici.
 function turn(direction, rotation) { return null; }
 function stepForward(position, direction, walls) { return null; }
-function waterFlower(position, flowers, watered) { return null; }
+function waterFlower(position, flowers, watered) {
+  if (flowers.some(f => f[0] === position[0] && f[1] === position[1]) && !watered.some(w => w[0] === position[0] && w[1] === position[1])) {
+    return [...watered, position];
+  }
+  return watered;
+}
 function executeOrder(state, order) { return null; }
 function renderCell(cell) { return null; }
 
