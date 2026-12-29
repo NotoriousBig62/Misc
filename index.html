@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101d2a">
-  <meta name="description" content="Index des projets interactifs et des ressources de la collection Misc.">
   <title>Misc — Tous les projets</title>
   <style>
     :root {
@@ -24,58 +23,48 @@
       margin: 0;
       color: var(--ink);
       background:
-        radial-gradient(ellipse at 78% 8%, rgba(73, 132, 151, .2), transparent 34rem),
-        radial-gradient(ellipse at 8% 85%, rgba(71, 142, 119, .13), transparent 30rem),
+        radial-gradient(ellipse at 15% 0%, rgba(140, 227, 197, .12), transparent 34rem),
+        radial-gradient(ellipse at 100% 30%, rgba(164, 217, 245, .1), transparent 30rem),
         var(--bg);
-      font: 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
     a { color: inherit; }
-    .shell { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    .shell { width: min(1100px, calc(100% - 48px)); margin: 0 auto; }
     header { padding: 24px 0; border-bottom: 1px solid var(--line); }
-    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
     .brand-mark {
-      display: grid; width: 42px; height: 42px; place-items: center;
-      border: 1px solid rgba(140, 227, 197, .34); border-radius: 14px;
-      color: var(--mint); background: rgba(140, 227, 197, .08); font-size: 20px; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 14px; font-weight: 750; letter-spacing: .02em;
     }
-    .brand-name { display: block; font-size: 15px; font-weight: 750; letter-spacing: .08em; }
-    .brand-sub { display: block; margin-top: 1px; color: var(--muted); font-size: 9px; letter-spacing: .17em; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 18px rgba(140, 227, 197, .7); }
     main { padding: clamp(48px, 8vw, 88px) 0 72px; }
-    .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--mint); font-size: 11px; font-weight: 750; letter-spacing: .19em; text-transform: uppercase; }
-    .eyebrow::before { width: 22px; height: 1px; background: currentColor; content: ""; }
-    h1 { max-width: 760px; margin: 17px 0 14px; font-size: clamp(40px, 6vw, 68px); line-height: 1.02; letter-spacing: -.055em; }
-    .intro { max-width: 620px; margin: 0; color: var(--muted); font-size: clamp(16px, 2vw, 19px); }
-    .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; margin: 48px 0 18px; }
-    h2 { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-    .count { color: var(--muted); font-size: 12px; white-space: nowrap; }
-    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .eyebrow { color: var(--mint); font-size: 12px; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
+    h1 { margin: 14px 0 44px; font-size: clamp(44px, 8vw, 78px); line-height: .98; letter-spacing: -.065em; }
+    .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+    .section-heading h2 { margin: 0; font-size: 20px; letter-spacing: -.02em; }
+    .count { color: var(--muted); font-size: 13px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .tile {
-      position: relative; display: flex; min-height: 245px; flex-direction: column; padding: 23px;
-      overflow: hidden; border: 1px solid var(--line); border-radius: 19px; background: var(--panel);
-      text-decoration: none; box-shadow: 0 18px 50px rgba(0, 0, 0, .12);
-      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+      position: relative; display: flex; min-height: 236px; flex-direction: column;
+      padding: 22px; overflow: hidden; border: 1px solid var(--line); border-radius: 22px;
+      background: var(--panel); text-decoration: none; transition: transform .2s, border-color .2s, background .2s;
     }
     .tile::after {
-      position: absolute; right: -48px; bottom: -78px; width: 170px; height: 170px;
-      border: 1px solid rgba(140, 227, 197, .11); border-radius: 50%;
-      box-shadow: 0 0 0 24px rgba(140, 227, 197, .025), 0 0 0 48px rgba(140, 227, 197, .018);
+      position: absolute; inset: auto -30px -65px auto; width: 150px; height: 150px;
+      border-radius: 50%; background: radial-gradient(circle, rgba(140, 227, 197, .12), transparent 68%);
       content: ""; pointer-events: none;
     }
-    .tile:hover { transform: translateY(-4px); border-color: rgba(140, 227, 197, .46); background: rgba(25, 47, 58, .97); }
-    .tile:focus-visible { outline: 3px solid var(--mint); outline-offset: 4px; }
-    .tile-top { display: flex; align-items: center; justify-content: space-between; }
+    .tile:hover { transform: translateY(-4px); border-color: rgba(140, 227, 197, .45); background: rgba(26, 49, 62, .95); }
+    .tile-top { display: flex; align-items: flex-start; justify-content: space-between; }
     .icon {
       display: grid; width: 48px; height: 48px; place-items: center;
-      border: 1px solid rgba(164, 217, 245, .19); border-radius: 15px;
-      background: rgba(164, 217, 245, .08); color: var(--sky); font-size: 23px;
+      border: 1px solid var(--line); border-radius: 15px; background: rgba(255,255,255,.035); font-size: 24px;
     }
-    .arrow { color: var(--mint); font-size: 23px; transition: transform .2s ease; }
-    .tile:hover .arrow { transform: translate(3px, -3px); }
-    .tile h3 { margin: 25px 0 8px; font-size: 21px; line-height: 1.2; letter-spacing: -.03em; }
-    .tile p { margin: 0; color: var(--muted); font-size: 13px; }
-    .tile-label { margin-top: auto; padding-top: 22px; color: var(--mint); font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-    footer { padding: 20px 0 32px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
-    @media (max-width: 960px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .arrow { color: var(--muted); font-size: 18px; transition: transform .2s, color .2s; }
+    .tile:hover .arrow { transform: translate(3px, -3px); color: var(--mint); }
+    .tile h3 { margin: auto 0 9px; font-size: 20px; letter-spacing: -.025em; }
+    .tile p { max-width: 34ch; margin: 0 0 18px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+    .tile-label { color: var(--mint); font-size: 11px; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+    @media (max-width: 850px) { .grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 600px) {
       .shell { width: min(100% - 28px, 540px); }
       header { padding: 18px 0; }
@@ -84,23 +73,18 @@
       .tile { min-height: 220px; }
       .section-heading { margin-top: 38px; }
     }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
   </style>
 </head>
 <body>
   <header>
     <div class="shell">
-      <a class="brand" href="./index.html" aria-label="Misc, accueil des projets">
-        <span class="brand-mark" aria-hidden="true">M</span>
-        <span><span class="brand-name">MISC</span><span class="brand-sub">COLLECTION DE PROJETS</span></span>
-      </a>
+      <a class="brand-mark" href="./index.html" aria-label="Misc, accueil"><span class="brand-dot"></span> Misc</a>
     </div>
   </header>
 
   <main class="shell">
     <div class="eyebrow">Explorer la collection</div>
     <h1>Des idées à<br>faire vibrer.</h1>
-    <p class="intro">Jeux, expériences et ressources : choisissez un projet pour apprendre, expérimenter et créer à votre rythme.</p>
 
     <div class="section-heading">
       <h2>Tous les projets</h2>
@@ -109,77 +93,77 @@
 
     <nav class="grid" aria-label="Index des projets">
       <a class="tile" href="./Elec/elec.html">
-        <span class="tile-top"><span class="icon" aria-hidden="true">ϟ</span><span class="arrow" aria-hidden="true">↗</span></span>
+        <span class="tile-top"><span class="icon" aria-hidden="true">⚡</span><span class="arrow" aria-hidden="true">↗</span></span>
         <h3>Atelier électrique</h3>
-        <p>Composez un circuit, reliez ses composants et observez tension et courant en temps réel.</p>
-        <span class="tile-label">Sciences · Simulateur DC</span>
+        <p>Explorez les circuits, testez des composants et donnez vie à vos premières idées électroniques.</p>
+        <span class="tile-label">Électronique · Création</span>
       </a>
 
       <a class="tile" href="./Elec/partition.html">
-        <span class="tile-top"><span class="icon" aria-hidden="true">𝄞</span><span class="arrow" aria-hidden="true">↗</span></span>
+        <span class="tile-top"><span class="icon" aria-hidden="true">🎹</span><span class="arrow" aria-hidden="true">↗</span></span>
         <h3>Première mélodie</h3>
-        <p>Découvrez une phrase de quatre mesures et apprenez à repérer les notes en clé de sol.</p>
-        <span class="tile-label">Musique · Lecture de partition</span>
+        <p>Découvrez les notes sur une partition et transformez-les en une mélodie à écouter.</p>
+        <span class="tile-label">Musique · Découverte</span>
       </a>
 
-      <a class="tile" href="./lecturedenote/index.html">
-        <span class="tile-top"><span class="icon" aria-hidden="true">♪</span><span class="arrow" aria-hidden="true">↗</span></span>
+      <a class="tile" href="./Elec/lecture-partition.html">
+        <span class="tile-top"><span class="icon" aria-hidden="true">🎼</span><span class="arrow" aria-hidden="true">↗</span></span>
         <h3>Lecture de notes</h3>
-        <p>Entraînez-vous à reconnaître et à lire les notes écrites en clé de sol.</p>
+        <p>Entraînez votre œil à reconnaître les notes sur la portée, une étape à la fois.</p>
         <span class="tile-label">Musique · Entraînement</span>
       </a>
 
       <a class="tile" href="./partition/index.html">
-        <span class="tile-top"><span class="icon" aria-hidden="true">♫</span><span class="arrow" aria-hidden="true">↗</span></span>
+        <span class="tile-top"><span class="icon" aria-hidden="true">📚</span><span class="arrow" aria-hidden="true">↗</span></span>
         <h3>Partitions</h3>
-        <p>Retrouvez les partitions de Joyeux anniversaire et de Dans l’antre du roi de la montagne.</p>
-        <span class="tile-label">Musique · Instruments en si♭</span>
+        <p>Retrouvez une collection de partitions pour jouer et explorer de nouveaux morceaux.</p>
+        <span class="tile-label">Musique · Bibliothèque</span>
       </a>
 
       <a class="tile" href="./fortenmath/index.html">
-        <span class="tile-top"><span class="icon" aria-hidden="true">🐸</span><span class="arrow" aria-hidden="true">↗</span></span>
+        <span class="tile-top"><span class="icon" aria-hidden="true">➗</span><span class="arrow" aria-hidden="true">↗</span></span>
         <h3>Fort en Maths</h3>
-        <p>Choisissez un jeu de calcul, relevez les défis et collectionnez étoiles et autocollants.</p>
-        <span class="tile-label">Mathématiques · Jeux de calcul</span>
+        <p>Des défis pour faire travailler la logique, les nombres et les réflexes mathématiques.</p>
+        <span class="tile-label">Maths · Défis</span>
       </a>
 
       <a class="tile" href="./jardinier/index.html">
-        <span class="tile-top"><span class="icon" aria-hidden="true">🤖</span><span class="arrow" aria-hidden="true">↗</span></span>
+        <span class="tile-top"><span class="icon" aria-hidden="true">🌱</span><span class="arrow" aria-hidden="true">↗</span></span>
         <h3>Le robot jardinier</h3>
         <p>Programmez une suite d’ordres puis exécutez-la pas à pas pour entretenir le jardin.</p>
         <span class="tile-label">Logique · Programmation</span>
       </a>
 
       <a class="tile" href="./QUIZZ/index.html">
-        <span class="tile-top"><span class="icon" aria-hidden="true">?</span><span class="arrow" aria-hidden="true">↗</span></span>
+        <span class="tile-top"><span class="icon" aria-hidden="true">🧠</span><span class="arrow" aria-hidden="true">↗</span></span>
         <h3>Quizz</h3>
         <p>Testez vos connaissances avec des questions à choix multiples sur de nombreux thèmes.</p>
         <span class="tile-label">Culture générale · QCM</span>
       </a>
 
       <a class="tile" href="./FriseDuTemps/index.html">
-        <span class="tile-top"><span class="icon" aria-hidden="true">⏳</span><span class="arrow" aria-hidden="true">↗</span></span>
+        <span class="tile-top"><span class="icon" aria-hidden="true">⌛</span><span class="arrow" aria-hidden="true">↗</span></span>
         <h3>Frise du temps</h3>
-        <p>Voyagez du Big Bang à nos jours et explorez les grandes périodes et leurs événements.</p>
-        <span class="tile-label">Histoire · Frise interactive</span>
+        <p>Replacez des événements dans l’ordre pour reconstituer les grandes lignes de l’histoire.</p>
+        <span class="tile-label">Histoire · Chronologie</span>
       </a>
 
       <a class="tile" href="./geographie/index.html">
         <span class="tile-top"><span class="icon" aria-hidden="true">🗺️</span><span class="arrow" aria-hidden="true">↗</span></span>
         <h3>Le tour d’Europe</h3>
-        <p>Explorez la carte, retrouvez les pays européens et découvrez leurs capitales.</p>
-        <span class="tile-label">Géographie · Jeu de mémoire</span>
+        <p>Partez à la découverte des pays d’Europe avec un jeu de carte et de mémoire.</p>
+        <span class="tile-label">Géographie · Exploration</span>
       </a>
 
       <a class="tile" href="./recette/index.html">
-        <span class="tile-top"><span class="icon" aria-hidden="true">🍰</span><span class="arrow" aria-hidden="true">↗</span></span>
+        <span class="tile-top"><span class="icon" aria-hidden="true">🍲</span><span class="arrow" aria-hidden="true">↗</span></span>
         <h3>Mes recettes</h3>
-        <p>Parcourez la collection de recettes, à commencer par la bûche au chocolat.</p>
-        <span class="tile-label">Cuisine · Collection de recettes</span>
+        <p>Parcourez des idées de cuisine et retrouvez des recettes à préparer à la maison.</p>
+        <span class="tile-label">Cuisine · Inspiration</span>
       </a>
     </nav>
   </main>
 
-  <footer><div class="shell">Misc <span aria-hidden="true">·</span> Apprendre en expérimentant</div></footer>
+  <footer class="shell" style="padding: 0 0 28px; color: var(--muted); font-size: 12px;">Une collection de projets à explorer.</footer>
 </body>
 </html>
