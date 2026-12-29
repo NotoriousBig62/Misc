@@ -7,7 +7,33 @@ function turn(direction, rotation) {
   const newIndex = (index + offset + 4) % 4;
   return directions[newIndex];
 }
-function stepForward(position, direction, walls) { return null; }
+function stepForward(position, direction, walls) {
+  const [x, y] = position;
+  let newX = x, newY = y;
+
+  switch (direction) {
+    case 'N':
+      newY = y - 1;
+      break;
+    case 'E':
+      newX = x + 1;
+      break;
+    case 'S':
+      newY = y + 1;
+      break;
+    case 'W':
+      newX = x - 1;
+      break;
+    default:
+      return position;
+  }
+
+  if (newX < 0 || newX >= 5 || newY < 0 || newY >= 5 || walls.some(wall => wall[0] === newX && wall[1] === newY)) {
+    return position;
+  }
+
+  return [newX, newY];
+}
 function waterFlower(position, flowers, watered) {
   if (flowers.some(f => f[0] === position[0] && f[1] === position[1]) && !watered.some(w => w[0] === position[0] && w[1] === position[1])) {
     return [...watered, position];
