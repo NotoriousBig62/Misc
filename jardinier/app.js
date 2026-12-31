@@ -82,6 +82,9 @@ function executeOrder(state, order) {
     won: newWon
   };
 }
+function executeAll(state, orders) {
+}
+
 function renderCell(cell) {
   if (cell.wall) return "🪨";
   if (cell.robot) {
@@ -96,9 +99,13 @@ function renderCell(cell) {
 const WIDTH=5, HEIGHT=5, walls=[[1,1],[3,1],[1,3],[3,3]], flowers=[[4,0],[0,2],[4,4]];
 const initial=()=>({x:0,y:0,direction:'E',watered:[],message:'Prêt à jardiner. Ajoute des ordres !',won:false});
 let game=initial(), orders=[];
+let isAnimating=false, animationTimer=null;
 const board=document.querySelector('#board'), queue=document.querySelector('#queue'), status=document.querySelector('#status');
+function setActionButtonsDisabled(disabled){document.querySelectorAll('[data-order]').forEach(button=>button.disabled=disabled);document.querySelector('#run').disabled=disabled;document.querySelector('#run-all').disabled=disabled;}
+function finishAnimation(){isAnimating=false;animationTimer=null;setActionButtonsDisabled(false)}
 function paint(){board.innerHTML='';for(let y=0;y<HEIGHT;y++)for(let x=0;x<WIDTH;x++){const wall=walls.some(([a,b])=>a===x&&b===y),flower=flowers.some(([a,b])=>a===x&&b===y),watered=game.watered.some(([a,b])=>a===x&&b===y);const el=document.createElement('div');el.className='cell'+(wall?' wall':'')+(watered?' watered':'')+(game.x===x&&game.y===y?' robot':'');el.setAttribute('role','gridcell');el.innerHTML=renderCell({wall,flower,watered,robot:game.x===x&&game.y===y,direction:game.direction});board.append(el)}queue.replaceChildren(...orders.map(o=>{const li=document.createElement('li');li.textContent={forward:'Avancer',left:'Tourner à gauche',right:'Tourner à droite',water:'Arroser'}[o];return li}));status.textContent=game.won?'Bravo ! Toutes les fleurs sont arrosées.':game.message;}
-document.querySelectorAll('[data-order]').forEach(button=>button.addEventListener('click',()=>{orders.push(button.dataset.order);paint()}));
-document.querySelector('#run').addEventListener('click',()=>{if(!orders.length){game={...game,message:'La file est vide.'};paint();return}const [order,...rest]=orders;orders=rest;game=executeOrder(game,order);paint()});
-document.querySelector('#reset').addEventListener('click',()=>{game=initial();orders=[];paint()});
+document.querySelectorAll('[data-order]').forEach(button=>button.addEventListener('click',()=>{if(isAnimating)return;orders.push(button.dataset.order);paint()}));
+document.querySelector('#run').addEventListener('click',()=>{if(isAnimating)return;if(!orders.length){game={...game,message:'La file est vide.'};paint();return}const [order,...rest]=orders;orders=rest;game=executeOrder(game,order);paint()});
+document.querySelector('#run-all').addEventListener('click',()=>{if(isAnimating)return;if(!orders.length){game={...game,message:'La file est vide.'};paint();return}isAnimating=true;setActionButtonsDisabled(true);const runNext=()=>{if(!isAnimating)return;if(game.won||!orders.length){finishAnimation();return}const [order,...rest]=orders;orders=rest;game=executeOrder(game,order);paint();if(game.won||!orders.length){finishAnimation();return}animationTimer=setTimeout(runNext,500)};animationTimer=setTimeout(runNext,500)});
+document.querySelector('#reset').addEventListener('click',()=>{if(animationTimer!==null)clearTimeout(animationTimer);animationTimer=null;isAnimating=false;game=initial();orders=[];setActionButtonsDisabled(false);paint()});
 paint();
