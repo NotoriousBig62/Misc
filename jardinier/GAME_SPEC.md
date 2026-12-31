@@ -40,3 +40,10 @@ R37. La fonction qui exécute un ordre s'appelle `executeOrder`.
 R38. `executeOrder` renvoie un nouvel état sans modifier state ni ses tableaux.
 R39. Au départ, watered est vide et won est faux.
 R40. Au départ, message vaut « Prêt à jardiner. Ajoute des ordres ! ».
+
+R41. La fonction qui calcule l'exécution de plusieurs ordres s'appelle `executeAll` et reçoit, dans l'ordre, `state` puis `orders`.
+R42. `executeAll` retourne un tableau contenant, dans l'ordre, l'état résultant de chaque ordre exécuté, sans inclure l'état initial.
+R43. `executeAll` exécute les ordres de `orders` dans leur ordre d'origine, en appliquant à chaque étape les règles de `executeOrder`.
+R44. Si un état résultant a `won` égal à `true`, `executeAll` s'arrête à cet état et n'exécute aucun ordre ultérieur.
+R45. Un obstacle ou une limite de grille qui bloque un ordre `forward` ne met pas fin à `executeAll`; les ordres suivants continuent d'être exécutés, sauf si la victoire a été atteinte.
+R46. `executeAll` ne modifie ni `state`, ni `orders`, ni les valeurs imbriquées de ces arguments.
