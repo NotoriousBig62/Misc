@@ -40,7 +40,48 @@ function waterFlower(position, flowers, watered) {
   }
   return watered;
 }
-function executeOrder(state, order) { return null; }
+function executeOrder(state, order) {
+  const { x, y, direction, watered = [], message, won } = state;
+  let newX = x, newY = y, newDirection = direction, newWatered = [...watered], newMessage = '';
+
+  switch (order) {
+    case 'left':
+    case 'right':
+      newDirection = turn(direction, order);
+      newMessage = 'Le robot tourne.';
+      break;
+    case 'forward':
+      [newX, newY] = stepForward([x, y], direction, walls);
+      if (newX !== x || newY !== y) {
+        newMessage = 'Le robot avance.';
+      } else {
+        newMessage = 'Obstacle : le robot reste sur place.';
+      }
+      break;
+    case 'water':
+      newWatered = waterFlower([x, y], flowers, newWatered);
+      if (newWatered.length > watered.length) {
+        newMessage = 'Fleur arrosée !';
+      } else {
+        newMessage = 'Aucune fleur ici.';
+      }
+      break;
+    default:
+      newMessage = '';
+      break;
+  }
+
+  const newWon = newWatered.length >= flowers.length;
+
+  return {
+    x: newX,
+    y: newY,
+    direction: newDirection,
+    watered: newWatered,
+    message: newMessage,
+    won: newWon
+  };
+}
 function renderCell(cell) { return null; }
 
 const WIDTH=5, HEIGHT=5, walls=[[1,1],[3,1],[1,3],[3,3]], flowers=[[4,0],[0,2],[4,4]];
