@@ -106,6 +106,28 @@ function finishAnimation(){isAnimating=false;animationTimer=null;setActionButton
 function paint(){board.innerHTML='';for(let y=0;y<HEIGHT;y++)for(let x=0;x<WIDTH;x++){const wall=walls.some(([a,b])=>a===x&&b===y),flower=flowers.some(([a,b])=>a===x&&b===y),watered=game.watered.some(([a,b])=>a===x&&b===y);const el=document.createElement('div');el.className='cell'+(wall?' wall':'')+(watered?' watered':'')+(game.x===x&&game.y===y?' robot':'');el.setAttribute('role','gridcell');el.innerHTML=renderCell({wall,flower,watered,robot:game.x===x&&game.y===y,direction:game.direction});board.append(el)}queue.replaceChildren(...orders.map(o=>{const li=document.createElement('li');li.textContent={forward:'Avancer',left:'Tourner à gauche',right:'Tourner à droite',water:'Arroser'}[o];return li}));status.textContent=game.won?'Bravo ! Toutes les fleurs sont arrosées.':game.message;}
 document.querySelectorAll('[data-order]').forEach(button=>button.addEventListener('click',()=>{if(isAnimating)return;orders.push(button.dataset.order);paint()}));
 document.querySelector('#run').addEventListener('click',()=>{if(isAnimating)return;if(!orders.length){game={...game,message:'La file est vide.'};paint();return}const [order,...rest]=orders;orders=rest;game=executeOrder(game,order);paint()});
-document.querySelector('#run-all').addEventListener('click',()=>{if(isAnimating)return;if(!orders.length){game={...game,message:'La file est vide.'};paint();return}isAnimating=true;setActionButtonsDisabled(true);const runNext=()=>{if(!isAnimating)return;if(game.won||!orders.length){finishAnimation();return}const [order,...rest]=orders;orders=rest;game=executeOrder(game,order);paint();if(game.won||!orders.length){finishAnimation();return}animationTimer=setTimeout(runNext,500)};animationTimer=setTimeout(runNext,500)});
+document.querySelector('#run-all').addEventListener('click',()=>{
+  if(isAnimating)return;
+  if(!orders.length){game={...game,message:'La file est vide.'};paint();return}
+  const states=executeAll(game,orders);
+  if(!Array.isArray(states)||states.length===0){
+    isAnimating=false;
+    animationTimer=null;
+    setActionButtonsDisabled(false);
+    return;
+  }
+  isAnimating=true;
+  setActionButtonsDisabled(true);
+  let index=0;
+  const runNext=()=>{
+    if(!isAnimating)return;
+    game=states[index++];
+    orders.shift();
+    paint();
+    if(index>=states.length){finishAnimation();return}
+    animationTimer=setTimeout(runNext,500);
+  };
+  animationTimer=setTimeout(runNext,500);
+});
 document.querySelector('#reset').addEventListener('click',()=>{if(animationTimer!==null)clearTimeout(animationTimer);animationTimer=null;isAnimating=false;game=initial();orders=[];setActionButtonsDisabled(false);paint()});
 paint();
