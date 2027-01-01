@@ -8,7 +8,7 @@ function stepForward(position, direction, walls) {
 function waterFlower(position, flowers, watered) {
   // À implémenter par l’équipe.
 }
-function generateLayout(randomSource) {
+function generateLayout(randomValues) {
   // À implémenter par l’équipe.
 }
 function executeOrder(state, order, walls, flowers) {
@@ -25,7 +25,8 @@ const WIDTH = 8, HEIGHT = 8, FLOWER_COUNT = 3, STONE_COUNT = 4;
 let layout = { flowers: [], walls: [] };
 let flowers = layout.flowers, walls = layout.walls;
 function newGame() {
-  const next = generateLayout(Math.random);
+  const randomValues = Array.from({ length: 7 }, () => Math.random());
+  const next = generateLayout(randomValues);
   if (next && Array.isArray(next.flowers) && Array.isArray(next.walls)) {
     layout = next;
     flowers = layout.flowers;
