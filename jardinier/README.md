@@ -1,13 +1,5 @@
-# Le robot jardinier
+# Jardinier
 
-Petit jeu web sans serveur ni bibliothèque. Ouvrir `index.html`, composer une suite d'ordres puis lancer l'exécution pas à pas. Le jardin est une grille fixe 5 × 5.
+Jeu de programmation d’un robot jardinier sur une grille de 8×8. Une nouvelle partie place trois fleurs et quatre pierres au hasard; les fonctions pures de `app.js` sont les tâches confiées à l’équipe.
 
-## Fichiers pédagogiques
-
-`app.js` fournit les événements, l'état du jeu et l'affichage; ses cinq fonctions pures sont à compléter. Les contrats, cas de test et parcours sont dans `taches.csv`, `tests.json` et `scenarios.json`. `reference.js` est la solution complète destinée à l'équipe enseignante : ne pas la distribuer aux apprenants.
-
-Tests de référence (Node.js) :
-
-```sh
-node check.js
-```
+Ouvrir `index.html` dans un navigateur. `GAME_SPEC.md` contient les règles complètes et `taches.csv` le découpage des fonctions.

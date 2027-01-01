@@ -1,49 +1,23 @@
-# Jardinier — interface et règles fonctionnelles
+# Jardinier — règles fonctionnelles (version 8×8)
 
-R1. State est un objet (`state`).
-R2. x est un entier de 0 à 4.
-R3. y est un entier de 0 à 4.
-R4. x augmente vers l'est.
-R5. y augmente vers le sud.
-R6. direction est une chaîne parmi N, E, S, W.
-R7. watered est un tableau de paires [x, y].
-R8. won est un booléen.
-R9. message est une chaîne.
-R10. order est une chaîne.
-R11. Les arguments sont, dans l'ordre : state, order.
-R12. Les ordres acceptés sont : left, right, forward, water.
-R13. La carte est une grille de 5 par 5 (WIDTH=5, HEIGHT=5).
-R14. Les murs sont : [[1,1],[3,1],[1,3],[3,3]].
-R15. Les fleurs sont : [[4,0],[0,2],[4,4]].
-R16. Les valeurs possibles du champ message sont : « Prêt à jardiner. Ajoute des ordres ! », « Le robot tourne. », « Le robot avance. », « Obstacle : le robot reste sur place. », « Fleur arrosée ! », « Aucune fleur ici. » et la chaîne vide.
-R17. Au départ, state est en (0,0).
-R18. Au départ, state est tourné vers l'est.
-R19. Chaque ordre reconnu effectue une seule action.
-R20. left tourne d'un quart de tour.
-R21. right tourne d'un quart de tour.
-R22. forward avance d'une case, sauf si un mur ou le bord de la grille bloque.
-R23. Si un mur bloque forward, le robot reste sur place.
-R24. Si le bord de la grille bloque forward, le robot reste sur place.
-R25. water ajoute la position courante à watered seulement si le robot est sur une fleur pas encore arrosée.
-R26. Après chaque ordre, won est recalculé.
-R27. won est vrai si le nombre de positions arrosées est égal au nombre de fleurs, faux sinon.
-R28. Un ordre non reconnu met message à la chaîne vide.
-R29. Un ordre non reconnu laisse les autres champs inchangés, à l'exception de won, recalculé comme indiqué.
-R30. left et right donnent le message « Le robot tourne. ».
-R31. left tourne dans le sens antihoraire.
-R32. right tourne dans le sens horaire.
-R33. forward donne le message « Le robot avance. » si la position change.
-R34. forward donne le message « Obstacle : le robot reste sur place. » si le robot est bloqué.
-R35. water donne le message « Fleur arrosée ! » s'il ajoute une position à watered, y compris pour la dernière fleur.
-R36. water donne le message « Aucune fleur ici. » sinon, y compris sur une fleur déjà arrosée.
-R37. La fonction qui exécute un ordre s'appelle `executeOrder`.
-R38. `executeOrder` renvoie un nouvel état sans modifier state ni ses tableaux.
-R39. Au départ, watered est vide et won est faux.
-R40. Au départ, message vaut « Prêt à jardiner. Ajoute des ordres ! ».
+## Règles du jeu
 
-R41. La fonction qui calcule l'exécution de plusieurs ordres s'appelle `executeAll` et reçoit, dans l'ordre, `state` puis `orders`.
-R42. `executeAll` retourne un tableau contenant, dans l'ordre, l'état résultant de chaque ordre exécuté, sans inclure l'état initial.
-R43. `executeAll` exécute les ordres de `orders` dans leur ordre d'origine, en appliquant à chaque étape les règles de `executeOrder`.
-R44. Si un état résultant a `won` égal à `true`, `executeAll` s'arrête à cet état et n'exécute aucun ordre ultérieur.
-R45. Un obstacle ou une limite de grille qui bloque un ordre `forward` ne met pas fin à `executeAll`; les ordres suivants continuent d'être exécutés, sauf si la victoire a été atteinte.
-R46. `executeAll` ne modifie ni `state`, ni `orders`, ni les valeurs imbriquées de ces arguments.
+R1. L’état (`state`) est un objet contenant au minimum `x`, `y`, `direction`, `watered`, `won` et `message`. `x` et `y` sont des coordonnées entières de 0 à 7 inclus. `direction` vaut `N`, `E`, `S` ou `W`. `watered` est un tableau de coordonnées `[x, y]`. `won` est un booléen et `message` une chaîne.
+R2. Les coordonnées commencent en haut à gauche : `x` augmente vers l’est et `y` vers le sud. La grille est de 8 colonnes sur 8 lignes (`WIDTH=8`, `HEIGHT=8`).
+R3. Une partie comporte exactement 3 fleurs et 4 pierres. Les coordonnées des fleurs et pierres sont des paires `[x, y]` entières de la grille.
+R4. À chaque nouvelle partie, les fleurs et pierres sont placées aléatoirement sans remise parmi les 63 cases autres que `[0,0]`. Aucun objet ne partage une case avec un autre objet. Les trois premières cases tirées sont les fleurs et les quatre suivantes les pierres; l’ordre des paires dans chacun des tableaux est l’ordre de tirage. La case de départ `[0,0]` ne porte donc jamais de fleur ni de pierre. La spécification ne garantit pas qu’un parcours gagnant existe pour toute disposition.
+R5. Le placement est calculé par la fonction pure `generateLayout(randomSource)`. `randomSource` est une fonction sans argument qui renvoie un nombre fini dans l’intervalle `[0,1)`; l’application lui transmet `Math.random` par défaut. Construire d’abord la liste des coordonnées disponibles dans l’ordre lexicographique par ligne : `y=0..7`, et pour chaque ligne `x=0..7`, en omettant `[0,0]`. Pour `i` de 0 à 6 inclus, appeler exactement une fois `randomSource`, vérifier son résultat, calculer `j=i+floor(randomSource()* (63-i))`, puis échanger les cases d’indices `i` et `j`. En cas de résultat non fini, inférieur à 0 ou supérieur ou égal à 1, lever `RangeError`; ne rien modifier hors des variables locales. Retourner `{flowers: available.slice(0,3), walls: available.slice(3,7)}`. La fonction ne doit ni utiliser d’aléa supplémentaire ni consulter le DOM.
+R6. Une nouvelle partie commence en `[0,0]`, orientée vers l’est, sans position arrosée, avec `won=false` et le message « Prêt à jardiner. Ajoute des ordres ! ». Chaque réinitialisation commence une nouvelle partie et tire une nouvelle disposition selon R4–R5.
+R7. Les ordres acceptés sont exactement les chaînes `left`, `right`, `forward` et `water`. Un ordre reconnu effectue une seule action. `left` et `right` tournent d’un quart de tour antihoraire et horaire respectivement.
+R8. `forward` tente d’avancer d’une case dans la direction actuelle. Si la destination est hors de la grille ou contient une pierre, la position ne change pas. Les pierres sont les coordonnées `walls` de la disposition courante.
+R9. `water` ajoute la position courante à `watered` si et seulement si elle contient une fleur qui n’est pas déjà arrosée. Une position ne peut apparaître qu’une fois dans `watered`.
+R10. Après tout ordre, `won` est recalculé comme `watered.length === flowers.length`. La victoire ne dépend pas de la position ou de l’orientation du robot. Les dispositions contiennent trois fleurs distinctes; seules ces fleurs peuvent être ajoutées à `watered`.
+R11. Messages exacts : état initial « Prêt à jardiner. Ajoute des ordres ! »; rotation « Le robot tourne. »; déplacement effectif « Le robot avance. »; déplacement bloqué « Obstacle : le robot reste sur place. »; nouvel arrosage « Fleur arrosée ! »; arrosage sans ajout, y compris sur une fleur déjà arrosée « Aucune fleur ici. »; ordre inconnu chaîne vide `""`.
+R12. Pour un ordre inconnu, tous les champs de jeu sont conservés et seul `message` devient `""`, sauf que `won` est recalculé selon R10. Pour tous les ordres, les champs supplémentaires de l’état sont préservés.
+R13. Les fonctions pures ne modifient ni leurs arguments ni leurs données imbriquées. Les fonctions de logique de jeu ne consultent ni ne modifient le DOM.
+R14. `executeAll(state, orders, walls, flowers)` traite les ordres dans leur ordre d’origine et retourne les états résultants dans un tableau, sans l’état initial. Il s’arrête après le premier état gagné. Un déplacement bloqué ne met pas fin au traitement. Il ne modifie ni `state`, ni `orders`, ni leurs données imbriquées.
+R15. `renderCell(cell)` retourne une chaîne HTML avec cette priorité : pierre `🪨`; sinon robot `🤖` suivi de sa flèche (`N=↑`, `E=→`, `S=↓`, `W=←`; direction absente ou inconnue : aucune flèche); sinon fleur arrosée `🌷`; sinon fleur non arrosée `🌼`; sinon chaîne vide. Champs d’entrée : booléens `wall`, `robot`, `flower`, `watered` et `direction`.
+
+## Fonctions à implémenter
+
+Les signatures et noms de tâches figurent dans `app.js` et `taches.csv`. Les tableaux de coordonnées des fonctions sont des paires `[x, y]`, cohérentes avec R1 et R3.
