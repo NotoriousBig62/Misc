@@ -83,6 +83,19 @@ function executeOrder(state, order) {
   };
 }
 function executeAll(state, orders) {
+  const results = [];
+  let currentState = { ...state };
+
+  for (const order of orders) {
+    currentState = executeOrder(currentState, order);
+    results.push(currentState);
+
+    if (currentState.won) {
+      break;
+    }
+  }
+
+  return results;
 }
 
 function renderCell(cell) {
