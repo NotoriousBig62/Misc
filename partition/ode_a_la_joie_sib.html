@@ -11,6 +11,8 @@
   button { border:1px solid #315b4c; border-radius:3px; padding:10px 18px; margin:4px; background:#315b4c; color:white; cursor:pointer; }
   button:disabled { opacity:.45; cursor:default; }
   #partition { width:100%; margin:12px auto 0; }
+  #render-errors { color:#9a241d; border:1px solid #9a241d; padding:10px; white-space:pre-wrap; }
+  .version { display:block; color:#6d716b; text-align:right; margin-top:10px; }
   .system { width:100%; margin:0 auto 16px; break-inside:avoid; page-break-inside:avoid; }
   .system svg { display:block; width:100% !important; height:auto !important; overflow:visible; }
   @page { size:A4 landscape; margin:10mm; }
@@ -27,8 +29,10 @@
     <button id="export" type="button">⇩ Exporter en PDF</button>
   </nav>
   <p id="status" role="status"></p>
+  <p id="render-errors" role="alert" aria-live="assertive" hidden></p>
+  <small class="version">version 2027-01-02 c</small>
   <div id="partition">Chargement de la partition…</div>
-  <p>Mesure 12 : anticipation de si♮ liée à la première note de la mesure 13.</p>
+  <p>Mesure 12 : le sol♯ est lié à la première note de la mesure 13.</p>
   <p class="source">Thème complet en 16 mesures (forme A–A′–B–A′). Référence mélodique : <a href="https://playablenotes.com/library/beethoven-ode-to-joy-in-d-major">PlayableNotes · édition PDMX en ré majeur, 16 mesures</a>.</p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.2/build/cjs/vexflow.js"></script>
@@ -37,16 +41,37 @@
  'use strict';
  const host=document.getElementById('partition'),play=document.getElementById('play'),stop=document.getElementById('stop'),status=document.getElementById('status');
  // All pitches are written for Bb; playback transposes down a major second to concert pitch.
- const bars=[[{"pitch":"G#4","dur":"q"},{"pitch":"G#4","dur":"q"},{"pitch":"A4","dur":"q"},{"pitch":"B4","dur":"q"}],[{"pitch":"B4","dur":"q"},{"pitch":"A4","dur":"q"},{"pitch":"G#4","dur":"q"},{"pitch":"F#4","dur":"q"}],[{"pitch":"E4","dur":"q"},{"pitch":"E4","dur":"q"},{"pitch":"F#4","dur":"q"},{"pitch":"G#4","dur":"q"}],[{"pitch":"G#4","dur":"qd"},{"pitch":"F#4","dur":"8"},{"pitch":"E4","dur":"h"}],[{"pitch":"G#4","dur":"q"},{"pitch":"G#4","dur":"q"},{"pitch":"A4","dur":"q"},{"pitch":"B4","dur":"q"}],[{"pitch":"B4","dur":"q"},{"pitch":"A4","dur":"q"},{"pitch":"G#4","dur":"q"},{"pitch":"F#4","dur":"q"}],[{"pitch":"E4","dur":"q"},{"pitch":"E4","dur":"q"},{"pitch":"F#4","dur":"q"},{"pitch":"G#4","dur":"q"}],[{"pitch":"F#4","dur":"qd"},{"pitch":"E4","dur":"8"},{"pitch":"D#4","dur":"h"}],[{"pitch":"D#4","dur":"q"},{"pitch":"D#4","dur":"q"},{"pitch":"E4","dur":"q"},{"pitch":"F#4","dur":"q"}],[{"pitch":"G#4","dur":"q"},{"pitch":"G#4","dur":"q"},{"pitch":"A4","dur":"q"},{"pitch":"B4","dur":"q"}],[{"pitch":"A4","dur":"q"},{"pitch":"G#4","dur":"q"},{"pitch":"F#4","dur":"q"},{"pitch":"E4","dur":"q"}],[{"pitch":"F#4","dur":"q"},{"pitch":"G#4","dur":"q"},{"pitch":"A4","dur":"q"},{"pitch":"B4","dur":"8"},{"pitch":"B4","dur":"8","tieOut":true}],[{"pitch":"B4","dur":"8","tied":true},{"pitch":"C#5","dur":"q"},{"pitch":"B4","dur":"q"},{"pitch":"A4","dur":"q"},{"pitch":"G#4","dur":"8"}],[{"pitch":"E4","dur":"q"},{"pitch":"E4","dur":"q"},{"pitch":"F#4","dur":"q"},{"pitch":"G#4","dur":"q"}],[{"pitch":"G#4","dur":"qd"},{"pitch":"F#4","dur":"8"},{"pitch":"E4","dur":"h"}],[{"pitch":"F#4","dur":"qd"},{"pitch":"E4","dur":"8"},{"pitch":"D#4","dur":"h"}]];
+ const bars=[
+ [{"pitch":"G#4","dur":"q"},{"pitch":"G#4","dur":"q"},{"pitch":"A4","dur":"q"},{"pitch":"B4","dur":"q"}],
+ [{"pitch":"B4","dur":"q"},{"pitch":"A4","dur":"q"},{"pitch":"G#4","dur":"q"},{"pitch":"F#4","dur":"q"}],
+ [{"pitch":"E4","dur":"q"},{"pitch":"E4","dur":"q"},{"pitch":"F#4","dur":"q"},{"pitch":"G#4","dur":"q"}],
+ [{"pitch":"G#4","dur":"qd"},{"pitch":"F#4","dur":"8"},{"pitch":"F#4","dur":"h"}],
+ [{"pitch":"G#4","dur":"q"},{"pitch":"G#4","dur":"q"},{"pitch":"A4","dur":"q"},{"pitch":"B4","dur":"q"}],
+ [{"pitch":"B4","dur":"q"},{"pitch":"A4","dur":"q"},{"pitch":"G#4","dur":"q"},{"pitch":"F#4","dur":"q"}],
+ [{"pitch":"E4","dur":"q"},{"pitch":"E4","dur":"q"},{"pitch":"F#4","dur":"q"},{"pitch":"G#4","dur":"q"}],
+ [{"pitch":"F#4","dur":"qd"},{"pitch":"E4","dur":"8"},{"pitch":"E4","dur":"h"}],
+ [{"pitch":"F#4","dur":"q"},{"pitch":"F#4","dur":"q"},{"pitch":"G#4","dur":"q"},{"pitch":"E4","dur":"q"}],
+ [{"pitch":"F#4","dur":"q"},{"pitch":"G#4","dur":"8"},{"pitch":"A4","dur":"8"},{"pitch":"G#4","dur":"q"},{"pitch":"E4","dur":"q"}],
+ [{"pitch":"F#4","dur":"q"},{"pitch":"G#4","dur":"8"},{"pitch":"A4","dur":"8"},{"pitch":"G#4","dur":"q"},{"pitch":"F#4","dur":"q"}],
+ [{"pitch":"E4","dur":"q"},{"pitch":"F#4","dur":"q"},{"pitch":"B3","dur":"q"},{"pitch":"G#4","dur":"q","tieOut":true}],
+ [{"pitch":"G#4","dur":"q","tied":true},{"pitch":"G#4","dur":"q"},{"pitch":"A4","dur":"q"},{"pitch":"B4","dur":"q"}],
+ [{"pitch":"B4","dur":"q"},{"pitch":"A4","dur":"q"},{"pitch":"G#4","dur":"q"},{"pitch":"F#4","dur":"q"}],
+ [{"pitch":"E4","dur":"q"},{"pitch":"E4","dur":"q"},{"pitch":"F#4","dur":"q"},{"pitch":"G#4","dur":"q"}],
+ [{"pitch":"F#4","dur":"qd"},{"pitch":"E4","dur":"8"},{"pitch":"E4","dur":"h"}]];
  const meter="4/4", totalBars=16;
  const durationUnits={'8':1,q:2,qd:3,h:4,hd:6,w:8};
  const beatsOf=n=>durationUnits[n.dur];
  if(bars.length!==totalBars) throw new Error('Unexpected measure count');
  bars.forEach((bar,i)=>{const sum=bar.reduce((a,n)=>a+beatsOf(n),0);if(sum!==8)throw new Error(`Measure ${i+1} has ${sum} subdivisions`);});
  const VF=Vex.Flow, systems=[], rendered=[], contexts=[];
- // Keep bars 12–13 on one system so the syncopated tie is drawn continuously.
- let starts=[0,4,8,11,15];for(let i=0;i<starts.length;i++)systems.push({start:starts[i],count:(starts[i+1]??bars.length)-starts[i]});
+ // Exactly four measures per system.
+ let starts=[0,4,8,12];for(let i=0;i<starts.length;i++)systems.push({start:starts[i],count:4});
  host.textContent='';
+ const errors=document.getElementById('render-errors');
+ function showError(error){errors.hidden=false;errors.textContent='Erreur de rendu : '+(error&&error.stack||error);status.textContent='La partition n’a pas pu être rendue.';}
+ window.addEventListener('error',e=>showError(e.error||e.message));
+ window.addEventListener('unhandledrejection',e=>showError(e.reason));
+ try {
  systems.forEach((sys,si)=>{
    const wrap=document.createElement('section');wrap.className='system';wrap.setAttribute('aria-label',`Mesures ${sys.start+1} à ${sys.start+sys.count}`);host.appendChild(wrap);
    const width=1000,height=240,renderer=new VF.Renderer(wrap,VF.Renderer.Backends.SVG);renderer.resize(width,height);
@@ -58,19 +83,22 @@
      stave.setMeasure(idx+1);if(idx===bars.length-1)stave.setEndBarType(VF.Barline.type.END);stave.setContext(ctx).draw();
      const notes=bar.map(n=>{
        const rest=n.pitch==='r';const note=new VF.StaveNote({keys:[rest?'b/4':n.pitch.toLowerCase().replace(/([a-g])([#b]?)([0-9])/,'$1$2/$3')],duration:(n.dur==='8'?'8':n.dur==='q'||n.dur==='qd'?'q':n.dur==='h'||n.dur==='hd'?'h':'w')+(rest?'r':'')});
-       if(n.dur==='qd'||n.dur==='hd') note.addDotToAll();
+       if(n.dur==='qd'||n.dur==='hd') VF.Dot.buildAndAttach([note],{all:true});
        return note;
      });
-     rendered[idx]=notes; 
+     rendered[idx]=notes;
      const voice=new VF.Voice({num_beats:4,beat_value:4}).addTickables(notes);
-     new VF.Formatter().joinVoices([voice]).formatToStave([voice],stave);voice.draw(ctx,stave);
-     const beams=[];for(let k=0;k<bar.length;){if(bar[k].dur==='8'&&bar[k].pitch!=='r'){let end=k;while(end<bar.length&&bar[end].dur==='8'&&bar[end].pitch!=='r')end++;for(let p=k;p+1<end;p+=2)beams.push(new VF.Beam(notes.slice(p,Math.min(p+2,end)),true));k=end;}else k++;}beams.forEach(b=>b.setContext(ctx).draw());
+     new VF.Formatter().joinVoices([voice]).formatToStave([voice],stave);
+     // Build beams before drawing the voice so the notes are not left with flags.
+     const beams=[];for(let k=0;k<bar.length;){if(bar[k].dur==='8'&&bar[k].pitch!=='r'){let end=k;while(end<bar.length&&bar[end].dur==='8'&&bar[end].pitch!=='r')end++;for(let p=k;p+1<end;p+=2)beams.push(new VF.Beam(notes.slice(p,Math.min(p+2,end)),true));k=end;}else k++;}
+     voice.draw(ctx,stave);beams.forEach(b=>b.setContext(ctx).draw());
      x+=248;
    }
  });
- // B4 at the end of bar 12 is tied across the barline to bar 13: render an actual slur-shaped tie.
- const tie=new VF.StaveTie({first_note:rendered[11][4],last_note:rendered[12][0],first_indices:[0],last_indices:[0]});
- tie.setContext(contexts[3]).draw();
+ // The G-sharp tie crosses a system: draw one open-ended segment on each system.
+ new VF.StaveTie({first_note:rendered[11][3],first_indices:[0]}).setContext(contexts[2]).draw();
+ new VF.StaveTie({last_note:rendered[12][0],last_indices:[0]}).setContext(contexts[3]).draw();
+ } catch(error) { showError(error); }
  let audio=null,active=[],timer=null;
  function finish(msg){clearTimeout(timer);active.forEach(o=>{try{o.stop()}catch(_ ){}});active=[];play.disabled=false;stop.disabled=true;status.textContent=msg;}
  play.addEventListener('click',async()=>{
