@@ -23,14 +23,8 @@
 <main>
   <h1>Ode à la joie</h1>
   <p>Ludwig van Beethoven · partie pour instrument en si♭ · tonalité écrite de mi majeur (son réel : ré majeur)</p>
-  <nav class="controls">
-    <button id="play" type="button">▶ Lire</button>
-    <button id="stop" type="button" disabled>■ Arrêter</button>
-    <button id="export" type="button">⇩ Exporter en PDF</button>
-  </nav>
-  <p id="status" role="status"></p>
-  <p id="render-errors" role="alert" aria-live="assertive" hidden></p>
-  <small class="version">version 2027-01-02 c</small>
+  <nav class="controls"><button id="play" type="button">▶ Lire</button><button id="stop" type="button" disabled>■ Arrêter</button><button id="export" type="button">⇩ Exporter en PDF</button></nav>
+  <p id="status" role="status"></p><p id="render-errors" role="alert" aria-live="assertive" hidden></p><small class="version">version 2027-01-02 c</small>
   <div id="partition">Chargement de la partition…</div>
   <p>Mesure 12 : le sol♯ est lié à la première note de la mesure 13.</p>
   <p class="source">Thème complet en 16 mesures (forme A–A′–B–A′). Référence mélodique : <a href="https://playablenotes.com/library/beethoven-ode-to-joy-in-d-major">PlayableNotes · édition PDMX en ré majeur, 16 mesures</a>.</p>
@@ -40,74 +34,35 @@
 (() => {
  'use strict';
  const host=document.getElementById('partition'),play=document.getElementById('play'),stop=document.getElementById('stop'),status=document.getElementById('status');
- // All pitches are written for Bb; playback transposes down a major second to concert pitch.
  const bars=[
- [{"pitch":"G#4","dur":"q"},{"pitch":"G#4","dur":"q"},{"pitch":"A4","dur":"q"},{"pitch":"B4","dur":"q"}],
- [{"pitch":"B4","dur":"q"},{"pitch":"A4","dur":"q"},{"pitch":"G#4","dur":"q"},{"pitch":"F#4","dur":"q"}],
- [{"pitch":"E4","dur":"q"},{"pitch":"E4","dur":"q"},{"pitch":"F#4","dur":"q"},{"pitch":"G#4","dur":"q"}],
- [{"pitch":"G#4","dur":"qd"},{"pitch":"F#4","dur":"8"},{"pitch":"F#4","dur":"h"}],
- [{"pitch":"G#4","dur":"q"},{"pitch":"G#4","dur":"q"},{"pitch":"A4","dur":"q"},{"pitch":"B4","dur":"q"}],
- [{"pitch":"B4","dur":"q"},{"pitch":"A4","dur":"q"},{"pitch":"G#4","dur":"q"},{"pitch":"F#4","dur":"q"}],
- [{"pitch":"E4","dur":"q"},{"pitch":"E4","dur":"q"},{"pitch":"F#4","dur":"q"},{"pitch":"G#4","dur":"q"}],
- [{"pitch":"F#4","dur":"qd"},{"pitch":"E4","dur":"8"},{"pitch":"E4","dur":"h"}],
- [{"pitch":"F#4","dur":"q"},{"pitch":"F#4","dur":"q"},{"pitch":"G#4","dur":"q"},{"pitch":"E4","dur":"q"}],
- [{"pitch":"F#4","dur":"q"},{"pitch":"G#4","dur":"8"},{"pitch":"A4","dur":"8"},{"pitch":"G#4","dur":"q"},{"pitch":"E4","dur":"q"}],
- [{"pitch":"F#4","dur":"q"},{"pitch":"G#4","dur":"8"},{"pitch":"A4","dur":"8"},{"pitch":"G#4","dur":"q"},{"pitch":"F#4","dur":"q"}],
- [{"pitch":"E4","dur":"q"},{"pitch":"F#4","dur":"q"},{"pitch":"B3","dur":"q"},{"pitch":"G#4","dur":"q","tieOut":true}],
- [{"pitch":"G#4","dur":"q","tied":true},{"pitch":"G#4","dur":"q"},{"pitch":"A4","dur":"q"},{"pitch":"B4","dur":"q"}],
- [{"pitch":"B4","dur":"q"},{"pitch":"A4","dur":"q"},{"pitch":"G#4","dur":"q"},{"pitch":"F#4","dur":"q"}],
- [{"pitch":"E4","dur":"q"},{"pitch":"E4","dur":"q"},{"pitch":"F#4","dur":"q"},{"pitch":"G#4","dur":"q"}],
- [{"pitch":"F#4","dur":"qd"},{"pitch":"E4","dur":"8"},{"pitch":"E4","dur":"h"}]];
- const meter="4/4", totalBars=16;
- const durationUnits={'8':1,q:2,qd:3,h:4,hd:6,w:8};
- const beatsOf=n=>durationUnits[n.dur];
- if(bars.length!==totalBars) throw new Error('Unexpected measure count');
+ [{pitch:'G#4',dur:'q'},{pitch:'G#4',dur:'q'},{pitch:'A4',dur:'q'},{pitch:'B4',dur:'q'}],
+ [{pitch:'B4',dur:'q'},{pitch:'A4',dur:'q'},{pitch:'G#4',dur:'q'},{pitch:'F#4',dur:'q'}],
+ [{pitch:'E4',dur:'q'},{pitch:'E4',dur:'q'},{pitch:'F#4',dur:'q'},{pitch:'G#4',dur:'q'}],
+ [{pitch:'G#4',dur:'qd'},{pitch:'F#4',dur:'8'},{pitch:'F#4',dur:'h'}],
+ [{pitch:'G#4',dur:'q'},{pitch:'G#4',dur:'q'},{pitch:'A4',dur:'q'},{pitch:'B4',dur:'q'}],
+ [{pitch:'B4',dur:'q'},{pitch:'A4',dur:'q'},{pitch:'G#4',dur:'q'},{pitch:'F#4',dur:'q'}],
+ [{pitch:'E4',dur:'q'},{pitch:'E4',dur:'q'},{pitch:'F#4',dur:'q'},{pitch:'G#4',dur:'q'}],
+ [{pitch:'F#4',dur:'qd'},{pitch:'E4',dur:'8'},{pitch:'E4',dur:'h'}],
+ [{pitch:'F#4',dur:'q'},{pitch:'F#4',dur:'q'},{pitch:'G#4',dur:'q'},{pitch:'E4',dur:'q'}],
+ [{pitch:'F#4',dur:'q'},{pitch:'G#4',dur:'8'},{pitch:'A4',dur:'8'},{pitch:'G#4',dur:'q'},{pitch:'E4',dur:'q'}],
+ [{pitch:'F#4',dur:'q'},{pitch:'G#4',dur:'8'},{pitch:'A4',dur:'8'},{pitch:'G#4',dur:'q'},{pitch:'F#4',dur:'q'}],
+ [{pitch:'E4',dur:'q'},{pitch:'F#4',dur:'q'},{pitch:'B3',dur:'q'},{pitch:'G#4',dur:'q',tieOut:true}],
+ [{pitch:'G#4',dur:'q',tied:true},{pitch:'G#4',dur:'q'},{pitch:'A4',dur:'q'},{pitch:'B4',dur:'q'}],
+ [{pitch:'B4',dur:'q'},{pitch:'A4',dur:'q'},{pitch:'G#4',dur:'q'},{pitch:'F#4',dur:'q'}],
+ [{pitch:'E4',dur:'q'},{pitch:'E4',dur:'q'},{pitch:'F#4',dur:'q'},{pitch:'G#4',dur:'q'}],
+ [{pitch:'F#4',dur:'qd'},{pitch:'E4',dur:'8'},{pitch:'E4',dur:'h'}]];
+ const totalBars=16,durationUnits={'8':1,q:2,qd:3,h:4,hd:6,w:8},beatsOf=n=>durationUnits[n.dur];
+ if(bars.length!==totalBars)throw new Error('Unexpected measure count');
  bars.forEach((bar,i)=>{const sum=bar.reduce((a,n)=>a+beatsOf(n),0);if(sum!==8)throw new Error(`Measure ${i+1} has ${sum} subdivisions`);});
- const VF=Vex.Flow, systems=[], rendered=[], contexts=[];
- // Exactly four measures per system.
- let starts=[0,4,8,12];for(let i=0;i<starts.length;i++)systems.push({start:starts[i],count:4});
- host.textContent='';
- const errors=document.getElementById('render-errors');
- function showError(error){errors.hidden=false;errors.textContent='Erreur de rendu : '+(error&&error.stack||error);status.textContent='La partition n’a pas pu être rendue.';}
- window.addEventListener('error',e=>showError(e.error||e.message));
- window.addEventListener('unhandledrejection',e=>showError(e.reason));
- try {
- systems.forEach((sys,si)=>{
-   const wrap=document.createElement('section');wrap.className='system';wrap.setAttribute('aria-label',`Mesures ${sys.start+1} à ${sys.start+sys.count}`);host.appendChild(wrap);
-   const width=1000,height=240,renderer=new VF.Renderer(wrap,VF.Renderer.Backends.SVG);renderer.resize(width,height);
-   const svg=wrap.querySelector('svg');svg.setAttribute('viewBox',`0 0 ${width} ${height}`);svg.setAttribute('preserveAspectRatio','xMinYMin meet');
-   const ctx=renderer.getContext();contexts[si]=ctx;let x=8;
-   for(let j=0;j<sys.count;j++){
-     const idx=sys.start+j,bar=bars[idx],stave=new VF.Stave(x,45,244);
-     if(j===0){stave.addClef('treble').addKeySignature('E');if(idx===0)stave.addTimeSignature('4/4');}
-     stave.setMeasure(idx+1);if(idx===bars.length-1)stave.setEndBarType(VF.Barline.type.END);stave.setContext(ctx).draw();
-     const notes=bar.map(n=>{
-       const rest=n.pitch==='r';const note=new VF.StaveNote({keys:[rest?'b/4':n.pitch.toLowerCase().replace(/([a-g])([#b]?)([0-9])/,'$1$2/$3')],duration:(n.dur==='8'?'8':n.dur==='q'||n.dur==='qd'?'q':n.dur==='h'||n.dur==='hd'?'h':'w')+(rest?'r':'')});
-       if(n.dur==='qd'||n.dur==='hd') VF.Dot.buildAndAttach([note],{all:true});
-       return note;
-     });
-     rendered[idx]=notes;
-     const voice=new VF.Voice({num_beats:4,beat_value:4}).addTickables(notes);
-     new VF.Formatter().joinVoices([voice]).formatToStave([voice],stave);
-     // Build beams before drawing the voice so the notes are not left with flags.
-     const beams=[];for(let k=0;k<bar.length;){if(bar[k].dur==='8'&&bar[k].pitch!=='r'){let end=k;while(end<bar.length&&bar[end].dur==='8'&&bar[end].pitch!=='r')end++;for(let p=k;p+1<end;p+=2)beams.push(new VF.Beam(notes.slice(p,Math.min(p+2,end)),true));k=end;}else k++;}
-     voice.draw(ctx,stave);beams.forEach(b=>b.setContext(ctx).draw());
-     x+=248;
-   }
- });
- // The G-sharp tie crosses a system: draw one open-ended segment on each system.
- new VF.StaveTie({first_note:rendered[11][3],first_indices:[0]}).setContext(contexts[2]).draw();
- new VF.StaveTie({last_note:rendered[12][0],last_indices:[0]}).setContext(contexts[3]).draw();
- } catch(error) { showError(error); }
- let audio=null,active=[],timer=null;
- function finish(msg){clearTimeout(timer);active.forEach(o=>{try{o.stop()}catch(_ ){}});active=[];play.disabled=false;stop.disabled=true;status.textContent=msg;}
- play.addEventListener('click',async()=>{
-   const AC=window.AudioContext||window.webkitAudioContext;if(!AC){status.textContent='Lecture audio indisponible dans ce navigateur.';return;}
-   play.disabled=true;audio=audio||new AC();await audio.resume();let t=audio.currentTime+.1;const start=t;
-   let previous=null;bars.forEach(bar=>bar.forEach(n=>{const sec=beatsOf(n)*(60/96)/2;if(n.pitch!=='r'){if(n.tied&&previous){previous.gain.gain.cancelScheduledValues(t);previous.gain.gain.setValueAtTime(.14,t);previous.gain.gain.setTargetAtTime(.0001,t+sec*.80,.025);previous.osc.stop(t+sec*.9);}else{const m=n.pitch.match(/^([A-G])([#b]?)([0-9])$/),steps={C:0,D:2,E:4,F:5,G:7,A:9,B:11},alter=m[2]==='#'?1:m[2]==='b'?-1:0;const midi=12*(+m[3]+1)+steps[m[1]]+alter-2;const osc=audio.createOscillator(),gain=audio.createGain();osc.type='triangle';osc.frequency.value=440*Math.pow(2,(midi-69)/12);gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.14,t+.012);if(!n.tieOut)gain.gain.exponentialRampToValueAtTime(.0001,t+sec*.86);osc.connect(gain);gain.connect(audio.destination);osc.start(t);if(!n.tieOut)osc.stop(t+sec*.88);active.push(osc);previous={osc,gain};}}else previous=null;t+=sec;}));
-   stop.disabled=false;status.textContent='Lecture en cours…';timer=setTimeout(()=>finish('Lecture terminée.'),(t-start+.2)*1000);
- });
- stop.addEventListener('click',()=>finish('Lecture arrêtée.'));document.getElementById('export').addEventListener('click',()=>window.print());
+ const VF=Vex.Flow,systems=[],rendered=[],contexts=[];let starts=[0,4,8,12];for(let i=0;i<starts.length;i++)systems.push({start:starts[i],count:4});host.textContent='';
+ const errors=document.getElementById('render-errors');function showError(error){errors.hidden=false;errors.textContent='Erreur de rendu : '+(error&&error.stack||error);status.textContent='La partition n’a pas pu être rendue.';}window.addEventListener('error',e=>showError(e.error||e.message));window.addEventListener('unhandledrejection',e=>showError(e.reason));
+ try{systems.forEach((sys,si)=>{const wrap=document.createElement('section');wrap.className='system';wrap.setAttribute('aria-label',`Mesures ${sys.start+1} à ${sys.start+4}`);host.appendChild(wrap);const width=1000,height=240,renderer=new VF.Renderer(wrap,VF.Renderer.Backends.SVG);renderer.resize(width,height);const svg=wrap.querySelector('svg');svg.setAttribute('viewBox',`0 0 ${width} ${height}`);svg.setAttribute('preserveAspectRatio','xMinYMin meet');const ctx=renderer.getContext();contexts[si]=ctx;let x=8;
+ for(let j=0;j<4;j++){const idx=sys.start+j,bar=bars[idx],stave=new VF.Stave(x,45,244);if(j===0){stave.addClef('treble').addKeySignature('E');if(idx===0)stave.addTimeSignature('4/4');}stave.setMeasure(idx+1);if(idx===15)stave.setEndBarType(VF.Barline.type.END);stave.setContext(ctx).draw();
+ const notes=bar.map(n=>{const rest=n.pitch==='r',dotted=n.dur==='qd'||n.dur==='hd',note=new VF.StaveNote({keys:[rest?'b/4':n.pitch.toLowerCase().replace(/([a-g])([#b]?)([0-9])/,'$1$2/$3')],duration:(n.dur==='8'?'8':n.dur==='q'||n.dur==='qd'?'q':n.dur==='h'||n.dur==='hd'?'h':'w')+(rest?'r':''),dots:dotted?1:0});if(dotted)VF.Dot.buildAndAttach([note],{all:true});return note;});rendered[idx]=notes;
+ const voice=new VF.Voice({num_beats:4,beat_value:4}).setMode(VF.Voice.Mode.SOFT).addTickables(notes);new VF.Formatter().joinVoices([voice]).formatToStave([voice],stave);const beams=[];for(let k=0;k<bar.length;){if(bar[k].dur==='8'&&bar[k].pitch!=='r'){let end=k;while(end<bar.length&&bar[end].dur==='8'&&bar[end].pitch!=='r')end++;for(let p=k;p+1<end;p+=2)beams.push(new VF.Beam(notes.slice(p,Math.min(p+2,end)),true));k=end;}else k++;}voice.draw(ctx,stave);beams.forEach(b=>b.setContext(ctx).draw());x+=248;}});
+ new VF.StaveTie({first_note:rendered[11][3],first_indices:[0]}).setContext(contexts[2]).draw();new VF.StaveTie({last_note:rendered[12][0],last_indices:[0]}).setContext(contexts[3]).draw();}catch(error){showError(error);}
+ let audio=null,active=[],timer=null;function finish(msg){clearTimeout(timer);active.forEach(o=>{try{o.stop()}catch(_){}});active=[];play.disabled=false;stop.disabled=true;status.textContent=msg;}
+ play.addEventListener('click',async()=>{const AC=window.AudioContext||window.webkitAudioContext;if(!AC){status.textContent='Lecture audio indisponible dans ce navigateur.';return;}play.disabled=true;audio=audio||new AC();await audio.resume();let t=audio.currentTime+.1;const start=t;let previous=null;bars.forEach(bar=>bar.forEach(n=>{const sec=beatsOf(n)*(60/96)/2;if(n.pitch!=='r'){if(n.tied&&previous){previous.gain.gain.cancelScheduledValues(t);previous.gain.gain.setValueAtTime(.14,t);previous.gain.gain.setTargetAtTime(.0001,t+sec*.80,.025);previous.osc.stop(t+sec*.9);}else{const m=n.pitch.match(/^([A-G])([#b]?)([0-9])$/),steps={C:0,D:2,E:4,F:5,G:7,A:9,B:11},alter=m[2]==='#'?1:m[2]==='b'?-1:0,midi=12*(+m[3]+1)+steps[m[1]]+alter-2,osc=audio.createOscillator(),gain=audio.createGain();osc.type='triangle';osc.frequency.value=440*Math.pow(2,(midi-69)/12);gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.14,t+.012);if(!n.tieOut)gain.gain.exponentialRampToValueAtTime(.0001,t+sec*.86);osc.connect(gain);gain.connect(audio.destination);osc.start(t);if(!n.tieOut)osc.stop(t+sec*.88);active.push(osc);previous={osc,gain};}}else previous=null;t+=sec;}));stop.disabled=false;status.textContent='Lecture en cours…';timer=setTimeout(()=>finish('Lecture terminée.'),(t-start+.2)*1000);});stop.addEventListener('click',()=>finish('Lecture arrêtée.'));document.getElementById('export').addEventListener('click',()=>window.print());
 })();
 </script>
 </body>
