@@ -1,6 +1,11 @@
 // Les fonctions pures ci-dessous sont les tâches à compléter. Ne pas accéder au DOM ici.
 function turn(direction, rotation) {
-  // À implémenter par l’équipe.
+  const directions = ['N', 'E', 'S', 'W'];
+  const index = directions.indexOf(direction);
+  if (index === -1) return direction;
+  const offset = rotation === 'left' ? -1 : 1;
+  const newIndex = (index + offset + 4) % 4;
+  return directions[newIndex];
 }
 function stepForward(position, direction, walls) {
   // À implémenter par l’équipe.
