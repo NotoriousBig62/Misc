@@ -25,7 +25,7 @@
   <p>Richard Wagner · partie pour instrument en si♭ · tonalité écrite sans armure (centre sol ; son réel un ton plus bas)</p>
   <nav class="controls"><button id="play" type="button">▶ Lire</button><button id="stop" type="button" disabled>■ Arrêter</button><button id="export" type="button">⇩ Exporter en PDF</button></nav>
   <p id="status" role="status"></p><p id="render-errors" role="alert" aria-live="assertive" hidden></p>
-  <small class="version">version 2027-01-02 g</small>
+  <small class="version">version 2027-01-02 h</small>
   <div id="partition">Chargement de la partition…</div>
   <p>Thème simplifié en 9/8 : cellule pointée, montée d’arpège et variations harmoniques, adapté pour instrument en si♭.</p>
 </main>
@@ -46,7 +46,7 @@
  const VF=Vex.Flow,systems=[];
  for(let i=0;i<bars.length;i+=4)systems.push({start:i,count:4});
  host.textContent='';
- function showError(error){errors.hidden=false;errors.textContent='Erreur de rendu : '+(error&&error.stack||error);status.textContent='La partition n’a pas pu être rendue.';}
+ function showError(error){errors.hidden=false;errors.textContent='Erreur de rendu : '+(error&&error.message||error)+'\n'+(error&&error.stack||'');status.textContent='La partition n’a pas pu être rendue.';}
  window.addEventListener('error',e=>showError(e.error||e.message));window.addEventListener('unhandledrejection',e=>showError(e.reason));
  try {
   systems.forEach((sys,si)=>{
@@ -62,9 +62,10 @@
     const seenAccidentals=new Set();
     const notes=bar.map(n=>{
      const match=n.pitch.toLowerCase().match(/^([a-g])([#b]?)([0-9])$/);
-     const note=new VF.StaveNote({keys:[`${match[1]}${match[2]}/${match[3]}`],duration:n.dur==='16'?'16':n.dur.startsWith('8')?'8':'q'});
-     if(n.dur==='8d'||n.dur==='qd')note.addDotToAll();
-     if(match[2]){const accidentalKey=match[1]+match[3];if(!seenAccidentals.has(accidentalKey)){note.addAccidental(0,new VF.Accidental(match[2]));seenAccidentals.add(accidentalKey);}}
+     const dotted=n.dur==='8d'||n.dur==='qd';
+     const note=new VF.StaveNote({keys:[`${match[1]}${match[2]}/${match[3]}`],duration:n.dur==='16'?'16':n.dur.startsWith('8')?'8':'q',dots:dotted?1:0});
+     if(dotted)VF.Dot.buildAndAttach([note],{all:true});
+     if(match[2]){const accidentalKey=match[1]+match[3];if(!seenAccidentals.has(accidentalKey)){note.addModifier(new VF.Accidental(match[2]),0);seenAccidentals.add(accidentalKey);}}
      return note;
     });
     const voice=new VF.Voice({num_beats:9,beat_value:8}).addTickables(notes);
