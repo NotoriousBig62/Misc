@@ -5,32 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dans l’antre du roi de la montagne — partie en si♭</title>
 <style>
-  * { box-sizing:border-box; }
-  body { margin:0; padding:20px 16px; color:#20231f; background:#f1efe8; font-family:Georgia,serif; }
-  main { max-width:1120px; margin:auto; padding:24px; background:#fffefa; text-align:center; }
+  body { margin:0; padding:30px 22px; color:#20231f; background:#f1efe8; font-family:Georgia,serif; }
+  main { max-width:980px; margin:auto; padding:28px; background:#fffefa; text-align:center; }
   h1 { font-weight:normal; margin:6px 0; }
-  button { min-height:48px; border:1px solid #315b4c; border-radius:6px; padding:12px 20px; margin:4px; background:#315b4c; color:white; font:600 1rem system-ui,sans-serif; cursor:pointer; touch-action:manipulation; }
+  button { border:1px solid #315b4c; border-radius:3px; padding:10px 18px; margin:4px; background:#315b4c; color:white; cursor:pointer; }
   button:disabled { opacity:.45; cursor:default; }
   #partition { width:100%; margin:12px auto 0; }
   .system { width:100%; margin:0 auto 16px; break-inside:avoid; page-break-inside:avoid; }
-  .system svg { display:block; width:100%; height:auto; overflow:visible; }
+  .system svg { display:block; width:100% !important; height:auto !important; overflow:visible; }
   @page { size:A4 landscape; margin:10mm; }
-  @media (max-width:600px) {
-    body { padding:8px; }
-    main { padding:12px 8px; }
-    h1 { font-size:1.35rem; }
-    main > p { line-height:1.45; }
-    .controls { display:grid; grid-template-columns:1fr; gap:4px; }
-    button { width:100%; min-height:52px; margin:0; }
-  }
-  @media print {
-    body { padding:0; margin:0; background:white; }
-    main { padding:0; margin:0; background:white; max-width:none; }
-    h1 { font-size:18pt; }
-    .controls,#status { display:none; }
-    .system { margin:0 0 3mm; break-inside:avoid; page-break-inside:avoid; }
-    .system svg { width:100%; height:auto; }
-  }
+  @media print { body { padding:0; margin:0; background:white; } main { padding:0; margin:0; background:white; max-width:none; } header { margin:0 0 3mm; } h1 { font-size:18pt; } .controls,#status { display:none; } .system { margin:0 0 3mm; break-inside:avoid; page-break-inside:avoid; } }
 </style>
 </head>
 <body>
@@ -80,8 +64,8 @@
   const order = [
     'A','B','C','D','A','B','C','D','E','F','E','G','E','F','E','G',
     'A','B','C','D','A','B','C','X','A','B','C','D','A','B','C','D',
-    'E','F','E','G','E','H','E','I','J','K','L','M','J','K','N','O',
-    'R','R','N','P','R','R','N','P','S','S','T','U','W','W','S'
+    'E','F','E','G','E','H','E','I','J','K','L','M','J','K','L','N',
+    'R','R','L','P','R','R','L','P','S','S','T','U','W','W','S'
   ];
   const bars = order.map(id => patterns[id].split(/\s+/).map(token => {
     if (/^[r][qhw]?$/.test(token)) return {rest:true, dur:token.slice(1)||'q'};
@@ -105,96 +89,73 @@
     }
     n.alter=value;
   }
+  const systems=[];
+  for(let i=0;i<56;i+=4) systems.push({start:i,count:4});
+  systems.push({start:56,count:7});
+  host.textContent='';
   const VF=Vex.Flow, renderedNotes=Array.from({length:63},()=>[]);
-  let currentLayout='screen', resizeTimer=null;
-  function barsPerSystem(width,printMode) {
-    if(printMode) return 4;
-    return width < 520 ? 1 : width < 920 ? 2 : 4;
-  }
-  function renderScore(printMode=false) {
-    currentLayout=printMode?'print':'screen';
-    host.textContent='';
-    renderedNotes.forEach(row=>row.length=0);
-    const available=printMode ? 1060 : Math.max(280,Math.floor(host.getBoundingClientRect().width || window.innerWidth-32));
-    const count=barsPerSystem(available,printMode);
-    const height=190, firstExtra=printMode?68:76;
-    const systems=[];
-    for(let i=0;i<bars.length;i+=count) systems.push({start:i,count:Math.min(count,bars.length-i)});
-    systems.forEach(sys=>{
-      const wrap=document.createElement('section'); wrap.className='system';
-      wrap.setAttribute('aria-label',`Mesures ${sys.start+1} à ${sys.start+sys.count}`); host.appendChild(wrap);
-      const width=available, renderer=new VF.Renderer(wrap,VF.Renderer.Backends.SVG); renderer.resize(width,height);
-      const ctx=renderer.getContext(), base=width/sys.count;
-      let x=0;
-      for(let j=0;j<sys.count;j++) {
-        const idx=sys.start+j, bar=bars[idx], sw=Math.floor(base+(j===0?firstExtra:0)-(j===sys.count-1?firstExtra:0));
-        const stave=new VF.Stave(x+4,48,sw-8);
-        if(j===0) stave.addClef('treble').addKeySignature('F').addTimeSignature('4/4');
-        stave.setMeasure(idx+1);
-        if(idx===62) stave.setEndBarType(VF.Barline.type.END);
-        stave.setContext(ctx).draw();
-        const accidentalState={};
-        const notes=bar.map(n=>{
-          if(n.rest) return new VF.StaveNote({keys:['b/4'],duration:n.dur+'r'});
-          n.showAcc=undefined;
-          parseAccidental(n,accidentalState);
-          const note=new VF.StaveNote({keys:[n.letter+(n.acc==='n'?'':n.acc)+'/'+n.octave],duration:n.dur,auto_stem:true});
-          if(n.showAcc) note.addModifier(new VF.Accidental(n.showAcc),0);
-          renderedNotes[idx].push(note); return note;
-        });
-        // Beam contiguous eighth-note runs in natural groups of four, else pairs.
-        const beams=[]; let k=0, beat=0;
-        while(k<bar.length) {
-          if(!bar[k].rest && bar[k].dur==='8') {
-            let end=k; while(end<bar.length&&!bar[end].rest&&bar[end].dur==='8') end++;
-            let p=k;
-            while(p<end) {
-              const remain=end-p, group=(remain>=4 && Math.abs((beat+(p-k)*.5)%2)<.01)?4:(remain>=2?2:1);
-              if(group>1) beams.push(new VF.Beam(notes.slice(p,p+group),true));
-              p+=group;
-            }
-            beat += (end-k)*.5; k=end;
-          } else { beat+=beatsOf(bar[k]); k++; }
-        }
-        bar.forEach((n,ni)=>{ if(n.rest)return; const pos=notes[ni].getStemDirection()===1?VF.Modifier.Position.BELOW:VF.Modifier.Position.ABOVE;
-          const exemptPattern = ['R','S','T','U'].includes(order[idx]);
-          const exemptXNote = order[idx]==='X' && n.letter==='d' && n.octave===4 && n.dur==='q';
-          if(n.dur!=='h' && !exemptPattern && !exemptXNote)
-            notes[ni].addModifier(new VF.Articulation('a.').setPosition(pos),0);
-          if(n.accent) notes[ni].addModifier(new VF.Articulation('a>').setPosition(pos),0);
-        });
-        const voice=new VF.Voice({num_beats:4,beat_value:4}).addTickables(notes);
-        new VF.Formatter().joinVoices([voice]).formatToStave([voice],stave);
-        voice.draw(ctx,stave); beams.forEach(b=>b.setContext(ctx).draw());
-        if(idx===16 || idx===40) {
-          const label=document.createElementNS('http://www.w3.org/2000/svg','text');
-          label.setAttribute('x',String(x+10)); label.setAttribute('y','150');
-          label.setAttribute('font-family','serif'); label.setAttribute('font-size','14'); label.setAttribute('font-style','italic');
-          label.textContent=idx===16?'mf':'f'; wrap.querySelector('svg').appendChild(label);
-        }
-        x+=sw;
+  systems.forEach((sys,si)=>{
+    const wrap=document.createElement('section'); wrap.className='system'; wrap.setAttribute('aria-label',`Mesures ${sys.start+1} à ${sys.start+sys.count}`); host.appendChild(wrap);
+    const final=si===systems.length-1, cell=final?178:220;
+    const width=final?1320:900, height=260;
+    const renderer=new VF.Renderer(wrap,VF.Renderer.Backends.SVG); renderer.resize(width,height);
+    const svg=wrap.querySelector('svg');
+    // VexFlow 4 emits fixed inline dimensions. Preserve its full drawing and scale uniformly.
+    svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
+    svg.setAttribute('preserveAspectRatio','xMinYMin meet');
+    const ctx=renderer.getContext();
+    let x=final?4:8;
+    for(let j=0;j<sys.count;j++) {
+      const idx=sys.start+j, bar=bars[idx], sw=final?cell:(j===0?270:204), stave=new VF.Stave(x,48,sw);
+      if(j===0) { stave.addClef('treble').addKeySignature('F'); if(idx===0) stave.addTimeSignature('4/4'); }
+      stave.setMeasure(idx+1);
+      if(idx===62) stave.setEndBarType(VF.Barline.type.END);
+      stave.setContext(ctx).draw();
+      const accidentalState={};
+      const notes=bar.map(n=>{
+        if(n.rest) return new VF.StaveNote({keys:['b/4'],duration:n.dur+'r'});
+        parseAccidental(n,accidentalState);
+        const note=new VF.StaveNote({keys:[n.letter+(n.acc==='n'?'':n.acc)+'/'+n.octave],duration:n.dur,auto_stem:true});
+        if(n.showAcc) note.addModifier(new VF.Accidental(n.showAcc),0);
+        renderedNotes[idx].push(note); return note;
+      });
+      // Beam contiguous eighth-note runs in natural groups of four, else pairs.
+      const beams=[]; let k=0, beat=0;
+      while(k<bar.length) {
+        if(!bar[k].rest && bar[k].dur==='8') {
+          let end=k; while(end<bar.length&&!bar[end].rest&&bar[end].dur==='8') end++;
+          let p=k;
+          while(p<end) {
+            const remain=end-p, group=(remain>=4 && Math.abs((beat+(p-k)*.5)%2)<.01)?4:(remain>=2?2:1);
+            if(group>1) beams.push(new VF.Beam(notes.slice(p,p+group),true));
+            p+=group;
+          }
+          beat += (end-k)*.5; k=end;
+        } else { beat+=beatsOf(bar[k]); k++; }
       }
-      // Keep a visible crescendo segment on each line when a phone wraps
-      // measures 47 and 48 onto separate systems.
-      const hairpinStart=46, hairpinEnd=47;
-      if(sys.start<=hairpinEnd && sys.start+sys.count-1>=hairpinStart) {
-        const firstIdx=Math.max(sys.start,hairpinStart), lastIdx=Math.min(sys.start+sys.count-1,hairpinEnd);
-        const first=renderedNotes[firstIdx][0];
-        const last=lastIdx===hairpinEnd ? renderedNotes[lastIdx][3] : renderedNotes[lastIdx][renderedNotes[lastIdx].length-1];
-        if(first&&last) {
-          const hp=new VF.StaveHairpin({first_note:first,last_note:last,type:VF.StaveHairpin.type.CRESC},VF.Modifier.Position.BELOW);
-          hp.setContext(ctx).setStave(new VF.Stave(4,48,width-8)); hp.draw();
-        }
+      bar.forEach((n,ni)=>{ if(n.rest)return; const pos=notes[ni].getStemDirection()===1?VF.Modifier.Position.BELOW:VF.Modifier.Position.ABOVE;
+        const exemptPattern = ['R','S','T','U'].includes(order[idx]);
+        const exemptXNote = order[idx]==='X' && n.letter==='d' && n.octave===4 && n.dur==='q';
+        if(n.dur!=='h' && !exemptPattern && !exemptXNote)
+          notes[ni].addModifier(new VF.Articulation('a.').setPosition(pos),0);
+        if(n.accent) notes[ni].addModifier(new VF.Articulation('a>').setPosition(pos),0);
+      });
+      const voice=new VF.Voice({num_beats:4,beat_value:4}).addTickables(notes);
+      new VF.Formatter().joinVoices([voice]).formatToStave([voice],stave);
+      voice.draw(ctx,stave); beams.forEach(b=>b.setContext(ctx).draw());
+      if(idx===16 || idx===40) {
+        const label=document.createElementNS('http://www.w3.org/2000/svg','text');
+        label.setAttribute('x',String(x+80)); label.setAttribute('y','196');
+        label.setAttribute('font-family','serif'); label.setAttribute('font-size','14'); label.setAttribute('font-style','italic');
+        label.textContent=idx===16?'mf':'f'; wrap.querySelector('svg').appendChild(label);
       }
-    });
-  }
-  renderScore(false);
-  window.addEventListener('resize',()=>{
-    clearTimeout(resizeTimer);
-    resizeTimer=setTimeout(()=>{ if(!window.matchMedia('(print)').matches) renderScore(false); },120);
+      x+=sw;
+    }
+    if(si===11) {
+      const hp=new VF.StaveHairpin({first_note:renderedNotes[46][0],last_note:renderedNotes[47][3],type:VF.StaveHairpin.type.CRESC},VF.Modifier.Position.BELOW);
+      hp.setContext(ctx); hp.draw();
+    }
   });
-  window.addEventListener('beforeprint',()=>renderScore(true));
-  window.addEventListener('afterprint',()=>renderScore(false));
   let audio=null, active=[], timer=null;
   function finish(message){clearTimeout(timer);active.forEach(o=>{try{o.stop()}catch(_){}});active=[];play.disabled=false;stop.disabled=true;status.textContent=message;}
   play.addEventListener('click',async()=>{
@@ -229,7 +190,6 @@
   stop.addEventListener('click',()=>finish('Lecture arrêtée.'));
   document.getElementById('export').addEventListener('click',()=>window.print());
 })()
-
 </script>
 </body>
 </html>
